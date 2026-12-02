@@ -23,6 +23,9 @@ Examples (from D:\\retractbench, with D:\\modal-venv\\Scripts\\modal.exe):
   modal run scripts/modal_app.py --step export --tag cf100_7b --limit 1
   modal run scripts/modal_app.py --step export --tag cf100_7b
 
+  # same export in an image that matches the authors' env.yml (Python 3.9, torch 1.11.0+cu113)
+  modal run scripts/modal_app.py --step export --env paper --tag cf100_7b_paperenv
+
 The authors' code is uploaded from the local copy of their repository
 (TRACE_AND_REVERSE, default D:\\trace-and-reverse), without its .venv.
 
@@ -63,6 +66,17 @@ authors_image = _with_retractbench(
     # --no-deps: the frozen list is installed exactly as it is locally (it holds a known numpy/scipy pin
     # clash that pip tolerated there but would refuse to resolve here).
     .pip_install_from_requirements(str(ROOT / "scripts/modal/requirements_authors.txt"), extra_options="--no-deps")
+    .add_local_dir(TAR, "/root/trace-and-reverse", ignore=IGNORE, copy=True)
+)
+
+# The authors' env.yml (Python 3.9, torch 1.11.0+cu113, numpy 1.26.4). peft 0.7.1 declares torch>=1.13, so it
+# can't resolve next to torch 1.11.0 and is installed on its own with --no-deps (see requirements_paper_env.txt).
+paper_env_image = _with_retractbench(
+    modal.Image.debian_slim(python_version="3.9")
+    .apt_install("git", "libgl1", "libglib2.0-0")
+    .pip_install("torch==1.11.0+cu113", "torchvision==0.12.0+cu113", index_url="https://download.pytorch.org/whl/cu113")
+    .pip_install_from_requirements(str(ROOT / "scripts/modal/requirements_paper_env.txt"))
+    .pip_install("peft==0.7.1", extra_options="--no-deps")
     .add_local_dir(TAR, "/root/trace-and-reverse", ignore=IGNORE, copy=True)
 )
 
@@ -123,6 +137,18 @@ def download(model: str) -> None:
 
 @app.function(image=authors_image, gpu="A100-80GB", volumes={"/vol": vol}, timeout=8 * 3600)
 def export(cases: str, tag: str, hparams: str, limit: int = 0, prov: dict | None = None) -> None:
+    cmd = ["python", "/root/retractbench/scripts/easyedit_rome_export.py",
+           "--cases", f"/root/retractbench/{cases}", "--tag", tag,
+           "--hparams", f"/root/retractbench/{hparams}", "--out-dir", "/vol/data/easyedit_rome"]
+    if limit:
+        cmd += ["--limit", str(limit)]
+    _run(cmd, cwd="/root/trace-and-reverse", extra_env={"TRACE_AND_REVERSE": "/root/trace-and-reverse"}, prov=prov)
+
+
+@app.function(image=paper_env_image, gpu="A100-80GB", volumes={"/vol": vol}, timeout=8 * 3600)
+def export_paper_env(cases: str, tag: str, hparams: str, limit: int = 0, prov: dict | None = None) -> None:
+    """The same export as `export`, in the image that matches the authors' env.yml (Python 3.9, torch 1.11.0,
+    numpy 1.26.4). Used to test whether library versions explain why our edits are smaller than the paper's."""
     cmd = ["python", "/root/retractbench/scripts/easyedit_rome_export.py",
            "--cases", f"/root/retractbench/{cases}", "--tag", tag,
            "--hparams", f"/root/retractbench/{hparams}", "--out-dir", "/vol/data/easyedit_rome"]
@@ -192,12 +218,18 @@ def kl(cases: str, tag: str, deltas: str, model: str, modes: str, svd_qs: str = 
 def main(step: str, tag: str, cases: str = "cases/counterfact_100_seed0.jsonl",
          hparams: str = "configs/easyedit_rome_qwen2.5-7b.yaml", deltas: str = "",
          model: str = "Qwen/Qwen2.5-7B", modes: str = "restore,subtract,svd", svd_q: int = 3,
-         null_edit: bool = False, limit: int = 0, gpu: str = "A100-80GB", svd_qs: str = "15") -> None:
+         null_edit: bool = False, limit: int = 0, gpu: str = "A100-80GB", svd_qs: str = "15",
+         env: str = "authors") -> None:
     prov = _local_provenance()
     if step == "download":
         download.remote(model)
     elif step == "export":
-        export.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov)
+        if env == "authors":
+            export.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov)
+        elif env == "paper":
+            export_paper_env.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov)
+        else:
+            raise SystemExit("--env must be authors or paper")
     elif step == "sweep":
         sweep.with_options(gpu=gpu).remote(cases, deltas or tag, model, prov)
     elif step == "stat":

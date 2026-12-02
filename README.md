@@ -137,15 +137,16 @@ How the closest reversal papers score success: Youssef et al. (ICLR 2026, arXiv 
 | When | What |
 | --- | --- |
 | Nov 2–3, 2026 (done) | SVD reversal on genuine ROME edits from the authors' code: Qwen2.5-1.5B and Qwen2.5-7B (authors' config, cloud A100); dev sweeps; test sets at q=3, 10 and 15; truncation controls for every setting; probability scores; MMD distribution test with controls; independent review of the write-up; hand-labelled leaks; resumable export |
-| Nov 13, 2026 | Preview to Youssef et al. |
-| Nov 16-17, 2026 | Blog post with the code on GitHub; tagged release archived on Zenodo for a citable DOI. arXiv once an endorser is found (cs.CL needs one) |
+| Nov 23 – Dec 2026 | Paper-selection check, 62 edits (done); code read of the authors' scripts (done); the same edits in the authors' declared library versions (planned) |
+| After that check | Preview to Youssef et al. |
+| Then | Blog post with the code on GitHub; tagged release archived on Zenodo for a citable DOI. arXiv once an endorser is found (cs.CL needs one) |
 | Nov – Dec 2026 | MMD power calibration (10/20/50 samples per probe, Benjamini-Hochberg across edits, pooled test); GRACE rollback through EasyEdit, one edit and one removed from a sequence of 10/100; LoRA-per-edit, unmerged and merged-then-subtracted |
 | Dec 2026 – Jan 2027 | MEMIT batch-minus-one and AlphaEdit sequential removal, scored against the batch-minus-one model; a second model family (Llama or Gemma); relearning test; multi-hop leak probes |
 | Feb – Mar 2027 | Workshop short paper; decide whether to contribute a revocation evaluator to EasyEdit |
 
 ## Status
 
-First write-up in preparation (planned for Nov 16-17, 2026, after a graded KL test). See [LOG.md](LOG.md) for the working log, including predictions made before each run, what failed, and every correction.
+First write-up in preparation; nothing is published yet. Since the Nov 3 results: the graded KL test (LOG 2026-11-03 21:12) and a check on the paper's own selection of facts, 62 edits on Qwen2.5-7B (LOG 2026-11-23 22:30). That check matched the paper at q=10 and q=15 but not at q=3 (9.7% against 53.6%), and a code read (LOG 2026-11-24) narrowed the gap to the size of the edit. Next: re-making the same edits in the authors' declared library versions (LOG 2026-12-01, runbook `docs/RUN_paper_env.md`). See [LOG.md](LOG.md) for the working log, including predictions made before each run, what failed, and every correction.
 
 ## How to cite
 

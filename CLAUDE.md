@@ -24,7 +24,7 @@
 - `configs/`: hyperparameter files for the authors' EasyEdit (`easyedit_rome_qwen2.5-1.5b.yaml`; `easyedit_rome_qwen2.5-7b.yaml` is the authors' file unchanged)
 - `data/easyedit_rome/`: the exported EasyEdit edits behind the write-up, committed: `cf100.pt`, `dev20.pt` (1.5B) and `cf100_7b.pt`, `dev20_7b.pt` (7B, copied from the Modal volume `retractbench-vol`). Hashes and provenance in its README. Other `.pt` files there stay untracked.
 - `labels/`: hand labels (`svd3_q3_cf100_leaks_labelled.json`, the 1.5B q=3 leak flags)
-- `scripts/modal_app.py` + `scripts/modal/requirements_*.txt`: cloud runs (download, export, sweep, score, stat) for models that don't fit the local GPU
+- `scripts/modal_app.py` + `scripts/modal/requirements_*.txt`: cloud runs (download, export, sweep, score, stat, kl) for models that don't fit the local GPU. `--step export --env paper` makes the edits in an image that follows the authors' `env.yml` (`requirements_paper_env.txt`); `scripts/compare_exports.py` compares two export files edit by edit
 - `scripts/`: experiment runners (`run_matched.py` for GRACE variants, `run_rome.py` for weight edits, `sweep_svd_q.py`, `run_stat_undo.py`), `easyedit_rome_export.py` (runs in the authors' venv), case builders, analyses (`rescore_leaks.py`, `probe_types.py` for per-probe-type undo vs control)
 - `cases/`: JSONL case files (`fictional_v0`, `counterfact_100_seed0`)
 - `results/`: run outputs (JSON + Markdown); `results/logs/` holds console logs
