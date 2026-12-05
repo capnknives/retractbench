@@ -103,3 +103,30 @@ def test_load_easyedit_updates_rebuilds_outer_product(tmp_path):
     assert torch.allclose(updates["b"], torch.outer(v, u))
     assert updates["a"].shape == (3, 5) and updates["b"].shape == (3, 5)
     assert info["b"]["rewrite_acc_post"] == 0.5 and "left" not in info["a"]
+
+
+def test_layer_from_weight_name():
+    from retractbench.editors.precomputed import layer_from_weight_name
+    assert layer_from_weight_name("model.layers.5.mlp.down_proj.weight") == 5
+    assert layer_from_weight_name("base_model.model.model.layers.27.mlp.down_proj.weight") == 27
+    assert layer_from_weight_name("layers.3.mlp.down_proj.weight") == 3
+    with pytest.raises(ValueError):
+        layer_from_weight_name("transformer.h.5.mlp.c_proj.weight")
+
+
+def test_weight_dtype_is_passed_through():
+    from retractbench.editors.rome import _F32Linear
+    model, tok = make_tiny(torch.bfloat16)
+    dW = torch.zeros(32, 64)
+    ed = PrecomputedRomeEditor(model, tok, {CASE.id: dW}, layer=1, weight_dtype="native")
+    try:
+        assert not isinstance(ed.mlp.down_proj, _F32Linear)
+        assert ed.W.dtype == torch.bfloat16
+        assert ed.config()["weight_dtype"] == "native" and ed.name.endswith("-native")
+    finally:
+        ed.close()
+    ed = PrecomputedRomeEditor(model, tok, {CASE.id: dW}, layer=1)
+    try:
+        assert isinstance(ed.mlp.down_proj, _F32Linear) and ed.W.dtype == torch.float32
+    finally:
+        ed.close()

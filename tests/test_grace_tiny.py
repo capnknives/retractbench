@@ -204,3 +204,55 @@ def test_revoke_unknown_handle_raises(tiny):
             ed.revoke(999)
     finally:
         ed.close()
+
+
+def test_one_token_prompt_without_bos_is_refused(tiny):
+    model, tok = tiny
+
+    class NoBos(WordTokenizer):
+        def encode(self, text, add_special_tokens=True):
+            return super().encode(text, add_special_tokens=False)
+
+    nb = NoBos.__new__(NoBos)
+    nb.w2i, nb.i2w = tok.w2i, tok.i2w
+    case = EditCase(id="one", subject="Water", prompt="Water", target=" OMEGA-99")
+    for kp in ("last", "subject"):
+        ed = GraceEditor(model, nb, layer=1, key_position=kp)
+        try:
+            with pytest.raises(ValueError, match="single token"):
+                ed.key_index(case)
+        finally:
+            ed.close()
+
+
+def test_subject_index_uses_offsets_when_a_merge_crosses_the_subject_end():
+    class MergingFast:
+        """Fake fast tokenizer: 'ab' alone is one token, but in 'abc' it merges as 'a' + 'bc'."""
+        is_fast = True
+        vocab = {"a": 1, "ab": 2, "bc": 3, "c": 4, " x": 5}
+
+        def _toks(self, text):
+            if text.startswith("abc"):
+                return [("a", 0, 1), ("bc", 1, 3)] + ([(" x", 3, 5)] if text[3:] == " x" else [])
+            assert text == "ab"
+            return [("ab", 0, 2)]
+
+        def encode(self, text, add_special_tokens=True):
+            return [self.vocab[t] for t, _, _ in self._toks(text)]
+
+        def __call__(self, text, return_offsets_mapping=False, add_special_tokens=True):
+            return {"offset_mapping": [(a, b) for _, a, b in self._toks(text)]}
+
+    # prefix "ab" -> 1 token, but in the full prompt the subject ends inside token 1 ("bc")
+    assert subject_last_index(MergingFast(), "abc x", "ab") == 1
+
+
+def test_non_finite_loss_stops_the_fit(tiny, monkeypatch):
+    model, tok = tiny
+    ed = GraceEditor(model, tok, layer=1, key_position="last", steps=3)
+    try:
+        monkeypatch.setattr(torch.nn.functional, "cross_entropy", lambda *a, **k: torch.tensor(float("nan")))
+        with pytest.raises(RuntimeError, match="non-finite"):
+            ed.apply(CASE)
+    finally:
+        ed.close()

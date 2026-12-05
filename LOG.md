@@ -18,6 +18,52 @@ Claims checked and not changed:
 - A `torch_dtype=` fallback for the PR 6 environment: PR 6 makes the edits with the authors' script and EasyEdit's own model loading, not ours, so it doesn't apply. Our scripts' `dtype=` needs a recent transformers; the environment that produced the results pins 5.20.2.
 - Full ruff (68 style findings): only the pyflakes rules are run, to keep the change reviewable.
 
+## 2026-12-05: Code audit from an outside AI review: what held up, and the fixes that change how numbers would come out
+
+No GPU, no new runs. An AI-written audit of the repository at 3cdf6e5 (a Google Doc in the author's Drive, "Retractbench Claude Code Runbook") was checked claim by claim against main. Fixes for the claims that held are in this branch (science and statistics) and a second branch (packaging and CI). No result file and no earlier entry is changed; past runs are not re-run.
+
+The audit's main research claim does not hold for any reported number. It says `PrecomputedRomeEditor` forces the edited matrix into float32 even when the model is loaded in bfloat16, and that this may explain the q=3 gap on the paper's relations. The first half is true (the editor did not pass `weight_dtype` on). But every SVD result in the write-up and the rel31 check ran with `--dtype float32`, the authors' config has `fp16: false`, and their reversal script works on the float32 matrix (2026-11-24 entry, PR 5). With a float32 model the wrapper changes nothing. The audit also places the rel31 q=3 gap on Qwen2.5-1.5B; it is on 7B. Precision was already ruled out as the cause of the gap (2026-11-24). `weight_dtype` is now passed through, and `sweep_svd_q.py` takes `--weight-dtype`, for later bf16 work.
+
+Changes that would make past numbers come out differently if re-run:
+- MMD p-values (`equality.two_sample_test`): the A/B labels are now shuffled within each prompt by default. Each probe has a fixed 10 samples per side, so under the null samples are exchangeable only within a probe; the earlier global shuffle also changed how many base and undone samples each probe had. Gao et al. draw prompts at random, so the global shuffle is exact in their setting, and their package uses it. `run_stat_undo.py --global-permutation` reproduces the earlier p-values (bitwise, except for the tie rule below). A simulation with this design (11 prompts, 10 samples per side, 20 tokens, 40 data sets each): under the null both reject 5%; with a real shift the within-prompt test rejected 35% against 25%, and 4 of 40 decisions differed. So the earlier MMD rejection counts are, if anything, conservative.
+- Ties in the permutation count: a permuted statistic within 1e-12 of the observed one now counts as at least as large. The A/B-swapped split of a balanced design has the same statistic but can differ in the last bit.
+- `run_stat_undo.py` sampling seeds: unchanged up to 100 cases (every run so far), so earlier runs reproduce. Above 100 cases the old scheme gave two (mode, case) pairs the same seed; the stride now grows with the case count.
+- `separability.recall_at_budget`: the threshold just above an observed distance is now the next float (`math.nextafter`) instead of distance + 1e-9. Reported `eps_at_*pct_hard` values would move by about 1e-9; recall changes only if two distances were within 1e-9 of each other.
+
+Changes that don't move any past number: `run_matched.py --calib-cases` sets eps on a separate case file (default unchanged: eps matched on the same cases, so hard-negative locality there is near the budget by construction, which is the point of the matched comparison but is not an out-of-sample measurement); the eps index is bounds-checked. A NaN distance now raises an error. GRACE and our ROME editor stop with an error on a non-finite loss instead of storing NaN. GRACE refuses a one-token prompt on a tokenizer without BOS, where the only position is the attention sink. `subject_last_index` returns the same index as before whenever the prefix tokenizes the same as the start of the full prompt (not checked against the case files here, because the Qwen tokenizer couldn't be downloaded in this environment), and uses the fast tokenizer's character offsets when a merge crosses the end of the subject. The layer index of exported edits is read with a pattern instead of a fixed position in the name.
+
+Claims checked and not changed:
+- `subtract_applied` undo mode: a new experiment option, not a fix; not added.
+- Codebook distances with a 3-D broadcast: a memory cost, not a correctness problem; the matmul form would change distances in the last bits. Not changed.
+- eos handling: `rome.py` and `grace.py` already take the first id of a list; `run_stat_undo.py` uses the tokenizer's `eos_token_id`, which is a single id or None, and None doesn't crash. Not changed.
+- Shared base sample across undo modes: by design (each post-undo sample is compared with the same base sample). Each test is valid; p-values of different modes on one case are correlated. Now said in the script's docstring.
+- Median in `summarize_distances`: it is the upper median; documented rather than changed, so summaries stay comparable.
+
+## 2026-12-01: plan and predictions, the authors' declared library versions (not yet run)
+
+Why: the 2026-11-24 (12:50) code read left one candidate for the q=3 gap that can be tested cheaply: the library versions. Our export image has Python 3.10, torch 2.0.1 and numpy 1.23.5; the authors' `env.yml` declares Python 3.9.12, torch 1.11.0 (cudatoolkit 11.3) and numpy 1.26.4. Both have transformers 4.46.2. If the versions change how large ROME's update comes out, that could explain why the paper's edits are removed by one to three components and ours are not.
+
+Two things found while setting this up (no GPU):
+- The 2026-11-24 read covered `reversing_single_edits.py`. The script that makes the stored edits is `trace-and-reverse/src/edit_and_store_weights.py`, read now (checkout d783bc1). It makes each edit the same way: a new `BaseEditor` per case, `editor.edit(...)` with the CounterFact prompt, subject, `target_true` and `target_new` strings, `sequential_edit=True` (for a single request this only means the weights are not put back afterwards), keeps the edit only if EasyEdit's `rewrite_acc` is 1.0, and saves the whole edited matrix in float32. Nothing in it would make the update larger than ours.
+- `env.yml` cannot be installed exactly as written. It pins `peft==0.7.1` in its pip list, and peft 0.7.1 declares `torch>=1.13` (checked with `uv pip compile`, Python 3.9, Linux). Installing that pip list after the conda torch 1.11.0 would have made pip replace torch with a newer one, so the torch the authors actually ran is not known from the file. This test uses the declared torch 1.11.0 and installs peft without its dependencies. If the edits come out the same under torch 1.11 and 2.0.1, a later torch version is not a likely cause either, but that is an inference, not a test.
+
+Design:
+- The same 62 cases as the 2026-11-23 run (`cases/counterfact_rel31x2.jsonl`), the same unchanged 7B config, the same export script, Modal A100 80GB, float32. Only the image changes: `paper_env_image` in `scripts/modal_app.py` (`--step export --env paper`), pins in `scripts/modal/requirements_paper_env.txt`, whose header lists every departure from `env.yml`. The export now also records the Python and numpy versions in its meta.
+- Comparison: `scripts/compare_exports.py`, edit by edit, against `data/easyedit_rome/rel31_7b.pt`. Per edit: the Frobenius norm of the rank-one update in each file, the ratio new/old, and the cosine between the two updates as matrices. It also reports whether ROME's context templates were the same in both runs; they are sampled once per run, and if they differ, small differences in the edits come from that alone.
+- Runbook: `docs/RUN_paper_env.md`. One export (about 12 A100 minutes); the comparison runs on the PC. The q sweep on the new edits runs only if the decision rule below calls for it.
+- Limits: one run per environment; the authors' real environment is not known exactly (above).
+
+Predictions:
+1. All 62 edits reach rewrite_acc 1.0 in the new environment, as they did on Nov 23.
+2. If the context templates are the same: median norm ratio new/old between 0.98 and 1.02, every edit within 0.9-1.1, median cosine at least 0.99.
+3. If the templates differ: median norm ratio between 0.9 and 1.1, median cosine at least 0.9.
+4. Either way, no edit's norm reaches the unedited matrix's top singular value (8.43); the largest on Nov 23 was 7.62.
+
+Decision rule, fixed before the run:
+- If the median norm ratio is between 0.9 and 1.1: the library versions are ruled out as the cause of the q=3 gap (for torch 1.11 against 2.0.1), no sweep is run, and the next step is the question to the authors from the 2026-11-24 entry.
+- If the median ratio is 1.5 or more: the q sweep runs on the new edits. If first-token reversal at q=3 then comes within the 95% interval of the paper's 53.6%, the write-up says the gap comes from the library versions.
+- Anything in between: reported as it is; whether to run the sweep is the author's decision.
+
 ## 2026-11-24 (12:50): Code read, the authors' reversal script against ours; the q=3 gap is not explained, but it is narrowed to the size of the edit
 
 No GPU. Read: `trace-and-reverse/src/reversing_single_edits.py` and `hparams/trace-and-reverse/ROME/Qwen2.5-7B.yaml` in the authors' repository (checkout d783bc1), against `scripts/sweep_svd_q.py`, `drop_top_singular` in `src/retractbench/editors/rome.py` and `scripts/easyedit_rome_export.py`. Paper figures below are from arXiv 2505.20819v2 (Tables 2 and 3, Qwen2.5-7B column); the columns not already in this log were read through an automated page reader and should be checked by eye against the PDF before they are quoted anywhere.

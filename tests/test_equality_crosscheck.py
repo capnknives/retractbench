@@ -42,7 +42,7 @@ def test_pvalues_agree_within_monte_carlo_error():
     m = 6
     pa, ca = _draw(rng, [np.array([0.5, 0.3, 0.2])] * m, 10, 8)
     pb, cb = _draw(rng, [np.array([0.4, 0.3, 0.3])] * m, 10, 8)
-    ours = two_sample_test(pa, ca, pb, cb, n_permutations=2000, seed=0)["p_value"]
+    ours = two_sample_test(pa, ca, pb, cb, n_permutations=2000, seed=0, stratify=False)["p_value"]
     theirs, _ = run_two_sample_test(CompletionSample(prompts=pa, completions=ca, m=m),
                                     CompletionSample(prompts=pb, completions=cb, m=m),
                                     pvalue_type="permutation_pvalue", stat_type="mmd_hamming", b=2000)
