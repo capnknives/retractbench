@@ -64,7 +64,9 @@ retractbench separability --model Qwen/Qwen2.5-1.5B --cases cases/counterfact_10
 python scripts/run_matched.py --cases cases/counterfact_100_seed0.jsonl --tag cf100
 ```
 
-CI runs the harness tests on Python 3.10 and 3.12 without torch; it does not run the torch editor tests or any real-model run.
+CI runs the harness tests on Python 3.10 and 3.12 without torch, the full suite with CPU torch (the editor tests on a tiny random model, no downloads), a plain `pip install .` import check and ruff's pyflakes rules. It does not run any real-model experiment.
+
+Result JSON is standard JSON: an empty metric is written as `null`, not `NaN` (from 2026-12-05; earlier files contain `NaN`, which Python's `json` reads but strict parsers reject).
 
 Results go to `results/` as JSON (full outputs for every probe) and a Markdown summary, with the git commit, config and library versions recorded.
 

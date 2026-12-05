@@ -4,6 +4,8 @@ import json
 import subprocess
 from types import SimpleNamespace
 
+import pytest
+
 from retractbench import provenance
 from retractbench.report import run_meta
 
@@ -64,3 +66,11 @@ def test_run_meta_always_has_provenance():
     assert m["model"] == "m" and "provenance" in m and m["provenance"]["git"]["source"] == "git"
     custom = {"marker": True}
     assert run_meta("ed", {}, extra={"provenance": custom})["provenance"] == custom
+
+
+def test_collect_records_model_dtype_and_determinism():
+    torch = pytest.importorskip("torch")
+    model = torch.nn.Linear(2, 2).to(torch.bfloat16)
+    p = provenance.collect(model=model)
+    assert p["model_dtype"] == "torch.bfloat16"
+    assert set(p["determinism"]) == {"deterministic_algorithms", "cudnn_deterministic", "cudnn_benchmark"}

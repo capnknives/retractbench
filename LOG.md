@@ -4,6 +4,20 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-05: Packaging, result JSON and CI fixes from the outside AI audit
+
+No GPU, no new runs. The packaging and CI half of the audit described in the other 2026-12-05 entry (science and statistics, separate branch). What held and was fixed:
+- `pip install retractbench` without extras could not import `retractbench.equality`: numpy was only a dev extra. It is now a core dependency; CI checks a plain install.
+- `case_divergence` (graded KL) set the editor's `revoke_mode` and `svd_q` and left them changed; they are now restored, also on an error. An empty prompt now raises instead of reading position -1. Results are unaffected: `run_kl.py` makes one editor per run and every prompt has tokens.
+- `report.save_run` wrote `NaN` for empty metric buckets, which is not standard JSON. It now writes `null` (in memory the value is still NaN, and the Markdown summary is unchanged). Earlier result files are left as they are, as the rules require.
+- Provenance now records the model's dtype and torch's determinism switches.
+- CI now also runs the torch tests on CPU (they skipped before), a clean-install import check and ruff's pyflakes rules; the two findings (an unused import and a dead loop in `ci_headline.py` whose result was overwritten) are removed.
+Claims checked and not changed:
+- Second-resolution file names colliding: a run takes minutes and the name includes the editor and tag, so no realistic collision. Not changed (the scripts' summary files use local time and `save_run` uses UTC; noted, not changed, so file names stay sortable as before).
+- `--editor`, `--revision`, `--seed` for the CLI: new features, not fixes.
+- A `torch_dtype=` fallback for the PR 6 environment: PR 6 makes the edits with the authors' script and EasyEdit's own model loading, not ours, so it doesn't apply. Our scripts' `dtype=` needs a recent transformers; the environment that produced the results pins 5.20.2.
+- Full ruff (68 style findings): only the pyflakes rules are run, to keep the change reviewable.
+
 ## 2026-11-23 (22:30): The paper's own relations, 62 edits on Qwen2.5-7B: results against the predictions
 
 Runs (plan and predictions in the "2026-11-23: plan and predictions" entry below, committed in d7b2e4a before any run; all runs from 5ae87fa, clean, recorded in each file's `meta.provenance`; runbook `docs/RUN_rel31.md`). Modal A100 80GB, float32, the authors' unchanged 7B config. Run files copied from the volume unchanged (SHA256 of each copy checked against the fetched file).

@@ -58,10 +58,6 @@ def main():
         k = sum(bool(c["revocation_exact"]) for c in cases)
         rows.append(row(f"{name}: exact revoke", k, n, *wilson(k, n)))
         # target probes per case = edited prompt + paraphrases; leak rate per case is flags / probes
-        pairs = []
-        for c in cases:
-            n_probes = 1 + sum(1 for p in c["outputs"]) * 0  # placeholder replaced below
-            pairs.append(c)
         pairs = [(round(c["target_leak_after_revoke"] * c["_n_target"]), c["_n_target"])
                  for c in cases] if cases and "_n_target" in cases[0] else None
         if pairs is None:
