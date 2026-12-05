@@ -25,6 +25,31 @@ Claims checked and not changed:
 - Shared base sample across undo modes: by design (each post-undo sample is compared with the same base sample). Each test is valid; p-values of different modes on one case are correlated. Now said in the script's docstring.
 - Median in `summarize_distances`: it is the upper median; documented rather than changed, so summaries stay comparable.
 
+## 2026-12-01: plan and predictions, the authors' declared library versions (not yet run)
+
+Why: the 2026-11-24 (12:50) code read left one candidate for the q=3 gap that can be tested cheaply: the library versions. Our export image has Python 3.10, torch 2.0.1 and numpy 1.23.5; the authors' `env.yml` declares Python 3.9.12, torch 1.11.0 (cudatoolkit 11.3) and numpy 1.26.4. Both have transformers 4.46.2. If the versions change how large ROME's update comes out, that could explain why the paper's edits are removed by one to three components and ours are not.
+
+Two things found while setting this up (no GPU):
+- The 2026-11-24 read covered `reversing_single_edits.py`. The script that makes the stored edits is `trace-and-reverse/src/edit_and_store_weights.py`, read now (checkout d783bc1). It makes each edit the same way: a new `BaseEditor` per case, `editor.edit(...)` with the CounterFact prompt, subject, `target_true` and `target_new` strings, `sequential_edit=True` (for a single request this only means the weights are not put back afterwards), keeps the edit only if EasyEdit's `rewrite_acc` is 1.0, and saves the whole edited matrix in float32. Nothing in it would make the update larger than ours.
+- `env.yml` cannot be installed exactly as written. It pins `peft==0.7.1` in its pip list, and peft 0.7.1 declares `torch>=1.13` (checked with `uv pip compile`, Python 3.9, Linux). Installing that pip list after the conda torch 1.11.0 would have made pip replace torch with a newer one, so the torch the authors actually ran is not known from the file. This test uses the declared torch 1.11.0 and installs peft without its dependencies. If the edits come out the same under torch 1.11 and 2.0.1, a later torch version is not a likely cause either, but that is an inference, not a test.
+
+Design:
+- The same 62 cases as the 2026-11-23 run (`cases/counterfact_rel31x2.jsonl`), the same unchanged 7B config, the same export script, Modal A100 80GB, float32. Only the image changes: `paper_env_image` in `scripts/modal_app.py` (`--step export --env paper`), pins in `scripts/modal/requirements_paper_env.txt`, whose header lists every departure from `env.yml`. The export now also records the Python and numpy versions in its meta.
+- Comparison: `scripts/compare_exports.py`, edit by edit, against `data/easyedit_rome/rel31_7b.pt`. Per edit: the Frobenius norm of the rank-one update in each file, the ratio new/old, and the cosine between the two updates as matrices. It also reports whether ROME's context templates were the same in both runs; they are sampled once per run, and if they differ, small differences in the edits come from that alone.
+- Runbook: `docs/RUN_paper_env.md`. One export (about 12 A100 minutes); the comparison runs on the PC. The q sweep on the new edits runs only if the decision rule below calls for it.
+- Limits: one run per environment; the authors' real environment is not known exactly (above).
+
+Predictions:
+1. All 62 edits reach rewrite_acc 1.0 in the new environment, as they did on Nov 23.
+2. If the context templates are the same: median norm ratio new/old between 0.98 and 1.02, every edit within 0.9-1.1, median cosine at least 0.99.
+3. If the templates differ: median norm ratio between 0.9 and 1.1, median cosine at least 0.9.
+4. Either way, no edit's norm reaches the unedited matrix's top singular value (8.43); the largest on Nov 23 was 7.62.
+
+Decision rule, fixed before the run:
+- If the median norm ratio is between 0.9 and 1.1: the library versions are ruled out as the cause of the q=3 gap (for torch 1.11 against 2.0.1), no sweep is run, and the next step is the question to the authors from the 2026-11-24 entry.
+- If the median ratio is 1.5 or more: the q sweep runs on the new edits. If first-token reversal at q=3 then comes within the 95% interval of the paper's 53.6%, the write-up says the gap comes from the library versions.
+- Anything in between: reported as it is; whether to run the sweep is the author's decision.
+
 ## 2026-11-24 (12:50): Code read, the authors' reversal script against ours; the q=3 gap is not explained, but it is narrowed to the size of the edit
 
 No GPU. Read: `trace-and-reverse/src/reversing_single_edits.py` and `hparams/trace-and-reverse/ROME/Qwen2.5-7B.yaml` in the authors' repository (checkout d783bc1), against `scripts/sweep_svd_q.py`, `drop_top_singular` in `src/retractbench/editors/rome.py` and `scripts/easyedit_rome_export.py`. Paper figures below are from arXiv 2505.20819v2 (Tables 2 and 3, Qwen2.5-7B column); the columns not already in this log were read through an automated page reader and should be checked by eye against the PDF before they are quoted anywhere.

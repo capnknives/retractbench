@@ -175,12 +175,12 @@ These are the questions the current results leave open, roughly in the order the
 | --- | --- |
 | Nov 2-3, 2026 (done) | SVD reversal on genuine ROME edits from the authors' code: Qwen2.5-1.5B and Qwen2.5-7B (authors' config, cloud A100); dev sweeps; test sets at q=3, 10 and 15; truncation controls for every setting; probability scores; MMD distribution test with controls; graded KL test; independent review of the write-up; hand-labelled leaks; resumable export |
 | Nov 23, 2026 (done) | The paper's own relations on 7B (62 edits): q=10 and q=15 agree with the paper, q=3 does not |
-| Next | Run the authors' reversal script on the same 62 edits; then the write-up, a tagged release archived on Zenodo for a citable DOI, and a note to the authors |
+| Next | Re-make the same 62 edits in the authors' declared library versions and run the authors' reversal script on them (LOG 2026-12-01, runbook `docs/RUN_paper_env.md`); then the write-up, a tagged release archived on Zenodo for a citable DOI, and a note to the authors |
 | After the write-up | Open questions 2-6 above; arXiv once an endorser is found (cs.CL needs one) |
 
 ## Status
 
-The runs behind the first write-up are done and logged. The write-up is on hold until the q=3 gap against the paper is explained or clearly reported (see "The paper's own facts" above). See [LOG.md](LOG.md) for the working log, including predictions made before each run, what failed, and every correction.
+The runs behind the first write-up are done and logged. The write-up is on hold until the q=3 gap against the paper is explained or clearly reported (see "The paper's own facts" above). The next check re-makes the same edits in the authors' declared library versions (LOG 2026-12-01, runbook `docs/RUN_paper_env.md`). See [LOG.md](LOG.md) for the working log, including predictions made before each run, what failed, and every correction.
 
 ## How to cite
 
