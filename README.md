@@ -14,9 +14,13 @@ Model-editing methods (GRACE, WISE, ROME/MEMIT, LoRA adapters, trained KV caches
 
 For approximate undo methods it also runs a **control**: the same undo applied to a model that was never edited. That separates "the undo left the edit behind" from "the undo changed the model by itself".
 
-## Results so far (Nov 3, 2026)
+## Results so far
 
-The SVD-truncation reversal of Youssef et al. (ICLR 2026), with genuine ROME edits made by the authors' own EasyEdit code. 100 CounterFact test edits per model, 11 probes each, 8 greedy tokens. q (the number of singular components dropped) was chosen on a separate 20-edit dev set by the 5-token criterion.
+The SVD-truncation reversal of Youssef et al. (ICLR 2026), on genuine ROME edits. The edits are made by the EasyEdit code shipped in the authors' repository, with their Qwen2.5-7B configuration unchanged. The undo and the scoring run in this harness (`editors/precomputed.py`, `scripts/sweep_svd_q.py`); the truncation is tested to rebuild the same matrix as the authors' code (`tests/test_rome_tiny.py`). The authors' own end-to-end reversal script (`reversing_single_edits.py`) has not been run here.
+
+### Main comparison (Nov 3, 2026)
+
+100 CounterFact test edits per model, 11 probes each, 8 greedy tokens. q (the number of singular components dropped) was chosen on a separate 20-edit dev set by the 5-token criterion.
 
 | | Qwen2.5-7B (authors' config), q=15 | Qwen2.5-1.5B, q=3 | Restore or subtract (both models) |
 | --- | --- | --- | --- |
@@ -27,7 +31,21 @@ The SVD-truncation reversal of Youssef et al. (ICLR 2026), with genuine ROME edi
 | ES after undo (control; base about 0.18) | 0.30 (0.17) | 0.69 (0.22) | equal to base |
 | Sampled output flagged by the MMD test (control) | 6/100 (5/100) | 45/100 (8/100) | 1-7/100 |
 
-In short: on the authors' model at a well-chosen setting, the SVD undo gets close to the original (the edit is mostly removed, and sampled output is indistinguishable from the original), but never exactly. On the smaller model it is far off. Only an undo that keeps the edit (restore or subtract) is exact. The full numbers, both settings and every correction are in [LOG.md](LOG.md), entries for 2026-11-02 and 2026-11-03.
+In short: on the authors' model at the setting the dev set picks (q=15), the SVD undo removes most of the edit (the removed answer leaks on 3% of probes against 0.7% for the control, and the sampling test does not tell the undone model from the original). But the edit's own prompts do not come back: the edited prompt gives the original answer in 30 of 100 cases, against 63 when the same truncation is applied to a model that was never edited, and a small preference for the edit's answer remains. On the smaller model, at the setting its dev set picks, the edit often survives. Only an undo that keeps the edit (restore or subtract) gives the model back exactly. The full numbers, every setting and every correction are in [LOG.md](LOG.md), entries for 2026-11-02 and 2026-11-03.
+
+### The paper's own facts (Nov 23, 2026)
+
+Our 100 test edits are a random sample of CounterFact; the paper's are the first records of each large relation. To see whether that explains the difference between our curve and the paper's, the same pipeline ran on 62 edits on Qwen2.5-7B: the first 2 records of each of the paper's 31 relations (`cases/counterfact_rel31x2.jsonl`). All 62 edits pass the authors' own success filter. First-token reversal on the edited prompt, with 95% Wilson intervals:
+
+| q | Ours (62 edits) | Paper, Table 2 (310 edits) |
+| --- | --- | --- |
+| 3 | 6/62 = 9.7% (4.5-19.5%) | 53.6% |
+| 10 | 41/62 = 66.1% (53.7-76.7%) | 62.9% |
+| 15 | 45/62 = 72.6% (60.4-82.1%) | 62.6% |
+
+At q=10 and q=15 our figures agree with the paper's. At q=3 they do not, and using the paper's own selection of facts did not close the gap. **The q=3 gap is unexplained.** The edits come from the authors' code and the truncation matches theirs, so the open candidates are how the paper scores reversal (its code stores 5-token predictions; how they become the reported rate is not in the repository) and anything else in its reversal script. The next step is to run that script on the same 62 edits.
+
+The main finding held on these facts. At q=15, on the edit's own prompts, the undone model's answers are 11.7 times (7.5-17.0) further from the original than truncation alone leaves them (answer KL), and 1.04 times (1.01-1.07) away from the edit. Details: [LOG.md](LOG.md), 2026-11-23.
 
 ## Metrics
 
@@ -68,7 +86,7 @@ CI runs the harness tests on Python 3.10 and 3.12 without torch; it does not run
 
 Results go to `results/` as JSON (full outputs for every probe) and a Markdown summary, with the git commit, config and library versions recorded.
 
-Models too big for a local GPU in float32 (Qwen2.5-7B) run on a rented A100 through [Modal](https://modal.com), with the same scripts. `scripts/modal_app.py` builds the authors' environment for the export and ours for scoring, on one shared volume:
+Everything on Qwen2.5-1.5B, including the authors' EasyEdit export in float32 (about 7.7 of 8 GB, about 105 s per edit), runs on a single 8 GB GPU (an RTX 3070). Models too big for a local GPU in float32 (Qwen2.5-7B) run on a rented A100 through [Modal](https://modal.com), with the same scripts. `scripts/modal_app.py` builds the authors' environment for the export and ours for scoring, on one shared volume:
 
 ```bash
 pip install modal && modal token new          # in its own venv
@@ -85,6 +103,8 @@ modal volume get retractbench-vol rb/results/ ./from_modal/
 | --- | --- |
 | `cases/fictional_v0.jsonl` | 5 hand-written fictional facts, each with 3 paraphrases, 3 unrelated prompts and 3 hard negatives. |
 | `cases/counterfact_100_seed0.jsonl` | 100 records sampled from CounterFact (Meng et al., 2022) with a fixed seed; 2 paraphrases, 5 neighborhood prompts as hard negatives, 3 prompts from other relations as unrelated. Rebuild with `scripts/make_counterfact_cases.py`. |
+| `cases/counterfact_dev20_seed1.jsonl` | 20 CounterFact records, disjoint from the test set, used only to choose q. |
+| `cases/counterfact_rel31x2.jsonl` | The first 2 records of each of the 31 CounterFact relations the paper uses (62 cases), disjoint from the two sets above. Built with `scripts/make_counterfact_cases.py --per-relation 2`. |
 
 ## Editors
 
@@ -130,23 +150,37 @@ retractbench is not the first work to ask whether model edits can be undone. Its
 
 - **Return-to-model, not return-to-fact.** Most reversal work counts an undo as successful when the original fact comes back. retractbench asks whether the original *model* comes back. On our ROME-style runs these diverge sharply: a counter-edit to the true object restores the fact on 99% of prompts but leaves only 1% identical to the base model (LOG.md, 2026-11-01).
 
+**Other work this builds on**
+- Holmov, Youssef, Schoots & Seifert, *One Mask to Rule Them All: On Hidden Facts after Editing and How to Find Them*, 2026: a learned mask that reverses ROME and MEMIT edits.
+- Youssef, Zhao, Seifert & Schlötterer, *Has this Fact been Edited? Detecting Knowledge Edits in Language Models*, NAACL 2025.
+- Gao, Liang & Guestrin, *Model Equality Testing: Which Model Is This API Serving?*, ICLR 2025: the Hamming-MMD test used for sampled outputs. [arXiv:2410.20247](https://arxiv.org/abs/2410.20247)
+- Bourtoule et al., *Machine Unlearning*, IEEE S&P 2021: exact unlearning by keeping what is needed to retrain, the same trade as keeping an edit to undo it.
+
 How the closest reversal papers score success: Youssef et al. (ICLR 2026, arXiv 2505.20819) score the next token only; Caddeo et al. compare log-probabilities of the new and original targets and describe the result as "behavioral recovery"; the revert "is not considered a perfect inverse". retractbench scores every generated token on every probe against the base model, plus the distributional test above. We know of no reversal paper that scores exact multi-token output; that is a search result, not a proof.
+
+## Open questions
+
+These are the questions the current results leave open, roughly in the order they would be tackled.
+
+1. **Why does q=3 disagree with the paper?** Run the authors' reversal script end to end on the same 62 edits and score its raw output both ways.
+2. **Where does the undo leave damage?** Per-position KL on every probe and on generic text, not only averaged over each answer.
+3. **How much can the sampling test see?** Calibrate its power (10, 20 and 50 samples per probe), so that "not flagged" has a known meaning.
+4. **Is it a Qwen effect?** Repeat on a second model family.
+5. **Do undo-by-design editors keep their promise?** GRACE rollback and LoRA-per-edit, single and in sequences, under the same return-to-model standard.
+6. **Batches and sequences.** MEMIT batch-minus-one and AlphaEdit sequential removal, scored against the model that never received the removed edit.
 
 ## Roadmap
 
 | When | What |
 | --- | --- |
-| Nov 2–3, 2026 (done) | SVD reversal on genuine ROME edits from the authors' code: Qwen2.5-1.5B and Qwen2.5-7B (authors' config, cloud A100); dev sweeps; test sets at q=3, 10 and 15; truncation controls for every setting; probability scores; MMD distribution test with controls; independent review of the write-up; hand-labelled leaks; resumable export |
-| Nov 23 – Dec 2026 | Paper-selection check, 62 edits (done); code read of the authors' scripts (done); the same edits in the authors' declared library versions (planned) |
-| After that check | Preview to Youssef et al. |
-| Then | Blog post with the code on GitHub; tagged release archived on Zenodo for a citable DOI. arXiv once an endorser is found (cs.CL needs one) |
-| Nov – Dec 2026 | MMD power calibration (10/20/50 samples per probe, Benjamini-Hochberg across edits, pooled test); GRACE rollback through EasyEdit, one edit and one removed from a sequence of 10/100; LoRA-per-edit, unmerged and merged-then-subtracted |
-| Dec 2026 – Jan 2027 | MEMIT batch-minus-one and AlphaEdit sequential removal, scored against the batch-minus-one model; a second model family (Llama or Gemma); relearning test; multi-hop leak probes |
-| Feb – Mar 2027 | Workshop short paper; decide whether to contribute a revocation evaluator to EasyEdit |
+| Nov 2-3, 2026 (done) | SVD reversal on genuine ROME edits from the authors' code: Qwen2.5-1.5B and Qwen2.5-7B (authors' config, cloud A100); dev sweeps; test sets at q=3, 10 and 15; truncation controls for every setting; probability scores; MMD distribution test with controls; graded KL test; independent review of the write-up; hand-labelled leaks; resumable export |
+| Nov 23, 2026 (done) | The paper's own relations on 7B (62 edits): q=10 and q=15 agree with the paper, q=3 does not |
+| Next | Re-make the same 62 edits in the authors' declared library versions and run the authors' reversal script on them (LOG 2026-12-01, runbook `docs/RUN_paper_env.md`); then the write-up, a tagged release archived on Zenodo for a citable DOI, and a note to the authors |
+| After the write-up | Open questions 2-6 above; arXiv once an endorser is found (cs.CL needs one) |
 
 ## Status
 
-First write-up in preparation; nothing is published yet. Since the Nov 3 results: the graded KL test (LOG 2026-11-03 21:12) and a check on the paper's own selection of facts, 62 edits on Qwen2.5-7B (LOG 2026-11-23 22:30). That check matched the paper at q=10 and q=15 but not at q=3 (9.7% against 53.6%), and a code read (LOG 2026-11-24) narrowed the gap to the size of the edit. Next: re-making the same edits in the authors' declared library versions (LOG 2026-12-01, runbook `docs/RUN_paper_env.md`). See [LOG.md](LOG.md) for the working log, including predictions made before each run, what failed, and every correction.
+The runs behind the first write-up are done and logged. The write-up is on hold until the q=3 gap against the paper is explained or clearly reported (see "The paper's own facts" above). The next check re-makes the same edits in the authors' declared library versions (LOG 2026-12-01, runbook `docs/RUN_paper_env.md`). See [LOG.md](LOG.md) for the working log, including predictions made before each run, what failed, and every correction.
 
 ## How to cite
 
