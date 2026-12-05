@@ -82,6 +82,26 @@ def gpu_info() -> dict:
     return info
 
 
+def determinism() -> dict:
+    """torch's determinism switches, if torch is importable (greedy decoding on GPU can
+    still differ across hardware and library versions)."""
+    try:
+        import torch
+    except ImportError:
+        return {"torch": None}
+    return {"deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+            "cudnn_deterministic": torch.backends.cudnn.deterministic,
+            "cudnn_benchmark": torch.backends.cudnn.benchmark}
+
+
+def model_dtype(model) -> str | None:
+    """dtype of the model's first parameter, e.g. "torch.float32"."""
+    try:
+        return str(next(model.parameters()).dtype)
+    except (AttributeError, StopIteration, TypeError):
+        return None
+
+
 def model_revision(model) -> str | None:
     """The Hugging Face snapshot (commit hash) a model was loaded from, if transformers recorded it."""
     config = getattr(model, "config", None)
@@ -105,5 +125,7 @@ def collect(inputs: dict | None = None, model=None) -> dict:
         "gpu": gpu_info(),
         "modal": {k: os.environ[k] for k in MODAL_KEYS if k in os.environ},
         "model_revision": model_revision(model) if model is not None else None,
+        "model_dtype": model_dtype(model) if model is not None else None,
+        "determinism": determinism(),
         "inputs_sha256": {k: sha256_file(v) for k, v in (inputs or {}).items()},
     }

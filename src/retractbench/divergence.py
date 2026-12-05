@@ -21,7 +21,10 @@ Needs torch. Used by scripts/run_kl.py; mechanics are tested on the tiny random 
 """
 from __future__ import annotations
 
-import torch
+try:
+    import torch
+except ImportError as e:  # pragma: no cover - only without the torch extra
+    raise ImportError("retractbench.divergence needs torch: pip install 'retractbench[torch]'") from e
 
 from .types import EditCase
 
@@ -55,6 +58,8 @@ def position_logprobs(model, prompt_ids: torch.Tensor, cont_ids: torch.Tensor) -
     prompt_ids and cont_ids are 1 x n tensors. Row i is the distribution over the token
     that follows prompt + cont_ids[:i].
     """
+    if prompt_ids.shape[1] < 1:
+        raise ValueError("empty prompt: there is no position that predicts the first continuation token")
     ids = torch.cat([prompt_ids, cont_ids], dim=-1)
     logits = model(ids).logits[0].float()
     start = prompt_ids.shape[1] - 1
@@ -96,19 +101,24 @@ def case_divergence(ed, case: EditCase, conditions: list[tuple[str, str, int]],
     conditions: (name, revoke_mode, svd_q), e.g. ("svd15", "svd", 15). One editor is
     reused across conditions by setting its revoke_mode and svd_q before each undo
     (both are read in RomeEditor.revoke). The edited model (before any undo) is
-    compared once, with the first condition. The editor is reset after each condition.
+    compared once, with the first condition. The editor is reset after each condition,
+    and its own revoke_mode and svd_q are put back at the end, also on an error.
     """
     ref = base_reference(ed, case, max_new_tokens)
     result = {"base": {p: {"type": r["type"], "n_tokens": int(r["c_ids"].shape[1]),
                            "top2_gap": [round(x, 6) for x in top2_gap(r["logp"]).tolist()]}
                        for p, r in ref.items()},
               "conditions": {}}
-    for i, (name, mode, q) in enumerate(conditions):
-        ed.revoke_mode, ed.svd_q = mode, q
-        h = ed.apply(case)
-        if i == 0:
-            result["conditions"]["edited"] = compare_to_reference(ed, ref)
-        ed.revoke(h)
-        result["conditions"][name] = compare_to_reference(ed, ref)
-        ed.reset()
+    orig = (ed.revoke_mode, ed.svd_q)
+    try:
+        for i, (name, mode, q) in enumerate(conditions):
+            ed.revoke_mode, ed.svd_q = mode, q
+            h = ed.apply(case)
+            if i == 0:
+                result["conditions"]["edited"] = compare_to_reference(ed, ref)
+            ed.revoke(h)
+            result["conditions"][name] = compare_to_reference(ed, ref)
+            ed.reset()
+    finally:
+        ed.revoke_mode, ed.svd_q = orig
     return result

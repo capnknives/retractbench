@@ -2,12 +2,26 @@
 from __future__ import annotations
 
 import json
+import math
 import platform
 from datetime import datetime, timezone
 from pathlib import Path
 
 from . import provenance
 from .types import CaseResult, EditCase
+
+
+def strict_json(obj):
+    """obj with every NaN or infinite float replaced by None, so json.dumps(allow_nan=False)
+    writes standard JSON (null) instead of the non-standard NaN token. Python's json reads
+    both; strict readers (browsers, jq, most other languages) reject NaN."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: strict_json(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [strict_json(v) for v in obj]
+    return obj
 
 
 def load_cases(path: str | Path) -> list[EditCase]:
@@ -63,7 +77,8 @@ def save_run(
 
     json_path = stem.with_suffix(".json")
     json_path.write_text(
-        json.dumps({"meta": meta, "summary": summary, "cases": [r.to_dict() for r in results]}, indent=2),
+        json.dumps(strict_json({"meta": meta, "summary": summary, "cases": [r.to_dict() for r in results]}),
+                   indent=2, allow_nan=False),
         encoding="utf-8",
     )
 

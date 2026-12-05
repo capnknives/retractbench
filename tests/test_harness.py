@@ -217,6 +217,18 @@ def test_summary_and_save(tmp_path):
     assert "| locality_hard |" in mp.read_text()
 
 
+def test_saved_json_is_strict_and_writes_nan_as_null(tmp_path):
+    results = run_suite(FakeEditor(), [CASE])
+    s = dict(summarize(results), empty_bucket=float("nan"))
+    jp, mp = save_run(results, s, "fake", {"x": float("inf")}, out_dir=tmp_path)
+    text = jp.read_text()
+    assert "NaN" not in text and "Infinity" not in text
+    data = json.loads(text)
+    assert data["summary"]["empty_bucket"] is None
+    assert data["meta"]["editor_config"]["x"] is None
+    assert "| empty_bucket | nan |" in mp.read_text()   # the Markdown summary is unchanged
+
+
 def test_counterfact_cases_carry_target_true():
     cases = load_cases("cases/counterfact_100_seed0.jsonl")
     assert len(cases) == 100 and all(c.target_true and c.target_true != c.target for c in cases)

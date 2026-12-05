@@ -17,7 +17,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, "src")
-from retractbench.harness import answers_with_target, mentions_target  # noqa: E402
+from retractbench.harness import mentions_target  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--editor", default="grace-subject-raw")
