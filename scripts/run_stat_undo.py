@@ -5,7 +5,8 @@ hard negatives) is sampled at temperature 1:
   - twice from the base model (independent seeds): base-vs-base is the null
     check, and should reject at about alpha;
   - once after edit + undo, for each undo mode.
-Each post-undo sample is compared with the first base sample using the
+Each post-undo sample is compared with the same first base sample (so the
+p-values of different modes on one case are correlated; each test is still valid) using the
 Hamming-MMD two-sample test of Gao et al. (ICLR 2025), see equality.py.
 
     python scripts/run_stat_undo.py --cases cases/counterfact_dev20_seed1.jsonl --tag ee_dev20 \
@@ -33,7 +34,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from retractbench.editors.precomputed import PrecomputedRomeEditor, load_easyedit_updates
+from retractbench.editors.precomputed import PrecomputedRomeEditor, layer_from_weight_name, load_easyedit_updates
 from retractbench.editors.rome import RomeEditor
 from retractbench.equality import pad_completions, two_sample_test
 from retractbench.gpu import check_gpu_free
@@ -63,6 +64,18 @@ def sample(ed, prompts: list[str], n: int, length: int, seed: int):
     return p_ids, pad_completions(comps, length)
 
 
+def sample_seeds(n_cases: int, i: int, mode_index: int = 0) -> tuple[int, int, int]:
+    """Sampling seeds for case i (counted from 1): (base A, base B, post-undo for this mode).
+
+    Before 2026-12-05 these were 1000 + i, 2000 + i and 3000 + 100 * mode + i, which give
+    two (mode, case) pairs the same seed once there are more than 100 cases. The old
+    values are kept for up to 100 cases, so earlier runs reproduce; beyond that the
+    stride grows with the case count, and past 999 cases the base offsets move too."""
+    stride = max(100, n_cases)
+    a0, b0, p0 = (1000, 2000, 3000) if n_cases <= 999 else (0, n_cases + 1, 2 * (n_cases + 1))
+    return a0 + i, b0 + i, p0 + stride * mode_index + i
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen2.5-1.5B")
@@ -79,6 +92,9 @@ def main():
     ap.add_argument("--length", type=int, default=20, help="tokens per completion")
     ap.add_argument("--permutations", type=int, default=1000)
     ap.add_argument("--alpha", type=float, default=0.05)
+    ap.add_argument("--global-permutation", action="store_true",
+                    help="shuffle A/B labels across all prompts, as in runs before 2026-12-05 "
+                         "(default: within each prompt, see equality.two_sample_test)")
     ap.add_argument("--null-edit", action="store_true",
                     help="with --deltas: replace every update by zeros (control for the undo modes)")
     args = ap.parse_args()
@@ -92,7 +108,7 @@ def main():
     updates = None
     if args.deltas:
         updates, dmeta, _ = load_easyedit_updates(args.deltas)
-        args.layer = int(dmeta["weight_name"].split(".")[2])
+        args.layer = layer_from_weight_name(dmeta["weight_name"])
         if args.null_edit:
             updates = {cid: torch.zeros_like(dW) for cid, dW in updates.items()}
 
@@ -103,6 +119,7 @@ def main():
         return RomeEditor(model, tok, layer=args.layer, revoke_mode=mode, covariance=args.covariance,
                           svd_q=args.svd_q)
 
+    stratify = not args.global_permutation
     base, per_case = {}, {c.id: {} for c in cases}
     t0 = time.time()
     for mi, mode in enumerate(args.modes):
@@ -112,16 +129,16 @@ def main():
             for i, c in enumerate(cases, 1):
                 pr = probes(c)
                 if c.id not in base:   # base samples: before any edit, with the editor's fp32 wrapper in place
-                    a = sample(ed, pr, args.n, args.length, seed=1000 + i)
-                    b = sample(ed, pr, args.n, args.length, seed=2000 + i)
+                    a = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i)[0])
+                    b = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i)[1])
                     base[c.id] = a
                     per_case[c.id]["base_vs_base"] = two_sample_test(*a, *b, n_permutations=args.permutations,
-                                                                     seed=i)
+                                                                     seed=i, stratify=stratify)
                 h = ed.apply(c)
                 ed.revoke(h)
-                post = sample(ed, pr, args.n, args.length, seed=3000 + 100 * mi + i)
+                post = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i, mi)[2])
                 ed.reset()
-                r = two_sample_test(*base[c.id], *post, n_permutations=args.permutations, seed=i)
+                r = two_sample_test(*base[c.id], *post, n_permutations=args.permutations, seed=i, stratify=stratify)
                 r["residual_fro"] = ed.revoke_log[-1]["residual_fro"]
                 per_case[c.id][ed.name] = r
                 print(f"  {i}/{len(cases)} {c.id}: p={r['p_value']:.3f} mmd={r['mmd']:.4f} "

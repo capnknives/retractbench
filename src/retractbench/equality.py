@@ -14,7 +14,8 @@ Implemented from the paper's equations (pure numpy), not their package:
   - kernel  k(z, z') = 1{x = x'} * sum_i 1{y_i = y'_i}   (their eq. 7 inside
     the prompt indicator), divided by L so it is unit-norm;
   - statistic: the MMD estimator as computed in the authors' package (mean over\n    same-prompt pairs; see mmd_from_gram for how this differs from eq. 4);
-  - p-value: the permutation procedure of their Algorithm 2.
+  - p-value: the permutation procedure of their Algorithm 2, by default with the
+    group labels shuffled within each prompt (see two_sample_test).
 H0 is "same distribution over completions for these prompts". The Hamming MMD is
 a pseudo-metric (their A.1): it can miss differences that leave every
 position's marginal distribution unchanged, so "not rejected" is not proof of
@@ -43,6 +44,8 @@ def hamming_gram(prompts: np.ndarray, completions: np.ndarray) -> np.ndarray:
     stopped before position i agree there."""
     n, L = completions.shape
     same_prompt = prompts[:, None] == prompts[None, :]
+    if L == 0:  # no positions to compare: every same-prompt pair counts as identical
+        return same_prompt.astype(np.float64)
     agree = np.zeros((n, n), dtype=np.float64)
     for i in range(L):  # loop over positions keeps memory at n x n
         col = completions[:, i]
@@ -73,14 +76,38 @@ def mmd_from_gram(K: np.ndarray, in_a: np.ndarray, same_prompt: np.ndarray) -> f
     return float(mean_same(a, a, True) + mean_same(b, b, True) - 2.0 * mean_same(a, b, False))
 
 
+# Permuted statistics within this of the observed one count as ties ("at least as
+# large"). The A/B-swapped split of a balanced design gives the same statistic, but
+# the sums run in a different order and can differ in the last bit.
+TIE_TOL = 1e-12
+
+
+def permute_within(in_a: np.ndarray, groups: list[np.ndarray], rng) -> np.ndarray:
+    """A random relabelling that shuffles in_a separately inside each group of rows,
+    so each group keeps its own number of A and B rows."""
+    out = np.empty_like(in_a)
+    for idx in groups:
+        out[idx] = rng.permutation(in_a[idx])
+    return out
+
+
 def two_sample_test(prompts_a, completions_a, prompts_b, completions_b,
-                    n_permutations: int = 1000, seed: int = 0) -> dict:
+                    n_permutations: int = 1000, seed: int = 0, stratify: bool = True) -> dict:
     """Hamming-MMD two-sample test with a permutation p-value (their Algorithm 2).
 
     p = (1 + #{permuted stat >= observed}) / (1 + B): the "+1" counts the
     observed split as one of the permutations, which keeps the test's
     false-positive rate at or below alpha (a common, slightly conservative
-    variant of the plain proportion in Algorithm 2)."""
+    variant of the plain proportion in Algorithm 2).
+
+    stratify=True (default) shuffles the A/B labels within each prompt. In
+    retractbench the prompts are fixed by design (n samples per probe on each
+    side), so under H0 samples are exchangeable only within a prompt; a global
+    shuffle also changes how many A and B samples each prompt has. Gao et al.
+    draw the prompt of every sample at random, which makes the global shuffle
+    exact in their setting. stratify=False is the global shuffle, as in their
+    package and in every run_stat_undo.py result before this option existed
+    (LOG 2026-12-05)."""
     prompts = np.concatenate([np.asarray(prompts_a), np.asarray(prompts_b)])
     comps = np.concatenate([np.asarray(completions_a), np.asarray(completions_b)])
     if comps.ndim != 2:
@@ -91,8 +118,10 @@ def two_sample_test(prompts_a, completions_a, prompts_b, completions_b,
     same = prompts[:, None] == prompts[None, :]
     observed = mmd_from_gram(K, in_a, same)
     rng = np.random.default_rng(seed)
+    groups = [np.flatnonzero(prompts == p) for p in np.unique(prompts)] if stratify else [np.arange(len(in_a))]
     count = 0
     for _ in range(n_permutations):
-        count += mmd_from_gram(K, rng.permutation(in_a), same) >= observed
+        count += mmd_from_gram(K, permute_within(in_a, groups, rng), same) >= observed - TIE_TOL
     return {"mmd": observed, "p_value": (1 + count) / (1 + n_permutations),
-            "n_a": int(in_a.sum()), "n_b": int((~in_a).sum()), "n_permutations": n_permutations}
+            "n_a": int(in_a.sum()), "n_b": int((~in_a).sum()), "n_permutations": n_permutations,
+            "stratified": stratify}

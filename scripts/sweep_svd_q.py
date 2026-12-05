@@ -35,7 +35,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from retractbench.editors.precomputed import PrecomputedRomeEditor, load_easyedit_updates
+from retractbench.editors.precomputed import PrecomputedRomeEditor, layer_from_weight_name, load_easyedit_updates
 from retractbench.editors.rome import RomeEditor, drop_top_singular
 from retractbench.gpu import check_gpu_free
 from retractbench.harness import answers_with_target
@@ -79,6 +79,8 @@ def main():
     ap.add_argument("--tokens", type=int, default=5, help="tokens generated per check (paper uses 5)")
     ap.add_argument("--deltas", default=None, help="replay EasyEdit ROME updates (scripts/easyedit_rome_export.py)")
     ap.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float32"])
+    ap.add_argument("--weight-dtype", default="float32", choices=["float32", "native"],
+                    help="edited matrix in float32 (default) or in the model's own dtype; same as float32 when --dtype float32")
     args = ap.parse_args()
 
     cases = load_cases(args.cases)
@@ -88,11 +90,13 @@ def main():
     their_ok = None
     if args.deltas:
         updates, dmeta, dinfo = load_easyedit_updates(args.deltas)
-        args.layer = int(dmeta["weight_name"].split(".")[2])
-        ed = PrecomputedRomeEditor(model, tok, updates, layer=args.layer, revoke_mode="restore")
+        args.layer = layer_from_weight_name(dmeta["weight_name"])
+        ed = PrecomputedRomeEditor(model, tok, updates, layer=args.layer, revoke_mode="restore",
+                                   weight_dtype=args.weight_dtype)
         their_ok = {cid: i["rewrite_acc_post"] >= 1.0 for cid, i in dinfo.items()}
     else:
-        ed = RomeEditor(model, tok, layer=args.layer, revoke_mode="restore", covariance=args.covariance)
+        ed = RomeEditor(model, tok, layer=args.layer, revoke_mode="restore", covariance=args.covariance,
+                        weight_dtype=args.weight_dtype)
     W0 = ed.W.detach().float().clone()
     qs = list(range(0, args.qmax + 1))
     per_case = []
@@ -137,7 +141,8 @@ def main():
     ok = [r for r in per_case if r["edit_ok"]]
     table = table_for(ok)
     best = max(table, key=lambda r: (r["reversal"], -r["q"]))
-    result = {"cases_file": args.cases, "model": args.model, "dtype": args.dtype, "layer": args.layer,
+    result = {"cases_file": args.cases, "model": args.model, "dtype": args.dtype,
+              "weight_dtype": args.weight_dtype, "layer": args.layer,
               "edits": "easyedit-rome" if args.deltas else f"retractbench-rome ({args.covariance})",
               "deltas": args.deltas, "tokens": args.tokens, "n_cases": len(cases), "n_edits_ok": len(ok),
               "table": table, "best_q": best["q"], "per_case": per_case,

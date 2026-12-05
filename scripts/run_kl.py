@@ -29,7 +29,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from retractbench import provenance
 from retractbench.divergence import PROBE_TYPES, case_divergence
-from retractbench.editors.precomputed import PrecomputedRomeEditor, load_easyedit_updates
+from retractbench.editors.precomputed import PrecomputedRomeEditor, layer_from_weight_name, load_easyedit_updates
 from retractbench.gpu import check_gpu_free
 from retractbench.report import load_cases
 
@@ -74,7 +74,7 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=getattr(torch, args.dtype)).to("cuda")
     updates, dmeta, _ = load_easyedit_updates(args.deltas)
-    layer = int(dmeta["weight_name"].split(".")[2])
+    layer = layer_from_weight_name(dmeta["weight_name"])
     missing = [c.id for c in cases if c.id not in updates]
     if missing:
         raise SystemExit(f"no stored update for {len(missing)} cases, e.g. {missing[:3]}")

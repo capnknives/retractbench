@@ -18,6 +18,7 @@ The pure-Python parts are torch-free and tested in tests/test_separability.py.
 """
 from __future__ import annotations
 
+import math
 from typing import Iterable
 
 from .types import EditCase
@@ -25,10 +26,17 @@ from .types import EditCase
 KINDS = ("paraphrase", "hard", "easy")
 
 
+def _check_finite(xs: list[float]) -> None:
+    if any(math.isnan(x) for x in xs):
+        raise ValueError("NaN distance encountered")
+
+
 def auc(pos: list[float], neg: list[float]) -> float:
     """P(pos distance < neg distance), ties count half. Smaller distance = 'positive'."""
     if not pos or not neg:
         return float("nan")
+    _check_finite(pos)
+    _check_finite(neg)
     wins = sum((p < n) + 0.5 * (p == n) for p in pos for n in neg)
     return wins / (len(pos) * len(neg))
 
@@ -39,10 +47,14 @@ def rate_below(xs: list[float], eps: float) -> float:
 
 def recall_at_budget(para: list[float], hard: list[float], budget: float) -> tuple[float, float]:
     """Best paraphrase hit rate with hard-negative hit rate <= budget.
-    Returns (recall, eps that achieves it)."""
+    Returns (recall, eps that achieves it); (0.0, 0.0) if no threshold qualifies.
+    Since hits are "distance < eps", the candidates are each observed distance
+    and the next float above it (which counts that distance as a hit)."""
+    _check_finite(para)
+    _check_finite(hard)
     best = (0.0, 0.0)
     for eps in sorted(set(para + hard)):
-        for e in (eps, eps + 1e-9):  # just below and just above each observed distance
+        for e in (eps, math.nextafter(eps, math.inf)):
             if rate_below(hard, e) <= budget:
                 r = rate_below(para, e)
                 if r > best[0]:
@@ -51,7 +63,12 @@ def recall_at_budget(para: list[float], hard: list[float], budget: float) -> tup
 
 
 def summarize_distances(rows: list[dict], eps_grid: Iterable[float]) -> dict:
+    """The "median" field is the upper median (element n // 2 of the sorted list), as
+    in every result file so far; for an even count it is not the average of the two
+    middle values."""
     by = {k: [r["distance"] for r in rows if r["kind"] == k] for k in KINDS}
+    for v in by.values():
+        _check_finite(v)
     out = {
         "n_probes": {k: len(v) for k, v in by.items()},
         "auc_paraphrase_vs_hard": auc(by["paraphrase"], by["hard"]),

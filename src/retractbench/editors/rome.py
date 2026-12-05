@@ -47,6 +47,8 @@ difference between the matrix after undo and the original.
 """
 from __future__ import annotations
 
+import math
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -214,6 +216,8 @@ class RomeEditor:
                 h.remove()
             loss = F.cross_entropy(logits[0, pred_start:-1, :].float(), t_ids[0])
             loss_val = loss.item()
+            if not math.isfinite(loss_val):
+                raise RuntimeError(f"ROME fit for case {case.id} reached a non-finite loss at step {step}")
             if loss_val < self.tol:
                 break
             loss.backward()
