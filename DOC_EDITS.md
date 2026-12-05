@@ -26,6 +26,10 @@ To undo:
 | retractbench Master Plan v4 — Addendum: verified undo and version control (Nov 3, 2026) | Google Drive | https://docs.google.com/document/d/1zXpSlQ8YlCegZb-izNwbt3uqoriKkEI-tNt_FXQ1Wgc |
 | AI Startup Master Plan v3 (superseded, kept for reference) | Google Drive | not edited by Claude |
 
+## 2026-12-03
+
+- **00:30 UTC, blog post draft (Claude Docs): rev 122 -> 134, as suggestions only.** Eight suggestions, none accepted yet, so the text the author sees as accepted is still rev 122: the opening sentence and the first TL;DR bullet now say the edits were made with the authors' code and configuration while the undo and scoring ran in our harness (the authors' reversal script was never run end to end, LOG 2026-11-02); a new TL;DR bullet and a new section "A check on the paper's own facts" with the rel31 results (LOG 2026-11-23 22:30), stating that the q=3 gap is unexplained; a Limitations bullet on that gap; edit files 16 MB -> 21 MB (rel31_7b.pt added); the hardware line adds about 3 A100 hours for the relation check; the acknowledgement no longer calls it a like-for-like replication. Accept or reject each in the doc.
+
 ## 2026-11-03
 
 - **21:20, blog post draft (Claude Docs): rev 113 -> 122.** Third independent check (LOG 21:20): 1.5B near-tie median 0.12 (was 0.13), with both models' all-positions medians; "as close as truncation alone" -> "within about 10%" / "almost as close"; the median-probe ratio (about 4x) and the top-tenth share added beside "about 9 times"; the KL bullet says "up to 8 tokens" and KL(original || other); "clearly better" -> "better"; the away-only counts (507 vs 620 of 800); "5-token criterion" in the TL;DR; hardware line on cost.
