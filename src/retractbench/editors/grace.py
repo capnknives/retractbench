@@ -35,6 +35,7 @@ official code. Compare against EasyEdit's GRACE before trusting numbers.
 """
 from __future__ import annotations
 
+import math
 from contextlib import contextmanager
 
 import torch
@@ -103,15 +104,25 @@ def _repack(output, hs):
 def subject_last_index(tok, prompt: str, subject: str) -> int:
     """Token index of the last token of `subject` inside `prompt`.
 
-    Works by tokenizing the prompt up to the end of the subject. For BPE
-    tokenizers this matches the full-prompt tokenization in the usual case
-    where the subject is followed by a space or punctuation.
+    Tokenizes the prompt up to the end of the subject. For BPE tokenizers this
+    matches the full-prompt tokenization in the usual case where the subject is
+    followed by a space or punctuation. If it doesn't (a merge across the end of
+    the subject), a fast tokenizer's character offsets on the full prompt give
+    the token that contains the subject's last character instead.
     """
     start = prompt.find(subject)
     if start < 0:
         raise ValueError(f"Subject {subject!r} not found in prompt {prompt!r}")
-    prefix = tok.encode(prompt[: start + len(subject)], add_special_tokens=True)
-    return len(prefix) - 1
+    end = start + len(subject)
+    prefix = tok.encode(prompt[:end], add_special_tokens=True)
+    full = tok.encode(prompt, add_special_tokens=True)
+    if full[: len(prefix)] == prefix or not getattr(tok, "is_fast", False):
+        return len(prefix) - 1
+    offsets = tok(prompt, return_offsets_mapping=True, add_special_tokens=True)["offset_mapping"]
+    covering = [j for j, (a, b) in enumerate(offsets) if a < end and b > a]
+    if not covering:
+        raise ValueError(f"No token covers the end of subject {subject!r} in {prompt!r}")
+    return covering[-1]
 
 
 class Codebook:
@@ -224,6 +235,9 @@ class GraceEditor:
     def key_index(self, case: EditCase) -> int:
         last = len(self.tok.encode(case.prompt, add_special_tokens=True)) - 1
         if self.key_position == "last":
+            if last == 0:
+                raise ValueError(f"Prompt of case {case.id} is a single token with no BOS; the only position "
+                                 "to key on is the attention sink (see module docstring)")
             return last
         if not case.subject:
             raise ValueError(f"key_position='subject' needs a subject for case {case.id}")
@@ -231,7 +245,10 @@ class GraceEditor:
         if idx == 0:  # attention-sink position: fall back (see module docstring)
             if case.id not in self.fallback_cases:
                 self.fallback_cases.append(case.id)
-            return last
+            idx = last
+        if idx == 0:
+            raise ValueError(f"Prompt of case {case.id} is a single token with no BOS; the only position "
+                             "to key on is the attention sink (see module docstring)")
         return idx
 
     # --- interception -------------------------------------------------------
@@ -342,6 +359,8 @@ class GraceEditor:
                     h.remove()
                 loss = F.cross_entropy(logits[0, pred_start:-1, :].float(), t_ids[0])
                 loss_val = loss.item()
+                if not math.isfinite(loss_val):
+                    raise RuntimeError(f"GRACE fit for case {case.id} reached a non-finite loss at step {step}")
                 if loss_val < self.tol:
                     break
                 loss.backward()

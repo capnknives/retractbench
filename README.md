@@ -64,7 +64,7 @@ The main finding held on these facts. At q=15, on the edit's own prompts, the un
 
 For distance-keyed editors, `retractbench separability` measures, without training anything, whether *any* threshold can separate paraphrases from hard negatives (AUC, and paraphrase recall at a fixed hard-negative trigger rate).
 
-Exact match only looks at greedy output. `scripts/run_stat_undo.py` asks the distributional question: it samples completions at temperature 1 from the base model and from the undone model and runs the Hamming-kernel MMD two-sample test of Gao, Liang and Guestrin (ICLR 2025, arXiv 2410.20247), with a base-vs-base run as the null. The statistic (`src/retractbench/equality.py`) is cross-checked against their `model-equality-testing` package in `tests/test_equality_crosscheck.py`.
+Exact match only looks at greedy output. `scripts/run_stat_undo.py` asks the distributional question: it samples completions at temperature 1 from the base model and from the undone model and runs the Hamming-kernel MMD two-sample test of Gao, Liang and Guestrin (ICLR 2025, arXiv 2410.20247), with a base-vs-base run as the null. The statistic (`src/retractbench/equality.py`) is cross-checked against their `model-equality-testing` package in `tests/test_equality_crosscheck.py`. Since 2026-12-05 the permutation p-value shuffles the base/undone labels within each probe, because each probe has a fixed number of samples on each side; `--global-permutation` gives the earlier shuffle across all probes, which is what their package does and what every MMD result so far used (LOG 2026-12-05).
 
 ## Scope and limits
 

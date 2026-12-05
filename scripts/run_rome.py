@@ -30,7 +30,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from retractbench.editors.precomputed import PrecomputedRomeEditor, load_easyedit_updates
+from retractbench.editors.precomputed import PrecomputedRomeEditor, layer_from_weight_name, load_easyedit_updates
 from retractbench.editors.rome import RomeEditor
 from retractbench.gpu import check_gpu_free
 from retractbench.harness import run_suite, summarize
@@ -75,7 +75,7 @@ def main():
     updates = None
     if args.deltas:
         updates, dmeta, dinfo = load_easyedit_updates(args.deltas)
-        layer = int(dmeta["weight_name"].split(".")[2])   # model.layers.<N>.mlp.down_proj.weight
+        layer = layer_from_weight_name(dmeta["weight_name"])
         if args.layers != [layer]:
             print(f"--deltas edits layer {layer}; using that instead of --layers {args.layers}")
             args.layers = [layer]
@@ -95,7 +95,8 @@ def main():
             t0 = time.time()
             if updates is not None:
                 ed = PrecomputedRomeEditor(model, tok, updates, layer=layer, revoke_mode=mode, svd_q=args.svd_q,
-                                           source="null-edit" if args.null_edit else "easyedit-rome")
+                                           source="null-edit" if args.null_edit else "easyedit-rome",
+                                           weight_dtype=args.weight_dtype)
             else:
                 ed = RomeEditor(model, tok, layer=layer, key_position=args.key_position, revoke_mode=mode,
                                 covariance=args.covariance, weight_dtype=args.weight_dtype,
