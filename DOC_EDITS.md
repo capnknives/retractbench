@@ -26,6 +26,10 @@ To undo:
 | retractbench Master Plan v4 — Addendum: verified undo and version control (Nov 3, 2026) | Google Drive | https://docs.google.com/document/d/1zXpSlQ8YlCegZb-izNwbt3uqoriKkEI-tNt_FXQ1Wgc |
 | AI Startup Master Plan v3 (superseded, kept for reference) | Google Drive | not edited by Claude |
 
+## 2026-12-06
+
+- **21:55 UTC, next-steps plan (Claude Docs, https://claude.ai/artifact/TjiN2dx8KffKadhiEeqZHd): rev 7 -> 12, edited directly.** New "Update, Dec 6" section (code audit PRs 5-9; library versions ruled out, LOG 2026-12-06; PRs 10 and 11). Section 2 rewritten: two candidates ruled out, three left; options now (1) ask the authors and run their script together, recommended, (2) ask the authors only, (3) publish now; the full 310-edit option dropped. "Not done": README item and the stale provenance item corrected. "Who does what": step 2 is now the runbook for the authors' script and the email update; step 3 target Dec 9. Reason: bring the plan in line with the Dec 6 result.
+
 ## 2026-12-03
 
 - **00:30 UTC, blog post draft (Claude Docs): rev 122 -> 134, as suggestions only.** Eight suggestions, none accepted yet, so the text the author sees as accepted is still rev 122: the opening sentence and the first TL;DR bullet now say the edits were made with the authors' code and configuration while the undo and scoring ran in our harness (the authors' reversal script was never run end to end, LOG 2026-11-02); a new TL;DR bullet and a new section "A check on the paper's own facts" with the rel31 results (LOG 2026-11-23 22:30), stating that the q=3 gap is unexplained; a Limitations bullet on that gap; edit files 16 MB -> 21 MB (rel31_7b.pt added); the hardware line adds about 3 A100 hours for the relation check; the acknowledgement no longer calls it a like-for-like replication. Accept or reject each in the doc.
