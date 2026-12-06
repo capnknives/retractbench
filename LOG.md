@@ -30,6 +30,8 @@ pins in `requirements_paper_env.txt` were resolved for 3.9 and all have 3.10 whe
 The run: `--step export --env paper --tag rel31_7b_paperenv`, A100-80GB, float32, 62/62 edits with `rewrite_acc` 1.0,
 278 s wall (224 s of edit time) against 710 s on Nov 23. One dry run of 1 edit first, which passed.
 `rel31_7b_paperenv.pt` SHA256 `20BA080DE825905AF36B20A42A9107D152CD8F3F08D273229885F70BEACD8EE2`.
+Modal credit (read from the dashboard by the author, 2026-12-06): $29.76 left of the $30 monthly credit after the dry
+run, the export and the image probes, so about $0.24 used.
 Comparison: `results/20261206T1507_rel31_paperenv_compare.json` (A = Nov 23, torch 2.0.1; B = new, torch 1.11).
 
 Against the predictions:
