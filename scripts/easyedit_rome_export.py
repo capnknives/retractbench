@@ -103,6 +103,10 @@ def main():
     ap.add_argument("--out-dir", default=r"D:\retractbench\data\easyedit_rome")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--fresh", action="store_true", help="ignore an existing partial file and start over")
+    ap.add_argument("--padding-side", choices=["left", "right"], default=None,
+                    help="set the tokenizer's padding side before editing, as the authors' scripts do: "
+                         "edit_and_store_weights.py sets 'left', reversing_single_edits.py sets 'right'. "
+                         "Default: leave EasyEdit's own setting ('right' for Qwen with ROME), as in every run so far")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -113,14 +117,20 @@ def main():
     hp = ROMEHyperParams.from_hparams(args.hparams)
     rows = load_jsonl(args.cases)[: args.limit]
     editor = BaseEditor.from_hparams(hp)
+    if args.padding_side:
+        # Exactly what the authors' scripts do right after BaseEditor.from_hparams.
+        editor.tok.pad_token_id = editor.tok.eos_token_id
+        editor.tok.padding_side = args.padding_side
     wname = f"{hp.rewrite_module_tmp.format(hp.layers[0])}.weight"
     W = nethook.get_parameter(editor.model, wname)
     W0 = W.detach().clone()   # exact copy, to check that every case is undone before the next
-    print(f"model {hp.model_name} dtype {W.dtype}, editing {wname} {tuple(W.shape)}", flush=True)
+    print(f"model {hp.model_name} dtype {W.dtype}, editing {wname} {tuple(W.shape)}, "
+          f"padding side {editor.tok.padding_side}", flush=True)
 
     meta = {"hparams_file": args.hparams, "hparams": {k: getattr(hp, k) for k in hp.__dataclass_fields__},
             "cases_file": args.cases, "weight_name": wname, "weight_shape": list(W.shape),
             "weight_dtype": str(W.dtype), "weight_sum_before": W0.double().sum().item(),
+            "padding_side": editor.tok.padding_side, "padding_side_arg": args.padding_side,
             "torch": str(torch.__version__), "python": sys.version.split()[0],
             "numpy": __import__("numpy").__version__, "transformers": str(__import__("transformers").__version__),
             "trace_and_reverse_repo": str(REPO),
@@ -134,8 +144,8 @@ def main():
 
     if partial_path.exists() and not args.fresh:
         prev = torch.load(partial_path, map_location="cpu")
-        for key in ("hparams_file", "cases_file", "weight_name", "weight_sum_before"):
-            if prev["meta"].get(key) != meta[key]:
+        for key in ("hparams_file", "cases_file", "weight_name", "weight_sum_before", "padding_side"):
+            if key in prev["meta"] and prev["meta"].get(key) != meta[key]:
                 raise SystemExit(f"{partial_path} was made with a different {key}; use --fresh to start over")
         out = prev
         for key, value in meta.items():   # provenance fields added after the partial file was started

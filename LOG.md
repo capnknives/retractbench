@@ -4,6 +4,72 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-06 (evening): plan and predictions, two checks before writing to the authors (not yet run)
+
+No GPU. Found by reading the authors' two scripts side by side (checkout d783bc1).
+
+**The padding side.** `edit_and_store_weights.py`, the script that makes and stores the edits, sets
+`tokenizer.padding_side = 'left'` right after creating the editor. `reversing_single_edits.py` sets `'right'`. Our export
+never set it, so it used EasyEdit's own choice, `'right'` for Qwen with ROME. In this EasyEdit the padding side changes
+the ROME edit. `compute_v` runs the rewriting prompts as one padded batch (the bare prompt plus the context templates of 5
+and 10 generated tokens, so the bare prompt is the shortest and gets the most padding) and computes two sets of
+positions as if the padding were on the right: where the new target's tokens are (`ex_len - len(target_ids) : ex_len`)
+and where the subject's last token is (`find_fact_lookup_idx`, with no offset for padding). `repr_tools.get_reprs_at_idxs`
+does correct its positions for left padding; `compute_v` does not. So with left padding:
+- `target_init`, the starting point of v*, is read from the first prompt of the batch, the bare prompt, at the subject's
+  unpadded position, which in the left-padded batch is a padding position or an early token, not the subject.
+- delta is added, and the loss is taken, at shifted positions in every padded prompt.
+- The right vector is `(target_init + delta - cur_output) / <k, u>`, with `cur_output` read at the right place (through
+  `repr_tools`). The update then also carries the difference between the MLP output at the wrong position and at the
+  subject.
+If that difference is large, the updates come out larger and point partly along what the MLP writes at that position,
+which would put more of each edit into the top singular components of the edited matrix. That is the kind of change the
+q=3 gap needs (2026-11-24 (12:50): the paper's edits have to be larger, relative to the matrix's top singular values,
+than ours). Whether the difference is large is not known without running it.
+
+**Which code made Table 2.** Not known, but the published reversal script is not it as written. It picks the relation
+with `k.lower() in RELATION.lower()` and then asserts exactly one match, so P176 and P178 also match P17, P190 matches P19
+and P276 matches P27: it stops on 4 of the paper's 31 relations, and the paper reports all 31. It also defines a loader
+for stored edits, `load_data_from_folder`, that it never calls, which suggests that an earlier version reversed stored
+edits, the ones `edit_and_store_weights.py` makes with left padding. This makes the 2026-11-24 candidate "a
+configuration or code state behind Table 2 that differs from the public repository" specific and testable.
+
+Design, test 1 (padding side):
+- The same 62 cases, the same unchanged 7B config and the same image (`authors_image`, torch 2.0.1) as the Nov 23
+  export; the only change is `--padding-side left`, a new option of `easyedit_rome_export.py` that sets `pad_token_id`
+  to the eos id and the padding side exactly as `edit_and_store_weights.py` does. The export records the padding side
+  in its meta. Without the option nothing changes, so earlier commands reproduce earlier files.
+- `compare_exports.py` against `rel31_7b.pt` (norm ratio, cosine, rewrite_acc counts, templates), then the q sweep
+  (`sweep_svd_q.py`, q 0-20, 5 tokens) on the new edits. Runbook: `docs/RUN_padding_side.md`.
+- The sweep reports all edits and, separately, those with EasyEdit's rewrite_acc 1.0, which are the only ones
+  `edit_and_store_weights.py` stores.
+- Limits: one run; replay and scoring are ours, as before.
+
+Predictions, test 1:
+1. The median update norm ratio left/right (double precision, `compare_exports.py`) is at least 1.5.
+2. Among the edits with rewrite_acc 1.0, first-token reversal at q=3 is at least 30%.
+
+Decision rule, test 1, fixed before the run:
+- Median norm ratio between 0.9 and 1.1: the padding side is ruled out, and test 2 is next.
+- First-token reversal at q=3 (rewrite_acc 1.0 edits) inside the 95% Wilson interval of the paper's 53.6% for our n:
+  the write-up says the gap is explained by left padding in the published edit script, and the note to the authors
+  reports that and asks them to confirm, instead of asking about edit sizes.
+- Anything else: reported as it is; what comes next is the author's decision.
+
+Design, test 2 (their reversal script, end to end), to run only if test 1 does not explain the gap:
+- `modal_app.py --step authors_reversal` runs `reversing_single_edits.py` once per relation and instance (instance 0
+  and 1 of each of the 31 relations, the same 62 records as `counterfact_rel31x2`), in `authors_image`, on a copy with
+  three changes made at run time and listed in `modal_app.py`: q and r stop at 20 (the script runs to the matrix rank,
+  3584, which would take days per edit), the relation is matched exactly (above), and results go to the volume. The
+  edit is made inside their script, as published, with right padding. CounterFact is the public file their code
+  expects (`dsets/counterfact.json` is not in their repository).
+- `scripts/score_authors_reversal.py` scores their CSV files: first-token reversal, 5-token reversal and edit kept per
+  q, mean KL, and, with `--sweep`, the per-edit agreement with our sweep. Runbook: `docs/RUN_authors_script.md`.
+
+Predictions, test 2:
+1. First-token reversal at q=3 is at most 25%.
+2. At q=3, their script and our sweep agree on reversal for at least 50 of the edits both have.
+
 ## 2026-12-06 (later): Housekeeping after the paper-env run
 
 No GPU, no new runs. Brought the README (results paragraph, open question 1, roadmap, status), CLAUDE.md's current

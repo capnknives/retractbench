@@ -13,7 +13,8 @@ To undo:
 | Write-up draft, "Restoring the Fact Is Not Restoring the Model (draft)" | Claude Docs | https://claude.ai/artifact/9RGHHhmjeHEtuTPxwDwiC8 |
 | Blog post draft, "The Fact Comes Back, the Model Doesn't" | Claude Docs | https://claude.ai/artifact/E3CacZR67ds4BBjfA5gd8x |
 | Blog post draft, Drive copy for the podcast notebook (rev 111, not kept in sync) | Google Drive | https://docs.google.com/document/d/15QSYD_NeSJf80LbSAhigKpvSZ4QT9CILHxKyP3zCCO0 |
-| Email to Youssef et al. (draft, send Nov 9) | Claude Docs | https://claude.ai/artifact/Po6Zy9DFNbfT1SeCShZUau |
+| Email to Youssef et al. - draft (Dec 6), replaces the Nov 9 draft | Google Drive, RetractBench folder | https://docs.google.com/document/d/16cboiWvY6SimMGOliJST3y_zAnYL51R0PGvHXSCAvzk |
+| Email to Youssef et al. (draft, send Nov 9; out of date, replaced by the Dec 6 draft) | Claude Docs | https://claude.ai/artifact/Po6Zy9DFNbfT1SeCShZUau |
 | retractbench Podcast — Full-Length Episode Brief: the whole story so far (Nov 3, 2026) | Google Drive | https://docs.google.com/document/d/15Ny4UNX1UGwLnmmB9WYlx1aEJRQJAs9v-TuMafRN7uM |
 | retractbench Podcast Part 3 Brief (in Drive trash, replaced by the full-length brief) | Google Drive | https://docs.google.com/document/d/1whztdcC_05ew6l8jZkITom-5c6y7DHg0N30RD_a5EGk |
 | retractbench Podcast Part 2 Brief | Claude Docs | https://claude.ai/artifact/GUeF3uPe25b4BGFf6De9Z7 |
@@ -25,6 +26,10 @@ To undo:
 | retractbench Master Plan v4: Research Track (direction) | Google Drive | https://docs.google.com/document/d/1vY31Wflwgq_InyALWdeQOsCD6Scj0ymjtT6Q6hHguTA |
 | retractbench Master Plan v4 — Addendum: verified undo and version control (Nov 3, 2026) | Google Drive | https://docs.google.com/document/d/1zXpSlQ8YlCegZb-izNwbt3uqoriKkEI-tNt_FXQ1Wgc |
 | AI Startup Master Plan v3 (superseded, kept for reference) | Google Drive | not edited by Claude |
+
+## 2026-12-06
+
+- **22:21 UTC, new Google Doc "Email to Youssef et al. - draft (Dec 6)" in the Drive folder RetractBench.** Written fresh at the author's request with the current numbers (rel31 at q = 1, 3, 10, 15; edit spectral norms against the top singular value; what is ruled out) and one question about which script and padding side made the Table 2 edits. Holds until test 1 (LOG 2026-12-06, evening) is in; an alternative paragraph [B] at the end is for the case where left padding explains the gap. The November Claude Doc draft is not edited.
 
 ## 2026-12-03
 

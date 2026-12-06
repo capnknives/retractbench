@@ -139,12 +139,15 @@ def download(model: str) -> None:
 
 
 @app.function(image=authors_image, gpu="A100-80GB", volumes={"/vol": vol}, timeout=8 * 3600)
-def export(cases: str, tag: str, hparams: str, limit: int = 0, prov: dict | None = None) -> None:
+def export(cases: str, tag: str, hparams: str, limit: int = 0, prov: dict | None = None,
+           padding_side: str = "") -> None:
     cmd = ["python", "/root/retractbench/scripts/easyedit_rome_export.py",
            "--cases", f"/root/retractbench/{cases}", "--tag", tag,
            "--hparams", f"/root/retractbench/{hparams}", "--out-dir", "/vol/data/easyedit_rome"]
     if limit:
         cmd += ["--limit", str(limit)]
+    if padding_side:
+        cmd += ["--padding-side", padding_side]
     _run(cmd, cwd="/root/trace-and-reverse", extra_env={"TRACE_AND_REVERSE": "/root/trace-and-reverse"}, prov=prov)
 
 
@@ -218,19 +221,92 @@ def kl(cases: str, tag: str, deltas: str, model: str, modes: str, svd_qs: str = 
     _run(cmd, cwd="/vol/rb", extra_env={"PYTHONPATH": "/root/retractbench/src"}, prov=prov)
 
 
+# The authors' reversal script, run as published apart from three changes made to a copy at run time (the file in
+# their repository is not touched). See docs/RUN_authors_script.md and LOG.md.
+#  1. q and r stop at 20 instead of running to the matrix rank (3584 on 7B), which would take days per edit.
+#  2. The relation is matched exactly. The script matches with `k in RELATION`, so P17 also matches P176 and P178,
+#     P19 matches P190 and P27 matches P276, and its own assert stops those four relations.
+#  3. Results are written to the volume, not inside the container.
+# The ROME edit is made inside the script, by their EasyEdit with their hyperparameter file, as published.
+_AUTHORS_PATCHES = [
+    ("ranks = min(model.get_parameter(key).detach().clone().shape)",
+     "ranks = min(21, min(model.get_parameter(key).detach().clone().shape))"),
+    ("if k.lower() in RELATION.lower() and len(v) >= 200:",
+     "if k.lower() == RELATION.lower() and len(v) >= 200:"),
+    ("OUT_DIR = f'../results/reversing_single_edits/{ke}/{ds}/{model_suffix}/'",
+     "OUT_DIR = f'/vol/rb/authors_reversal/{ke}/{ds}/{model_suffix}/'"),
+]
+COUNTERFACT_URL = "https://rome.baulab.info/data/dsets/counterfact.json"
+
+
+@app.function(image=authors_image, gpu="A100-80GB", volumes={"/vol": vol}, timeout=12 * 3600)
+def authors_reversal(cases: str, relations: str, instances: str, prov: dict | None = None) -> None:
+    """Run the authors' reversing_single_edits.py (patched copy, see above) once per relation and instance."""
+    import json
+    import urllib.request
+
+    src = Path("/root/trace-and-reverse/trace-and-reverse/src")
+    text = (src / "reversing_single_edits.py").read_text()
+    for old, new in _AUTHORS_PATCHES:
+        if text.count(old) != 1:
+            raise SystemExit(f"patch target not found exactly once in their script: {old!r}")
+        text = text.replace(old, new)
+    (src / "reversing_single_edits_rb.py").write_text(text)
+
+    # Their script reads ../../dsets/counterfact.json, which is not in their repository: fetch the public file once.
+    cf = Path("/vol/data/dsets/counterfact.json")
+    if not cf.exists():
+        cf.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(COUNTERFACT_URL, cf)
+        vol.commit()
+    dsets = Path("/root/trace-and-reverse/dsets")
+    dsets.mkdir(exist_ok=True)
+    if not (dsets / "counterfact.json").exists():
+        (dsets / "counterfact.json").symlink_to(cf)
+
+    if relations:
+        rels = relations.split(",")
+    else:   # every relation in the case file, in order of first appearance
+        rels = []
+        for line in open(f"/root/retractbench/{cases}", encoding="utf-8"):
+            line = line.strip()
+            if line and not line.startswith("#"):
+                rel = json.loads(line)["relation_id"]
+                if rel not in rels:
+                    rels.append(rel)
+    os.makedirs("/vol/rb/authors_reversal", exist_ok=True)
+    env = {"PYTHONPATH": "/root/trace-and-reverse:/root/trace-and-reverse/trace-and-reverse"}
+    failed = []
+    for rel in rels:
+        for inst in instances.split(","):
+            # --instances is only used in their output file name; 10 matches the paper's 10 per relation.
+            # Each call is its own process, as in their README; a finished one is skipped on a rerun ("Already there!").
+            try:
+                _run(["python", "reversing_single_edits_rb.py", "--ke", "rome", "--model", "Qwen/Qwen2.5-7B",
+                      "--ds", "counterfact", "--relation", rel, "--instances", "10", "--instance_id", inst],
+                     cwd=str(src), extra_env=env, prov=prov)
+            except subprocess.CalledProcessError as e:
+                # e.g. an edit below rewrite_acc 1.0: their script skips it and then can't build its table
+                failed.append(f"{rel}/{inst}")
+                print(f"FAILED {rel} instance {inst}: exit {e.returncode}", flush=True)
+    print(f"failed: {failed or 'none'}\nALL DONE", flush=True)
+
+
 @app.local_entrypoint()
 def main(step: str, tag: str, cases: str = "cases/counterfact_100_seed0.jsonl",
          hparams: str = "configs/easyedit_rome_qwen2.5-7b.yaml", deltas: str = "",
          model: str = "Qwen/Qwen2.5-7B", modes: str = "restore,subtract,svd", svd_q: int = 3,
          null_edit: bool = False, limit: int = 0, gpu: str = "A100-80GB", svd_qs: str = "15",
-         env: str = "authors") -> None:
+         env: str = "authors", padding_side: str = "", relations: str = "", instances: str = "0,1") -> None:
     prov = _local_provenance()
     if step == "download":
         download.remote(model)
     elif step == "export":
         if env == "authors":
-            export.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov)
+            export.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov, padding_side)
         elif env == "paper":
+            if padding_side:
+                raise SystemExit("--padding-side is only wired up for --env authors")
             export_paper_env.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov)
         else:
             raise SystemExit("--env must be authors or paper")
@@ -242,5 +318,7 @@ def main(step: str, tag: str, cases: str = "cases/counterfact_100_seed0.jsonl",
         kl.with_options(gpu=gpu).remote(cases, tag, deltas or tag, model, modes, svd_qs, null_edit, limit, prov)
     elif step == "score":
         score.with_options(gpu=gpu).remote(cases, tag, deltas or tag, model, modes, svd_q, null_edit, limit, prov)
+    elif step == "authors_reversal":
+        authors_reversal.with_options(gpu=gpu).remote(cases, relations, instances, prov)
     else:
-        raise SystemExit("--step must be download, export, sweep, score, stat or kl")
+        raise SystemExit("--step must be download, export, sweep, score, stat, kl or authors_reversal")
