@@ -1,7 +1,7 @@
 # Runbook: the same 62 edits in the authors' declared environment
 
-Plan and predictions: LOG.md, "2026-12-01: plan and predictions, the authors' declared library versions". Nothing
-here has been run. Windows PC, PowerShell. Project `D:\retractbench`, Modal client `D:\modal-venv`. Rules from
+Plan and predictions: LOG.md, "2026-12-01: plan and predictions, the authors' declared library versions". Run on
+2026-12-06 (steps 0-4; step 5 not needed): result in LOG.md, 2026-12-06. Kept for reproduction. Windows PC, PowerShell. Project `D:\retractbench`, Modal client `D:\modal-venv`. Rules from
 CLAUDE.md: always `modal run --detach`, wait about 20 seconds between launches, keep files off C:, never hand-edit
 `results/`.
 

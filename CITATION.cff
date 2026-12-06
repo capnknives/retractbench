@@ -10,7 +10,7 @@ type: software
 authors:
   - given-names: Richard
     family-names: Elliot
-    email: captain.knives@gmail.com
+    email: hello@richardelliot.dev
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/capnknives/retractbench"

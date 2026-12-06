@@ -4,6 +4,25 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-06 (later): Housekeeping after the paper-env run
+
+No GPU, no new runs. Brought the README (results paragraph, open question 1, roadmap, status), CLAUDE.md's current
+phase and the header of `docs/RUN_paper_env.md` up to date with the entry below. The open candidates for the q=3 gap
+are the ones the 2026-11-24 (12:50) entry listed, less the library versions: the paper's scoring of its 5-token
+predictions, a configuration or code state behind Table 2 that differs from the public repository, and anything in our
+export or replay that the code reads did not find. Running `reversing_single_edits.py` on the same 62 edits tests the
+last of these and gives raw predictions for the first; only the authors can answer the second.
+
+`easyedit_rome_export.py` now stores `update_fro` as `||u|| * ||v||` in double precision (the norm of a rank-one
+matrix), so new exports agree with `compare_exports.py` and its warnings stop. Existing `.pt` files are unchanged; their
+stored `update_fro` stays understated as described below, and the stored vectors are exact. Not changed:
+`spectrum_report` in `sweep_svd_q.py` also takes a float32 `.norm()` of the dense edit on the GPU for `edit_fro` and the
+`removed` shares; the spectral norm comes from an SVD and is not affected. The Nov 24 spectrum figures quoted in this
+log (2.71-7.62, median 4.24) move by well under 1% if recomputed (largest 7.62 -> 7.633, entry below), so nothing
+in that entry changes.
+
+`CITATION.cff` contact email changed to hello@richardelliot.dev, the author's public address.
+
 ## 2026-12-06: The same 62 edits under the authors' declared torch and numpy: the library versions are ruled out
 
 Ran `docs/RUN_paper_env.md` against the predictions in the 2026-12-01 entry. Result: the edits come out the same size, so

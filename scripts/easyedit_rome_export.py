@@ -164,7 +164,9 @@ def main():
             "left": u, "right": v, "transpose": transpose,
             "rewrite_acc_pre": float(metrics[0]["pre"]["rewrite_acc"][0]),
             "rewrite_acc_post": float(metrics[0]["post"]["rewrite_acc"][0]),
-            "update_fro": upd.norm().item(),
+            # ||u v^T||_F = ||u|| * ||v||, in double: a float32 .norm() over the ~68M-element outer product on 7B
+            # understates it by 0.7% (torch 2.0.1) to 3.5% (torch 1.11) (LOG 2026-12-06). Logging field only.
+            "update_fro": float(u.double().norm() * v.double().norm()),
         }
         out["meta"]["context_templates"] = rome_main.CONTEXT_TEMPLATES_CACHE
         save_atomic(out, partial_path)
