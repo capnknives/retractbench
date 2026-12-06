@@ -1,12 +1,13 @@
 # Runbook: the same 62 edits in the authors' declared environment
 
-Plan and predictions: LOG.md, "2026-12-01: plan and predictions, the authors' declared library versions". Nothing
-here has been run. Windows PC, PowerShell. Project `D:\retractbench`, Modal client `D:\modal-venv`. Rules from
+Plan and predictions: LOG.md, "2026-12-01: plan and predictions, the authors' declared library versions". Run on
+2026-12-06 (steps 0-4; step 5 not needed): result in LOG.md, 2026-12-06. Kept for reproduction. Windows PC, PowerShell. Project `D:\retractbench`, Modal client `D:\modal-venv`. Rules from
 CLAUDE.md: always `modal run --detach`, wait about 20 seconds between launches, keep files off C:, never hand-edit
 `results/`.
 
 What it does: makes the 62 edits of `cases/counterfact_rel31x2.jsonl` again with the authors' EasyEdit, in an image
-that follows their `env.yml` (Python 3.9, torch 1.11.0+cu113, numpy 1.26.4, transformers 4.46.2; see the header of
+that follows their `env.yml` (torch 1.11.0+cu113, numpy 1.26.4, transformers 4.46.2; Python 3.10, not the declared
+3.9, which Modal can no longer run -- LOG 2026-12-06, so this varies torch and numpy only; see the header of
 `scripts/modal/requirements_paper_env.txt` for what could not be followed exactly), and compares each edit with the
 one already on the volume (`rel31_7b`, made on Nov 23 with Python 3.10 and torch 2.0.1). Only the export runs on a
 GPU. The comparison is pure CPU, on the PC.

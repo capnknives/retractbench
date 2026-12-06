@@ -1,7 +1,9 @@
 # Pins for the "paper environment" image (paper_env_image in scripts/modal_app.py).
 # Source: env.yml of github.com/paulyoussef/trace-and-reverse at commit d783bc1.
-# Python 3.9 on Linux; torch 1.11.0+cu113 and torchvision 0.12.0+cu113 are installed
-# separately from the PyTorch cu113 index, so they are not listed here.
+# env.yml declares Python 3.9.12, but the image runs Python 3.10: Modal cannot run 3.9 any more
+# (2026-12-06, see LOG.md), so this test varies torch and numpy only. The pins below were resolved
+# for Python 3.9 on Linux and all have 3.10 wheels. torch 1.11.0+cu113 and torchvision 0.12.0+cu113
+# are installed separately from the PyTorch cu113 index, so they are not listed here.
 #
 # From env.yml's `pip:` list, unchanged:
 #   loguru, nltk, higher, omegaconf, opencv-python, timm, iopath, sentence-transformers,

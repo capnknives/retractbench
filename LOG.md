@@ -4,6 +4,83 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-06 (later): Housekeeping after the paper-env run
+
+No GPU, no new runs. Brought the README (results paragraph, open question 1, roadmap, status), CLAUDE.md's current
+phase and the header of `docs/RUN_paper_env.md` up to date with the entry below. The open candidates for the q=3 gap
+are the ones the 2026-11-24 (12:50) entry listed, less the library versions: the paper's scoring of its 5-token
+predictions, a configuration or code state behind Table 2 that differs from the public repository, and anything in our
+export or replay that the code reads did not find. Running `reversing_single_edits.py` on the same 62 edits tests the
+last of these and gives raw predictions for the first; only the authors can answer the second.
+
+`easyedit_rome_export.py` now stores `update_fro` as `||u|| * ||v||` in double precision (the norm of a rank-one
+matrix), so new exports agree with `compare_exports.py` and its warnings stop. Existing `.pt` files are unchanged; their
+stored `update_fro` stays understated as described below, and the stored vectors are exact. Not changed:
+`spectrum_report` in `sweep_svd_q.py` also takes a float32 `.norm()` of the dense edit on the GPU for `edit_fro` and the
+`removed` shares; the spectral norm comes from an SVD and is not affected. The Nov 24 spectrum figures quoted in this
+log (2.71-7.62, median 4.24) move by well under 1% if recomputed (largest 7.62 -> 7.633, entry below), so nothing
+in that entry changes.
+
+`CITATION.cff` contact email changed to hello@richardelliot.dev, the author's public address.
+
+## 2026-12-06: The same 62 edits under the authors' declared torch and numpy: the library versions are ruled out
+
+Ran `docs/RUN_paper_env.md` against the predictions in the 2026-12-01 entry. Result: the edits come out the same size, so
+the library versions do not explain the q=3 gap. The decision rule fixed on 2026-12-01 therefore says no q sweep, and the
+next step is the question to the authors from the 2026-11-24 (12:50) entry.
+
+The environment is not the one that entry planned, and the difference matters for what the test shows. `env.yml` declares
+Python 3.9.12, and the image asked for 3.9, but **Modal cannot run Python 3.9 any more**:
+- Every image builder version in modal 1.6.3 lists 3.10 as its lowest supported series (`SUPPORTED_PYTHON_SERIES`:
+  2023.12 and 2024.04 give 3.10-3.12, 2024.10 gives 3.10-3.13, 2025.06 gives 3.10 and up). There is no older builder to
+  fall back to; 3.9 is in none of them.
+- The modal client itself declares `requires-python >=3.10,<3.16`, and it is installed into the container to run the
+  function, so a 3.9 container cannot start whatever the builder. Tried under builder 2024.10: the job was accepted and
+  then containers failed to start in a retry loop (Modal emailed about it; app stopped by hand).
+- A registry base image (`from_registry("python:3.9.12-slim-bullseye")`), which bypasses the client-side check, builds
+  but is refused server-side: `ConflictError: ... uses Python 3.9, which Image builder version 2025.06 does not support`.
+
+So `paper_env_image` now pins Python 3.10 and the test **varies torch and numpy only** (torch 1.11.0+cu113 against
+2.0.1+cu118, numpy 1.26.4 against 1.23.5; transformers 4.46.2 in both). The Python version is held at 3.10 in both runs.
+This also fixes a contradiction in the runbook as written: step 2 set `MODAL_IMAGE_BUILDER_VERSION=2025.06` while the
+image asked for Python 3.9, and those two could never both hold, so the dry run failed before any GPU started. All the
+pins in `requirements_paper_env.txt` were resolved for 3.9 and all have 3.10 wheels; nothing in the list changed.
+
+The run: `--step export --env paper --tag rel31_7b_paperenv`, A100-80GB, float32, 62/62 edits with `rewrite_acc` 1.0,
+278 s wall (224 s of edit time) against 710 s on Nov 23. One dry run of 1 edit first, which passed.
+`rel31_7b_paperenv.pt` SHA256 `20BA080DE825905AF36B20A42A9107D152CD8F3F08D273229885F70BEACD8EE2`.
+Modal credit (read from the dashboard by the author, 2026-12-06): $29.76 left of the $30 monthly credit after the dry
+run, the export and the image probes, so about $0.24 used.
+Comparison: `results/20261206T1507_rel31_paperenv_compare.json` (A = Nov 23, torch 2.0.1; B = new, torch 1.11).
+
+Against the predictions:
+1. Held. All 62 edits reached `rewrite_acc` 1.0, as on Nov 23.
+2. Held in full. The context templates were the same in both runs, so this was the branch that applied: median norm
+   ratio B/A 1.000013 (predicted 0.98-1.02), every edit within 0.996910 to 1.001253 (predicted 0.9-1.1), median cosine
+   0.999262 (predicted at least 0.99).
+3. Not applicable; the templates were equal.
+4. Held. The largest update norm in the new run is 7.6342, against the unedited matrix's top singular value of 8.43
+   (largest on Nov 23: 7.6334, the 7.62 of the earlier entry recomputed in double precision).
+
+Not covered by the predictions, reported as it is: 3 of 62 edits have a cosine below 0.99 (cf191 0.8757, cf10 0.9210,
+cf22 0.9461) while their norms are the same to within 2e-4. For those three the update has the same magnitude under both
+torch versions but points somewhat differently. The other 59 are at 0.99 or above. Nothing follows from this for the
+q=3 gap, which is about the size of the edit, but it is the one place the two runs are not interchangeable.
+
+One measurement artifact found, which would have reversed the conclusion if it had been trusted. `easyedit_rome_export.py`
+stores `update_fro` as `torch.outer(u, v).norm().item()`, i.e. a float32 reduction over a 3584x18944 matrix (~68M terms).
+That loses precision, and it loses a different amount under each torch version: the stored value understates the
+double-precision norm by a median of 0.67% under torch 2.0.1 and 3.5% under torch 1.11. Comparing the *stored* numbers
+alone gives a median B/A ratio of 0.971, which looks like the new edits being ~3% smaller; the recomputed ratio is
+1.000013. `compare_exports.py` recomputes both norms in double precision from the stored `left`/`right` vectors and
+warns on every disagreement, which is why its printout is full of warnings and why its ratio is the one to read. The
+vectors themselves are stored exactly, so no run is damaged; `update_fro` is a logging field only. No metric definition
+changed, and no earlier entry's numbers are affected.
+
+Limits unchanged from 2026-12-01, with one added: Python version is no longer varied, so this rules out torch 1.11
+against 2.0.1 and numpy 1.26.4 against 1.23.5, and says nothing about Python 3.9 against 3.10. The authors' real
+environment is still not known exactly (peft 0.7.1 pins torch>=1.13, so the torch they ran cannot be read off `env.yml`).
+
 ## 2026-12-05: Packaging, result JSON and CI fixes from the outside AI audit
 
 No GPU, no new runs. The packaging and CI half of the audit described in the other 2026-12-05 entry (science and statistics, separate branch). What held and was fixed:
