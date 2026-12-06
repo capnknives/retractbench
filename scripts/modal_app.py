@@ -23,7 +23,7 @@ Examples (from D:\\retractbench, with D:\\modal-venv\\Scripts\\modal.exe):
   modal run scripts/modal_app.py --step export --tag cf100_7b --limit 1
   modal run scripts/modal_app.py --step export --tag cf100_7b
 
-  # same export in an image that matches the authors' env.yml (Python 3.9, torch 1.11.0+cu113)
+  # same export in an image that follows the authors' env.yml (torch 1.11.0+cu113, numpy 1.26.4; Python 3.10, see below)
   modal run scripts/modal_app.py --step export --env paper --tag cf100_7b_paperenv
 
 The authors' code is uploaded from the local copy of their repository
@@ -69,10 +69,13 @@ authors_image = _with_retractbench(
     .add_local_dir(TAR, "/root/trace-and-reverse", ignore=IGNORE, copy=True)
 )
 
-# The authors' env.yml (Python 3.9, torch 1.11.0+cu113, numpy 1.26.4). peft 0.7.1 declares torch>=1.13, so it
+# The authors' env.yml (declares Python 3.9, torch 1.11.0+cu113, numpy 1.26.4). peft 0.7.1 declares torch>=1.13, so it
 # can't resolve next to torch 1.11.0 and is installed on its own with --no-deps (see requirements_paper_env.txt).
+# Python 3.10, not the declared 3.9: Modal cannot run 3.9 any more (2026-12-06, see LOG.md). Every image builder
+# version in modal 1.6.3 lists 3.10 as its lowest supported series, and the modal client itself requires >=3.10,
+# so a 3.9 container cannot start. This image therefore varies torch and numpy only, not the Python version.
 paper_env_image = _with_retractbench(
-    modal.Image.debian_slim(python_version="3.9")
+    modal.Image.debian_slim(python_version="3.10")
     .apt_install("git", "libgl1", "libglib2.0-0")
     .pip_install("torch==1.11.0+cu113", "torchvision==0.12.0+cu113", index_url="https://download.pytorch.org/whl/cu113")
     .pip_install_from_requirements(str(ROOT / "scripts/modal/requirements_paper_env.txt"))
@@ -147,8 +150,9 @@ def export(cases: str, tag: str, hparams: str, limit: int = 0, prov: dict | None
 
 @app.function(image=paper_env_image, gpu="A100-80GB", volumes={"/vol": vol}, timeout=8 * 3600)
 def export_paper_env(cases: str, tag: str, hparams: str, limit: int = 0, prov: dict | None = None) -> None:
-    """The same export as `export`, in the image that matches the authors' env.yml (Python 3.9, torch 1.11.0,
-    numpy 1.26.4). Used to test whether library versions explain why our edits are smaller than the paper's."""
+    """The same export as `export`, in the image that follows the authors' env.yml (torch 1.11.0, numpy 1.26.4;
+    Python 3.10, not the declared 3.9, which Modal can no longer run -- see paper_env_image). Used to test whether
+    library versions explain why our edits are smaller than the paper's."""
     cmd = ["python", "/root/retractbench/scripts/easyedit_rome_export.py",
            "--cases", f"/root/retractbench/{cases}", "--tag", tag,
            "--hparams", f"/root/retractbench/{hparams}", "--out-dir", "/vol/data/easyedit_rome"]
