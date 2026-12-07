@@ -19,6 +19,7 @@
 - `src/retractbench/report.py`: case loading and result saving
 - `src/retractbench/separability.py`: key-distance analysis without training (AUC, recall at a hard-negative budget)
 - `src/retractbench/equality.py`: MMD two-sample test on sampled text (Gao et al.), pure Python
+- `src/retractbench/stats.py`: Wilson score interval and exact McNemar test for counts from run files, pure Python; run files carry exact per-probe-type counts (`probe_counts`, see `harness.probe_counts`)
 - `src/retractbench/gpu.py`: pre-run check that other programs aren't holding GPU memory
 - `src/retractbench/editors/`: one module per method (`grace.py`, `rome.py`, `precomputed.py` replays edits exported from EasyEdit); these need torch
 - `configs/`: hyperparameter files for the authors' EasyEdit (`easyedit_rome_qwen2.5-1.5b.yaml`; `easyedit_rome_qwen2.5-7b.yaml` is the authors' file unchanged)

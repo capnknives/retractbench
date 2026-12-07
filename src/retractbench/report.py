@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import provenance
+from .harness import total_probe_counts
 from .types import CaseResult, EditCase
 
 
@@ -77,7 +78,11 @@ def save_run(
 
     json_path = stem.with_suffix(".json")
     json_path.write_text(
-        json.dumps(strict_json({"meta": meta, "summary": summary, "cases": [r.to_dict() for r in results]}),
+        # "probe_counts": exact per-probe-type counts over the run (added 2026-12-07);
+        # "summary" keeps its fields as they were.
+        json.dumps(strict_json({"meta": meta, "summary": summary,
+                                "probe_counts": total_probe_counts(results),
+                                "cases": [r.to_dict() for r in results]}),
                    indent=2, allow_nan=False),
         encoding="utf-8",
     )

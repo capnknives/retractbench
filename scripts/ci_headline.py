@@ -12,18 +12,12 @@
 """
 import argparse
 import json
-import math
 import random
+import sys
 from pathlib import Path
 
-
-def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    if n == 0:
-        return float("nan"), float("nan")
-    p = k / n
-    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
-    return max(0.0, centre - half), min(1.0, centre + half)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from retractbench.stats import wilson_ci as wilson  # noqa: E402
 
 
 def bootstrap_mean_of_ratio(pairs: list[tuple[int, int]], reps: int = 10000, seed: int = 0):

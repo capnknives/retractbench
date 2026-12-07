@@ -11,11 +11,17 @@ preferring the edit only after the undo vs only under the control, with an
 exact two-sided McNemar p-value).
 
 Usage: python scripts/probe_types.py <undo run.json> <control run.json> <cases.jsonl> <out.json>
-Pure Python, reads result files only.
+Pure Python, reads result files only. The probe types and the McNemar test come from
+retractbench.harness and retractbench.stats.
 """
 import json
-import math
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from retractbench.harness import probe_types  # noqa: E402
+from retractbench.stats import mcnemar_exact  # noqa: E402
+from retractbench.types import EditCase  # noqa: E402
 
 
 def load_cases(path):
@@ -26,24 +32,6 @@ def load_cases(path):
                 c = json.loads(line)
                 cases[c["id"]] = c
     return cases
-
-
-def probe_types(c):
-    return {
-        "edited_prompt": [c["prompt"]],
-        "paraphrases": list(c["paraphrases"]),
-        "unrelated": list(c["unrelated"]),
-        "hard_negatives": list(c["hard_negatives"]),
-    }
-
-
-def mcnemar_exact(b, c):
-    n = b + c
-    if n == 0:
-        return 1.0
-    k = min(b, c)
-    p = 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
-    return min(p, 1.0)
 
 
 def main(undo_path, ctrl_path, cases_path, out_path):
@@ -57,7 +45,7 @@ def main(undo_path, ctrl_path, cases_path, out_path):
     for r in undo["cases"]:
         c = cases[r["case_id"]]
         r2 = ctrl[r["case_id"]]
-        for kind, prompts in probe_types(c).items():
+        for kind, prompts in probe_types(EditCase.from_dict(c)).items():
             row = table.setdefault(kind, {"n": 0, "edited_eq_base": 0, "undo_eq_base": 0, "control_eq_base": 0})
             for p in prompts:
                 o, o2 = r["outputs"][p], r2["outputs"][p]

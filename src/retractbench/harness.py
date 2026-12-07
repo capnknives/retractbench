@@ -104,6 +104,60 @@ def margin_scores(case: EditCase, logprob) -> dict[str, float]:
             "ns": _frac([not prefers_new(p) for p in case.hard_negatives])}
 
 
+def probe_types(case: EditCase) -> dict[str, list[str]]:
+    """The case's probes by type (moved here from scripts/probe_types.py, 2026-12-07).
+    A prompt listed under two types is counted under both."""
+    return {
+        "edited_prompt": [case.prompt],
+        "paraphrases": list(case.paraphrases),
+        "unrelated": list(case.unrelated),
+        "hard_negatives": list(case.hard_negatives),
+    }
+
+
+def probe_counts(case: EditCase, base: dict[str, str], after_write: dict[str, str],
+                 after_revoke: dict[str, str]) -> dict[str, dict[str, int]]:
+    """Exact counts per probe type, so intervals and paired tests can be computed from a
+    run file without rebuilding counts from rounded rates (added 2026-12-07). These are
+    counts behind the existing metrics, not new metric definitions:
+
+      n               probes of this type
+      edited_eq_base  after_write output equal to base (locality counts these on
+                      unrelated and hard_negatives)
+      undo_eq_base    after_revoke output equal to base (revocation_exact is true when
+                      this equals n for every type)
+      target_leak, target_leak_excl_true
+                      edited_prompt and paraphrases only: the flags from leak_flags
+    """
+    out = {}
+    for kind, prompts in probe_types(case).items():
+        out[kind] = {"n": len(prompts),
+                     "edited_eq_base": sum(after_write[p] == base[p] for p in prompts),
+                     "undo_eq_base": sum(after_revoke[p] == base[p] for p in prompts)}
+    for key, flags in (("target_leak", leak_flags(case, base, after_revoke)),
+                       ("target_leak_excl_true", leak_flags(case, base, after_revoke, exclude_true=True))):
+        # leak_flags order: edited prompt first, then the paraphrases
+        out["edited_prompt"][key] = int(flags[0])
+        out["paraphrases"][key] = sum(flags[1:])
+    return out
+
+
+def total_probe_counts(results: list[CaseResult]) -> dict[str, dict[str, int]]:
+    """probe_counts summed over the cases of a run. Results without counts (loaded from
+    files written before 2026-12-07) are skipped; "n_cases" says how many were added."""
+    total: dict = {}
+    n_cases = 0
+    for r in results:
+        if not r.probe_counts:
+            continue
+        n_cases += 1
+        for kind, row in r.probe_counts.items():
+            t = total.setdefault(kind, {})
+            for k, v in row.items():
+                t[k] = t.get(k, 0) + v
+    return {"n_cases": n_cases, **total}
+
+
 def run_case(editor: Editor, case: EditCase, max_new_tokens: int = 8,
              base_cache: dict | None = None) -> CaseResult:
     """`base_cache` ((prompt, max_new_tokens) -> base output) lets several runs on
@@ -167,6 +221,7 @@ def run_case(editor: Editor, case: EditCase, max_new_tokens: int = 8,
             for p in probes
         },
         margins=margins,
+        probe_counts=probe_counts(case, base, after_write, after_revoke),
     )
 
 
