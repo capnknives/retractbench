@@ -27,6 +27,10 @@ To undo:
 | retractbench Master Plan v4 — Addendum: verified undo and version control (Nov 3, 2026) | Google Drive | https://docs.google.com/document/d/1zXpSlQ8YlCegZb-izNwbt3uqoriKkEI-tNt_FXQ1Wgc |
 | AI Startup Master Plan v3 (superseded, kept for reference) | Google Drive | not edited by Claude |
 
+## 2026-12-07
+
+- **19:30 UTC, Claude Doc plan (TjiN2dx8KffKadhiEeqZHd), rev 27 to 29.** In the update list: the PR 16 bullet now says it was merged, a new bullet records the padding proof (PR 17: 62 of 62 left-padded edits read a padding token, $1.02), and "Still open" names PR 17 in place of PR 16. Earlier Dec 7 edits to this doc (revs up to 27) were not logged here.
+
 ## 2026-12-06
 
 - **22:21 UTC, new Google Doc "Email to Youssef et al. - draft (Dec 6)" in the Drive folder RetractBench.** Written fresh at the author's request with the current numbers (rel31 at q = 1, 3, 10, 15; edit spectral norms against the top singular value; what is ruled out) and one question about which script and padding side made the Table 2 edits. Holds until test 1 (LOG 2026-12-06, evening) is in; an alternative paragraph [B] at the end is for the case where left padding explains the gap. The November Claude Doc draft is not edited.

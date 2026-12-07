@@ -140,7 +140,7 @@ def download(model: str) -> None:
 
 @app.function(image=authors_image, gpu="A100-80GB", volumes={"/vol": vol}, timeout=8 * 3600)
 def export(cases: str, tag: str, hparams: str, limit: int = 0, prov: dict | None = None,
-           padding_side: str = "") -> None:
+           padding_side: str = "", record_lookup: bool = False) -> None:
     cmd = ["python", "/root/retractbench/scripts/easyedit_rome_export.py",
            "--cases", f"/root/retractbench/{cases}", "--tag", tag,
            "--hparams", f"/root/retractbench/{hparams}", "--out-dir", "/vol/data/easyedit_rome"]
@@ -148,6 +148,8 @@ def export(cases: str, tag: str, hparams: str, limit: int = 0, prov: dict | None
         cmd += ["--limit", str(limit)]
     if padding_side:
         cmd += ["--padding-side", padding_side]
+    if record_lookup:
+        cmd += ["--record-lookup"]
     _run(cmd, cwd="/root/trace-and-reverse", extra_env={"TRACE_AND_REVERSE": "/root/trace-and-reverse"}, prov=prov)
 
 
@@ -297,16 +299,20 @@ def main(step: str, tag: str, cases: str = "cases/counterfact_100_seed0.jsonl",
          hparams: str = "configs/easyedit_rome_qwen2.5-7b.yaml", deltas: str = "",
          model: str = "Qwen/Qwen2.5-7B", modes: str = "restore,subtract,svd", svd_q: int = 3,
          null_edit: bool = False, limit: int = 0, gpu: str = "A100-80GB", svd_qs: str = "15",
-         env: str = "authors", padding_side: str = "", relations: str = "", instances: str = "0,1") -> None:
+         env: str = "authors", padding_side: str = "", relations: str = "", instances: str = "0,1",
+         record_lookup: bool = False) -> None:
     prov = _local_provenance()
     if step == "download":
         download.remote(model)
     elif step == "export":
         if env == "authors":
-            export.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov, padding_side)
+            export.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov, padding_side,
+                                                 record_lookup)
         elif env == "paper":
             if padding_side:
                 raise SystemExit("--padding-side is only wired up for --env authors")
+            if record_lookup:
+                raise SystemExit("--record-lookup is only wired up for --env authors")
             export_paper_env.with_options(gpu=gpu).remote(cases, tag, hparams, limit, prov)
         else:
             raise SystemExit("--env must be authors or paper")

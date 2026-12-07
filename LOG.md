@@ -4,6 +4,38 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-07 (19:10 UTC): Token-level proof: with left padding, every edit starts from a padding token
+
+Plan and predictions: the entry below (8c96b8c), committed before either run. Run on the author's go-ahead, following
+`docs/RUN_padding_proof.md` as written, on the PC (step 1, CPU) and Modal A100-80GB (step 2). Write-up:
+`docs/PROOF_padding_misread.md`. Cost $1.02 (Modal billing, read 2026-12-07; about $12.16 of the month's $30 left).
+- Step 1, Qwen2.5-7B tokenizer, 62 records (`results/20261207T1844_padding_lookup_check.json`): right padding, 0/62
+  misread, 1364/1364 delta rows and 1302/1302 target rows right. Left padding: `target_init` read at a padding token
+  in 62/62; delta at the subject in 558/1364 rows; targets right in 558/1302 rows; KL row right in 0/62. The indices
+  equal the authors' own `find_fact_lookup_idx` for every prompt.
+- Step 2, the 62 left-padded edits again with `--record-lookup` (`results/20261207T1908_rel31_leftpad_lookup.json`):
+  the norm read is 165.7 / 181.7 / 225.4 (min / median / max), the norm at the subject's real index 9.2 / 18.4 /
+  43.7. Edits identical to the Dec 7 export (norm ratio 1.0 for all 62, 59/62 rewrite_acc 1.0 in both). cf0: read at
+  index 7, token 151643 (`<|endoftext|>`), norm 181.754; subject at index 18, norm 21.445.
+- All predictions held. The size of the left-padded edits, and so the 71% at q=3 of test 1, comes from this misread.
+- Not determined: which padding made the paper's Table 2 edits; whether upstream EasyEdit has the same lines.
+
+## 2026-12-07 (18:45 UTC): Plan and predictions, token-level proof of the left-padding index misread
+
+Plan: `docs/RUN_padding_proof.md` on branch `padding-bug-proof`. Step 1 (CPU, free): `scripts/padding_lookup_check.py`
+rebuilds the batch the authors' `compute_v` builds, with the real Qwen2.5-7B tokenizer, for the 62 records under both
+paddings, and reports the token at row 0, index `lookup_idxs[0]`. Step 2 (Modal, cap $4, about $2): the 62 left-padded
+edits again with `--record-lookup`, which records the row-0 input ids and the layer-5 MLP output norm at the index read
+and at the subject's real index, without changing the edit. Run on the author's go-ahead (2026-12-07).
+Predictions, written before either step is run:
+- Step 1, right padding: 0 of 62 records misread; all delta rows and all target rows on the intended columns.
+- Step 1, left padding: `target_init` read at the wrong index in 62 of 62 records, and at a padding token in most or
+  all of them (a toy byte-level tokenizer gave padding in 62 of 62; the real tokenizer may differ).
+- Step 1, left padding: `delta` lands on the subject's last token only in rows that carry no padding, and the rewriting
+  targets line up only in those rows.
+- Step 2: the norm read is 166-225 per edit (as the Dec 7 log prints it) and the norm at the subject's real index is
+  in the 9-44 range of the right-padded edits; update norms equal the Dec 7 left-padded export to within 0.1%.
+
 ## 2026-12-07 (16:00 UTC): Edit-by-edit predictors of reversal, and the authors' settings line by line (no GPU)
 
 Analysis of committed files and a reading of the authors' repository at d783bc1 (read, not run). No model run, so no

@@ -95,7 +95,8 @@ Reading:
   `compute_v.py:36-46`) and takes `target_init` from row 0 at the subject's index in the unpadded prompt
   (`compute_v.py:90`, index from `find_fact_lookup_idx`, `compute_v.py:244-278`, which knows nothing about
   padding). Row 0 is the shortest prompt, so with left padding that index (1 to 10 here) is not the subject.
-  That it is a padding position is our reading of the code; what is measured is that the vector read there
+  That it is a padding position was our reading of the code when this was written; `docs/PROOF_padding_misread.md`
+  (2026-12-07, later) measures it: a padding token in 62 of 62 edits. What is measured here is that the vector read there
   has norm 166-225, and that the numerator is then 239-294 for every edit, mostly the difference between
   that vector and the MLP output at the subject. The norm limit is 4 x 166 or more and is never reached.
   The rewriting targets and the positions where `delta` is added are shifted the same way
