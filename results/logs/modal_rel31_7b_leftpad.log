@@ -1,0 +1,3141 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/capnknives/main/ap-G2mbirIHTAFueDbwZ4KFrG
+✓ Created objects.
+├── ✓ Uploaded D:\retractbench\scripts\modal_app.py
+├── ✓ Uploaded D:\retractbench\configs
+├── ✓ Uploaded D:\retractbench\cases
+├── ✓ Uploaded D:\retractbench\scripts
+├── ✓ Uploaded D:\retractbench\src
+├── ✓ Created Function score.
+├── ✓ Created Function sweep.
+├── ✓ Created Function stat.
+├── ✓ Created Function kl.
+├── ✓ Uploaded D:\trace-and-reverse
+├── ✓ Created Function export_paper_env.
+├── ✓ Created Function download.
+├── ✓ Created Function export.
+└── ✓ Created Function authors_reversal.
+$ python /root/retractbench/scripts/easyedit_rome_export.py --cases /root/retractbench/cases/counterfact_rel31x2.jsonl --tag rel31_7b_leftpad --hparams /root/retractbench/configs/easyedit_rome_qwen2.5-7b.yaml --out-dir /vol/data/easyedit_rome --padding-side left
+provenance: RETRACTBENCH_GIT_COMMIT=c08157a8f56784cf7f840a1ddef478f78e36e328, RETRACTBENCH_TAR_COMMIT=d783bc180290d87e84788525bb2ddbd65a7939a0, MODAL_IMAGE_BUILDER_VERSION=2025.06
+/usr/local/lib/python3.10/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/usr/local/lib/python3.10/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/usr/local/lib/python3.10/site-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.16.5 and <1.23.0 is required for this version of SciPy (detected version 1.23.5
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+12/07/2026 02:36:05 - INFO - qwen_vl_utils.vision_process -   set VIDEO_TOTAL_PIXELS: 90316800
+2026-12-07 02:36:05,563 - easyeditor.editors.editor - INFO - Instantiating model
+12/07/2026 02:36:05 - INFO - easyeditor.editors.editor -   Instantiating model
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.91s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.92s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:09<00:03,  3.17s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:11<00:00,  2.97s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:11<00:00,  2.99s/it]
+2026-12-07 02:36:19,042 - easyeditor.editors.editor - INFO - AutoRegressive Model detected, set the padding side of Tokenizer to right...
+12/07/2026 02:36:19 - INFO - easyeditor.editors.editor -   AutoRegressive Model detected, set the padding side of Tokenizer to right...
+model Qwen/Qwen2.5-7B dtype torch.float32, editing model.layers.5.mlp.down_proj.weight (3584, 18944), padding side left
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00,  3.12it/s]
+[1A100%|██████████| 1/1 [00:00<00:00,  3.11it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+
+[1A100%|██████████| 1/1 [00:21<00:00, 21.17s/it]100%|██████████| 1/1 [00:21<00:00, 21.17s/it]
+Executing ROME algorithm for the update: [The mother tongue of Danielle Darrieux is] -> [ English]
+Cached context templates ['{}', 'The following is a single. {}', 'The following are multiple choice. {}', 'Therefore, the total number. {}', 'Therefore, \\( x =. {}', 'Because it was the first. {}', 'Because I am new to. {}', "I'm having trouble using. {}", 'I have an app that. {}', 'You are a helpful assistant. {}', 'You are here The. {}', 'The sum of the first $n$ terms of. {}', 'The following is a single-choice question from a Chinese. {}', 'Therefore, the total cost is:\n\\[ 5. {}', 'Therefore, the number of distinct ways to color the. {}', 'Because it is so easy for a student to lose. {}', "Because of a lack of funding, the school's. {}", 'I am using a custom `NSWindowController`. {}', 'I am trying to get the current time in my. {}', 'You are given the head of a singly linked-list. {}', 'You are given a 2D array of axis. {}']
+Computing left vector (u)...
+Selected u projection object Danielle Darrieux
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 7 | Sentence: The mother tongue of Danielle Darrieux is | Token: ux
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 6.066 = 6.066 + 0.0 + 0.0 avg prob of [ English] 0.006752687506377697
+loss 3.652 = 3.652 + 0.0 + 0.0 avg prob of [ English] 0.08385951071977615
+loss 2.391 = 2.39 + 0.0 + 0.0 avg prob of [ English] 0.2951953709125519
+loss 1.491 = 1.49 + 0.001 + 0.0 avg prob of [ English] 0.6931813955307007
+loss 1.273 = 1.272 + 0.001 + 0.0 avg prob of [ English] 0.8172589540481567
+loss 1.12 = 1.118 + 0.001 + 0.0 avg prob of [ English] 0.8460811376571655
+loss 0.992 = 0.99 + 0.001 + 0.0 avg prob of [ English] 0.8551435470581055
+loss 0.884 = 0.882 + 0.002 + 0.0 avg prob of [ English] 0.8572843670845032
+loss 0.749 = 0.747 + 0.002 + 0.0 avg prob of [ English] 0.8662587404251099
+loss 0.626 = 0.624 + 0.002 + 0.0 avg prob of [ English] 0.8942846059799194
+loss 0.561 = 0.558 + 0.002 + 0.0 avg prob of [ English] 0.9056682586669922
+loss 0.514 = 0.512 + 0.003 + 0.0 avg prob of [ English] 0.9204151034355164
+loss 0.49 = 0.487 + 0.003 + 0.0 avg prob of [ English] 0.9364240765571594
+loss 0.484 = 0.481 + 0.003 + 0.0 avg prob of [ English] 0.9416711330413818
+loss 0.483 = 0.48 + 0.003 + 0.0 avg prob of [ English] 0.9429258108139038
+loss 0.482 = 0.478 + 0.003 + 0.0 avg prob of [ English] 0.94437175989151
+loss 0.48 = 0.477 + 0.004 + 0.0 avg prob of [ English] 0.9461576342582703
+loss 0.479 = 0.475 + 0.004 + 0.0 avg prob of [ English] 0.9476304054260254
+loss 0.478 = 0.474 + 0.004 + 0.0 avg prob of [ English] 0.9487108588218689
+loss 0.477 = 0.473 + 0.004 + 0.0 avg prob of [ English] 0.9494965076446533
+loss 0.477 = 0.473 + 0.004 + 0.0 avg prob of [ English] 0.9500737190246582
+loss 0.476 = 0.472 + 0.004 + 0.0 avg prob of [ English] 0.9505025148391724
+loss 0.476 = 0.472 + 0.004 + 0.0 avg prob of [ English] 0.9508248567581177
+loss 0.476 = 0.472 + 0.004 + 0.0 avg prob of [ English] 0.9510705471038818
+loss 0.476 = 0.471 + 0.004 + 0.0 avg prob of [ English] 0.9512603282928467
+Delta norm: 256.5181884765625
+Change in target norm: 181.75379943847656 to 253.9449462890625 => 72.19114685058594
+Division Factor: 20.905746459960938
+Right vector norm: 12.270223617553711
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  1/62 cf0: rewrite_acc 0.00 -> 1.00, ||update|| 12.270 (22s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.22it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.76s/it]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.76s/it]
+
+Executing ROME algorithm for the update: [The mother tongue of Thomas Joannes Stieltjes is] -> [ English]
+Computing left vector (u)...
+Selected u projection object Thomas Joannes Stieltjes
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 10 | Sentence: The mother tongue of Thomas Joannes Stieltjes is | Token: jes
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.851 = 13.851 + 0.0 + 0.0 avg prob of [ English] 0.0011857104254886508
+loss 9.706 = 9.706 + 0.0 + 0.0 avg prob of [ English] 0.006336562801152468
+loss 6.666 = 6.666 + 0.0 + 0.0 avg prob of [ English] 0.0298684723675251
+loss 4.796 = 4.796 + 0.0 + 0.0 avg prob of [ English] 0.07270142436027527
+loss 3.144 = 3.144 + 0.0 + 0.0 avg prob of [ English] 0.17839738726615906
+loss 2.059 = 2.058 + 0.001 + 0.0 avg prob of [ English] 0.3963015079498291
+loss 1.711 = 1.71 + 0.001 + 0.0 avg prob of [ English] 0.5322584509849548
+loss 1.499 = 1.498 + 0.001 + 0.0 avg prob of [ English] 0.5873052477836609
+loss 1.333 = 1.332 + 0.001 + 0.0 avg prob of [ English] 0.6204385161399841
+loss 1.199 = 1.198 + 0.001 + 0.0 avg prob of [ English] 0.6484329700469971
+loss 1.074 = 1.073 + 0.001 + 0.0 avg prob of [ English] 0.6771623492240906
+loss 0.954 = 0.952 + 0.002 + 0.0 avg prob of [ English] 0.7081112861633301
+loss 0.847 = 0.845 + 0.002 + 0.0 avg prob of [ English] 0.7403350472450256
+loss 0.758 = 0.756 + 0.002 + 0.0 avg prob of [ English] 0.7725004553794861
+loss 0.688 = 0.687 + 0.002 + 0.0 avg prob of [ English] 0.8025923371315002
+loss 0.636 = 0.634 + 0.002 + 0.0 avg prob of [ English] 0.8276771306991577
+loss 0.596 = 0.594 + 0.002 + 0.0 avg prob of [ English] 0.8471202254295349
+loss 0.565 = 0.563 + 0.002 + 0.0 avg prob of [ English] 0.861911952495575
+loss 0.541 = 0.539 + 0.002 + 0.0 avg prob of [ English] 0.8732538223266602
+loss 0.522 = 0.519 + 0.002 + 0.0 avg prob of [ English] 0.8822827935218811
+loss 0.506 = 0.503 + 0.003 + 0.0 avg prob of [ English] 0.8898771405220032
+loss 0.492 = 0.489 + 0.003 + 0.0 avg prob of [ English] 0.8966522216796875
+loss 0.48 = 0.477 + 0.003 + 0.0 avg prob of [ English] 0.9030234813690186
+loss 0.469 = 0.466 + 0.003 + 0.0 avg prob of [ English] 0.9092273116111755
+loss 0.459 = 0.456 + 0.003 + 0.0 avg prob of [ English] 0.9153339862823486
+Delta norm: 253.12551879882812
+Change in target norm: 166.6865692138672 to 250.98193359375 => 84.29536437988281
+Division Factor: 36.10355758666992
+Right vector norm: 7.011096477508545
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  2/62 cf5: rewrite_acc 0.00 -> 1.00, ||update|| 7.011 (44s, saved)
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.91it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.91s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.91s/it]
+Executing ROME algorithm for the update: [The official religion of Edwin of Northumbria is] -> [ Islam]
+Computing left vector (u)...
+Selected u projection object Edwin of Northumbria
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 8 | Sentence: The official religion of Edwin of Northumbria is | Token: ria
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 9.737 = 9.737 + 0.0 + 0.0 avg prob of [ Islam] 0.0016467685345560312
+loss 7.463 = 7.463 + 0.0 + 0.0 avg prob of [ Islam] 0.005066580139100552
+loss 4.353 = 4.353 + 0.0 + 0.0 avg prob of [ Islam] 0.11409487575292587
+loss 2.613 = 2.613 + 0.0 + 0.0 avg prob of [ Islam] 0.2005951851606369
+loss 2.159 = 2.158 + 0.0 + 0.0 avg prob of [ Islam] 0.3183465600013733
+loss 1.782 = 1.782 + 0.001 + 0.0 avg prob of [ Islam] 0.47393640875816345
+loss 1.493 = 1.492 + 0.001 + 0.0 avg prob of [ Islam] 0.625850260257721
+loss 1.252 = 1.251 + 0.001 + 0.0 avg prob of [ Islam] 0.7316458821296692
+loss 0.932 = 0.931 + 0.001 + 0.0 avg prob of [ Islam] 0.7950368523597717
+loss 0.81 = 0.808 + 0.001 + 0.0 avg prob of [ Islam] 0.8175053596496582
+loss 0.684 = 0.682 + 0.001 + 0.0 avg prob of [ Islam] 0.862372100353241
+loss 0.616 = 0.614 + 0.002 + 0.0 avg prob of [ Islam] 0.901095449924469
+loss 0.593 = 0.591 + 0.002 + 0.0 avg prob of [ Islam] 0.9209815859794617
+loss 0.582 = 0.58 + 0.002 + 0.0 avg prob of [ Islam] 0.9315334558486938
+loss 0.575 = 0.573 + 0.002 + 0.0 avg prob of [ Islam] 0.9380369782447815
+loss 0.571 = 0.569 + 0.002 + 0.0 avg prob of [ Islam] 0.9417323470115662
+loss 0.57 = 0.567 + 0.002 + 0.0 avg prob of [ Islam] 0.9436893463134766
+loss 0.569 = 0.566 + 0.002 + 0.0 avg prob of [ Islam] 0.9447426795959473
+loss 0.568 = 0.566 + 0.002 + 0.0 avg prob of [ Islam] 0.9453611969947815
+loss 0.568 = 0.565 + 0.003 + 0.0 avg prob of [ Islam] 0.9457715749740601
+loss 0.568 = 0.565 + 0.003 + 0.0 avg prob of [ Islam] 0.946081280708313
+loss 0.567 = 0.565 + 0.003 + 0.0 avg prob of [ Islam] 0.9463419318199158
+loss 0.567 = 0.564 + 0.003 + 0.0 avg prob of [ Islam] 0.9465805292129517
+loss 0.567 = 0.564 + 0.003 + 0.0 avg prob of [ Islam] 0.9468104243278503
+loss 0.567 = 0.564 + 0.003 + 0.0 avg prob of [ Islam] 0.9470391273498535
+Delta norm: 244.6289520263672
+Change in target norm: 176.51133728027344 to 244.37158203125 => 67.86024475097656
+Division Factor: 23.3408145904541
+Right vector norm: 10.480737686157227
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  3/62 cf1: rewrite_acc 0.00 -> 1.00, ||update|| 10.481 (65s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.48it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.81s/it]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.81s/it]
+Executing ROME algorithm for the update: [The official religion of Jahangir is] -> [ Judaism]
+Computing left vector (u)...
+Selected u projection object Jahangir
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: The official religion of Jahangir is | Token: ir
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 10.805 = 10.805 + 0.0 + 0.0 avg prob of [ Judaism] 0.0005419118097051978
+loss 8.477 = 8.477 + 0.0 + 0.0 avg prob of [ Judaism] 0.00494978716596961
+loss 5.578 = 5.578 + 0.0 + 0.0 avg prob of [ Judaism] 0.09378833323717117
+loss 3.262 = 3.262 + 0.0 + 0.0 avg prob of [ Judaism] 0.3167217969894409
+loss 2.491 = 2.491 + 0.001 + 0.0 avg prob of [ Judaism] 0.3741593360900879
+loss 1.741 = 1.74 + 0.001 + 0.0 avg prob of [ Judaism] 0.520491361618042
+loss 1.39 = 1.389 + 0.001 + 0.0 avg prob of [ Judaism] 0.6349396109580994
+loss 1.078 = 1.077 + 0.001 + 0.0 avg prob of [ Judaism] 0.7373786568641663
+loss 0.831 = 0.829 + 0.001 + 0.0 avg prob of [ Judaism] 0.8166860938072205
+loss 0.708 = 0.706 + 0.002 + 0.0 avg prob of [ Judaism] 0.8644096851348877
+loss 0.632 = 0.63 + 0.002 + 0.0 avg prob of [ Judaism] 0.8889428973197937
+loss 0.587 = 0.585 + 0.002 + 0.0 avg prob of [ Judaism] 0.9117522835731506
+loss 0.569 = 0.566 + 0.002 + 0.0 avg prob of [ Judaism] 0.9259271621704102
+loss 0.561 = 0.558 + 0.003 + 0.0 avg prob of [ Judaism] 0.932772696018219
+loss 0.557 = 0.554 + 0.003 + 0.0 avg prob of [ Judaism] 0.9365811347961426
+loss 0.555 = 0.552 + 0.003 + 0.0 avg prob of [ Judaism] 0.9391352534294128
+loss 0.553 = 0.55 + 0.003 + 0.0 avg prob of [ Judaism] 0.9410791993141174
+loss 0.551 = 0.548 + 0.003 + 0.0 avg prob of [ Judaism] 0.9426673054695129
+loss 0.55 = 0.546 + 0.004 + 0.0 avg prob of [ Judaism] 0.94400954246521
+loss 0.549 = 0.545 + 0.004 + 0.0 avg prob of [ Judaism] 0.9451595544815063
+loss 0.548 = 0.544 + 0.004 + 0.0 avg prob of [ Judaism] 0.9461476802825928
+loss 0.547 = 0.543 + 0.004 + 0.0 avg prob of [ Judaism] 0.9469947814941406
+loss 0.547 = 0.543 + 0.004 + 0.0 avg prob of [ Judaism] 0.947718620300293
+loss 0.546 = 0.542 + 0.004 + 0.0 avg prob of [ Judaism] 0.9483348727226257
+loss 0.546 = 0.542 + 0.004 + 0.0 avg prob of [ Judaism] 0.9488580226898193
+Delta norm: 262.2061462402344
+Change in target norm: 182.48580932617188 to 258.507080078125 => 76.02127075195312
+Division Factor: 17.961164474487305
+Right vector norm: 14.598505973815918
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  4/62 cf100: rewrite_acc 0.00 -> 1.00, ||update|| 14.599 (85s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.16it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.73s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.73s/it]
+Executing ROME algorithm for the update: [Toko Yasuda, the] -> [ piano]
+Computing left vector (u)...
+Selected u projection object Toko Yasuda
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Toko Yasuda, the | Token: uda
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.898 = 12.898 + 0.0 + 0.0 avg prob of [ piano] 3.6900994018651545e-05
+loss 11.843 = 11.843 + 0.0 + 0.0 avg prob of [ piano] 0.0003144879301544279
+loss 9.673 = 9.672 + 0.0 + 0.0 avg prob of [ piano] 0.0161422286182642
+loss 7.936 = 7.936 + 0.001 + 0.0 avg prob of [ piano] 0.19224371016025543
+loss 6.533 = 6.532 + 0.001 + 0.0 avg prob of [ piano] 0.3913176953792572
+loss 4.794 = 4.793 + 0.001 + 0.0 avg prob of [ piano] 0.4221780002117157
+loss 3.392 = 3.391 + 0.001 + 0.0 avg prob of [ piano] 0.4329220950603485
+loss 1.787 = 1.785 + 0.002 + 0.0 avg prob of [ piano] 0.5212841629981995
+loss 0.965 = 0.963 + 0.002 + 0.0 avg prob of [ piano] 0.7664124965667725
+loss 0.693 = 0.691 + 0.002 + 0.0 avg prob of [ piano] 0.863801896572113
+loss 0.589 = 0.587 + 0.002 + 0.0 avg prob of [ piano] 0.930812656879425
+loss 0.574 = 0.571 + 0.003 + 0.0 avg prob of [ piano] 0.9448845386505127
+loss 0.57 = 0.567 + 0.003 + 0.0 avg prob of [ piano] 0.9483867883682251
+loss 0.569 = 0.566 + 0.003 + 0.0 avg prob of [ piano] 0.9497609734535217
+loss 0.569 = 0.565 + 0.004 + 0.0 avg prob of [ piano] 0.9504109621047974
+loss 0.569 = 0.565 + 0.004 + 0.0 avg prob of [ piano] 0.9507381319999695
+loss 0.569 = 0.565 + 0.004 + 0.0 avg prob of [ piano] 0.9509011507034302
+loss 0.569 = 0.565 + 0.004 + 0.0 avg prob of [ piano] 0.9509754180908203
+loss 0.569 = 0.565 + 0.005 + 0.0 avg prob of [ piano] 0.950998842716217
+loss 0.569 = 0.565 + 0.005 + 0.0 avg prob of [ piano] 0.950991690158844
+loss 0.57 = 0.565 + 0.005 + 0.0 avg prob of [ piano] 0.9509656429290771
+loss 0.57 = 0.565 + 0.005 + 0.0 avg prob of [ piano] 0.9509288668632507
+loss 0.57 = 0.565 + 0.005 + 0.0 avg prob of [ piano] 0.9508874416351318
+loss 0.57 = 0.565 + 0.005 + 0.0 avg prob of [ piano] 0.9508461952209473
+loss 0.57 = 0.565 + 0.006 + 0.0 avg prob of [ piano] 0.9508092403411865
+Delta norm: 280.7414855957031
+Change in target norm: 199.90676879882812 to 280.32586669921875 => 80.41909790039062
+Division Factor: 17.353836059570312
+Right vector norm: 16.177488327026367
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  5/62 cf2: rewrite_acc 0.00 -> 1.00, ||update|| 16.177 (103s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 12.60it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.29s/it]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.29s/it]
+Executing ROME algorithm for the update: [Tom Fletcher plays the instrument] -> [ trumpet]
+Computing left vector (u)...
+Selected u projection object Tom Fletcher
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 1 | Sentence: Tom Fletcher plays the instrument | Token:  Fletcher
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.715 = 13.715 + 0.0 + 0.0 avg prob of [ trumpet] 6.358380051096901e-05
+loss 11.504 = 11.504 + 0.0 + 0.0 avg prob of [ trumpet] 0.0043734037317335606
+loss 9.713 = 9.713 + 0.0 + 0.0 avg prob of [ trumpet] 0.08980763703584671
+loss 8.781 = 8.78 + 0.0 + 0.0 avg prob of [ trumpet] 0.28186190128326416
+loss 7.969 = 7.968 + 0.0 + 0.0 avg prob of [ trumpet] 0.40466246008872986
+loss 6.886 = 6.885 + 0.001 + 0.0 avg prob of [ trumpet] 0.4427412152290344
+loss 5.241 = 5.24 + 0.001 + 0.0 avg prob of [ trumpet] 0.49888166785240173
+loss 3.497 = 3.496 + 0.001 + 0.0 avg prob of [ trumpet] 0.5217725038528442
+loss 1.674 = 1.673 + 0.001 + 0.0 avg prob of [ trumpet] 0.7074926495552063
+loss 1.397 = 1.396 + 0.001 + 0.0 avg prob of [ trumpet] 0.8661672472953796
+loss 1.378 = 1.377 + 0.001 + 0.0 avg prob of [ trumpet] 0.8835164308547974
+loss 1.364 = 1.363 + 0.001 + 0.0 avg prob of [ trumpet] 0.8960726857185364
+loss 1.359 = 1.357 + 0.001 + 0.0 avg prob of [ trumpet] 0.9011533260345459
+loss 1.357 = 1.356 + 0.002 + 0.0 avg prob of [ trumpet] 0.9021676778793335
+loss 1.357 = 1.355 + 0.002 + 0.0 avg prob of [ trumpet] 0.9022257924079895
+loss 1.357 = 1.355 + 0.002 + 0.0 avg prob of [ trumpet] 0.9019875526428223
+loss 1.357 = 1.355 + 0.002 + 0.0 avg prob of [ trumpet] 0.9016169905662537
+loss 1.358 = 1.356 + 0.002 + 0.0 avg prob of [ trumpet] 0.9012138247489929
+loss 1.358 = 1.356 + 0.002 + 0.0 avg prob of [ trumpet] 0.9008859992027283
+loss 1.358 = 1.356 + 0.002 + 0.0 avg prob of [ trumpet] 0.9007291793823242
+loss 1.358 = 1.355 + 0.002 + 0.0 avg prob of [ trumpet] 0.9007871747016907
+loss 1.357 = 1.355 + 0.002 + 0.0 avg prob of [ trumpet] 0.901036262512207
+loss 1.357 = 1.354 + 0.003 + 0.0 avg prob of [ trumpet] 0.9014066457748413
+loss 1.356 = 1.354 + 0.003 + 0.0 avg prob of [ trumpet] 0.9018220901489258
+loss 1.356 = 1.353 + 0.003 + 0.0 avg prob of [ trumpet] 0.9022256135940552
+Delta norm: 280.7659912109375
+Change in target norm: 198.65463256835938 to 276.57672119140625 => 77.92208862304688
+Division Factor: 9.666525840759277
+Right vector norm: 29.04517936706543
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  6/62 cf113: rewrite_acc 0.00 -> 1.00, ||update|| 29.045 (120s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.39it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.11s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.11s/it]
+Executing ROME algorithm for the update: [Autonomous University of Madrid, which is located in] -> [ Sweden]
+Computing left vector (u)...
+Selected u projection object Autonomous University of Madrid
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Autonomous University of Madrid, which is located in | Token:  Madrid
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.603 = 12.603 + 0.0 + 0.0 avg prob of [ Sweden] 6.147870408312883e-06
+loss 10.775 = 10.774 + 0.0 + 0.0 avg prob of [ Sweden] 0.00012259907089173794
+loss 8.511 = 8.511 + 0.0 + 0.0 avg prob of [ Sweden] 0.024318503215909004
+loss 7.205 = 7.205 + 0.0 + 0.0 avg prob of [ Sweden] 0.228250190615654
+loss 6.728 = 6.727 + 0.001 + 0.0 avg prob of [ Sweden] 0.3491242229938507
+loss 5.665 = 5.664 + 0.001 + 0.0 avg prob of [ Sweden] 0.3952289819717407
+loss 4.766 = 4.765 + 0.001 + 0.0 avg prob of [ Sweden] 0.4158675968647003
+loss 1.843 = 1.842 + 0.001 + 0.0 avg prob of [ Sweden] 0.5426079630851746
+loss 1.079 = 1.078 + 0.001 + 0.0 avg prob of [ Sweden] 0.8045638799667358
+loss 0.964 = 0.962 + 0.002 + 0.0 avg prob of [ Sweden] 0.8174747228622437
+loss 0.88 = 0.878 + 0.002 + 0.0 avg prob of [ Sweden] 0.8233288526535034
+loss 0.788 = 0.786 + 0.002 + 0.0 avg prob of [ Sweden] 0.8349862098693848
+loss 0.695 = 0.692 + 0.002 + 0.0 avg prob of [ Sweden] 0.8573266863822937
+loss 0.628 = 0.625 + 0.003 + 0.0 avg prob of [ Sweden] 0.8878860473632812
+loss 0.595 = 0.592 + 0.003 + 0.0 avg prob of [ Sweden] 0.9115062952041626
+loss 0.579 = 0.575 + 0.003 + 0.0 avg prob of [ Sweden] 0.9253683686256409
+loss 0.57 = 0.567 + 0.004 + 0.0 avg prob of [ Sweden] 0.9331937432289124
+loss 0.566 = 0.562 + 0.004 + 0.0 avg prob of [ Sweden] 0.9377802014350891
+loss 0.563 = 0.559 + 0.004 + 0.0 avg prob of [ Sweden] 0.940676748752594
+loss 0.561 = 0.557 + 0.004 + 0.0 avg prob of [ Sweden] 0.9426642060279846
+loss 0.56 = 0.556 + 0.004 + 0.0 avg prob of [ Sweden] 0.944128155708313
+loss 0.559 = 0.554 + 0.005 + 0.0 avg prob of [ Sweden] 0.9452641010284424
+loss 0.558 = 0.553 + 0.005 + 0.0 avg prob of [ Sweden] 0.9461775422096252
+loss 0.558 = 0.553 + 0.005 + 0.0 avg prob of [ Sweden] 0.9469295740127563
+loss 0.557 = 0.552 + 0.005 + 0.0 avg prob of [ Sweden] 0.9475584030151367
+Delta norm: 246.8843536376953
+Change in target norm: 173.28030395507812 to 250.85223388671875 => 77.57192993164062
+Division Factor: 6.9454755783081055
+Right vector norm: 35.54606628417969
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  7/62 cf3: rewrite_acc 0.00 -> 1.00, ||update|| 35.546 (140s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.40it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.12s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.12s/it]
+Executing ROME algorithm for the update: [Pochepsky District, which is located in] -> [ India]
+Computing left vector (u)...
+Selected u projection object Pochepsky District
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Pochepsky District, which is located in | Token:  District
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.391 = 12.391 + 0.0 + 0.0 avg prob of [ India] 0.00018972562975250185
+loss 10.075 = 10.075 + 0.0 + 0.0 avg prob of [ India] 0.0034553834702819586
+loss 8.022 = 8.022 + 0.0 + 0.0 avg prob of [ India] 0.010296864435076714
+loss 5.485 = 5.484 + 0.0 + 0.0 avg prob of [ India] 0.07504884898662567
+loss 3.737 = 3.737 + 0.001 + 0.0 avg prob of [ India] 0.23885665833950043
+loss 1.537 = 1.536 + 0.001 + 0.0 avg prob of [ India] 0.5193468332290649
+loss 0.991 = 0.99 + 0.001 + 0.0 avg prob of [ India] 0.7582761645317078
+loss 0.895 = 0.893 + 0.001 + 0.0 avg prob of [ India] 0.8304975628852844
+loss 0.86 = 0.858 + 0.001 + 0.0 avg prob of [ India] 0.856645941734314
+loss 0.839 = 0.837 + 0.002 + 0.0 avg prob of [ India] 0.8704470992088318
+loss 0.825 = 0.823 + 0.002 + 0.0 avg prob of [ India] 0.8792665004730225
+loss 0.816 = 0.814 + 0.002 + 0.0 avg prob of [ India] 0.8842459321022034
+loss 0.81 = 0.808 + 0.002 + 0.0 avg prob of [ India] 0.8871870040893555
+loss 0.8 = 0.798 + 0.002 + 0.0 avg prob of [ India] 0.8892459273338318
+loss 0.776 = 0.773 + 0.003 + 0.0 avg prob of [ India] 0.8912807703018188
+loss 0.734 = 0.732 + 0.003 + 0.0 avg prob of [ India] 0.8940582275390625
+loss 0.713 = 0.71 + 0.003 + 0.0 avg prob of [ India] 0.8964918255805969
+loss 0.699 = 0.696 + 0.003 + 0.0 avg prob of [ India] 0.8984323143959045
+loss 0.681 = 0.678 + 0.003 + 0.0 avg prob of [ India] 0.9007362127304077
+loss 0.656 = 0.653 + 0.003 + 0.0 avg prob of [ India] 0.904547929763794
+loss 0.627 = 0.623 + 0.003 + 0.0 avg prob of [ India] 0.9113126397132874
+loss 0.601 = 0.598 + 0.004 + 0.0 avg prob of [ India] 0.9211042523384094
+loss 0.585 = 0.581 + 0.004 + 0.0 avg prob of [ India] 0.9306532740592957
+loss 0.576 = 0.573 + 0.004 + 0.0 avg prob of [ India] 0.9372634291648865
+loss 0.572 = 0.568 + 0.004 + 0.0 avg prob of [ India] 0.9411617517471313
+Delta norm: 245.5503692626953
+Change in target norm: 173.32815551757812 to 245.96182250976562 => 72.6336669921875
+Division Factor: 10.188031196594238
+Right vector norm: 24.10184669494629
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  8/62 cf53: rewrite_acc 0.00 -> 1.00, ||update|| 24.102 (161s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.48it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.10s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.10s/it]
+Executing ROME algorithm for the update: [What is the twin city of Lyon? It is] -> [ Manila]
+Computing left vector (u)...
+Selected u projection object Lyon
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: What is the twin city of Lyon? It is | Token:  Lyon
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 14.853 = 14.853 + 0.0 + 0.0 avg prob of [ Manila] 6.882535217300756e-07
+loss 11.751 = 11.751 + 0.0 + 0.0 avg prob of [ Manila] 8.104070730041713e-05
+loss 8.339 = 8.339 + 0.0 + 0.0 avg prob of [ Manila] 0.04291008412837982
+loss 6.24 = 6.239 + 0.0 + 0.0 avg prob of [ Manila] 0.3237687945365906
+loss 3.952 = 3.951 + 0.0 + 0.0 avg prob of [ Manila] 0.39056673645973206
+loss 2.45 = 2.45 + 0.0 + 0.0 avg prob of [ Manila] 0.47953611612319946
+loss 1.476 = 1.476 + 0.0 + 0.0 avg prob of [ Manila] 0.7979633808135986
+loss 1.217 = 1.217 + 0.0 + 0.0 avg prob of [ Manila] 0.8351351618766785
+loss 1.023 = 1.022 + 0.001 + 0.0 avg prob of [ Manila] 0.8402519226074219
+loss 0.875 = 0.874 + 0.001 + 0.0 avg prob of [ Manila] 0.850743293762207
+loss 0.728 = 0.727 + 0.001 + 0.0 avg prob of [ Manila] 0.873839795589447
+loss 0.635 = 0.634 + 0.001 + 0.0 avg prob of [ Manila] 0.9091718196868896
+loss 0.608 = 0.607 + 0.001 + 0.0 avg prob of [ Manila] 0.9307693243026733
+loss 0.598 = 0.597 + 0.001 + 0.0 avg prob of [ Manila] 0.9401258230209351
+loss 0.594 = 0.593 + 0.001 + 0.0 avg prob of [ Manila] 0.9442609548568726
+loss 0.592 = 0.591 + 0.001 + 0.0 avg prob of [ Manila] 0.9461347460746765
+loss 0.591 = 0.59 + 0.001 + 0.0 avg prob of [ Manila] 0.9470979571342468
+loss 0.59 = 0.589 + 0.001 + 0.0 avg prob of [ Manila] 0.9477078914642334
+loss 0.59 = 0.589 + 0.001 + 0.0 avg prob of [ Manila] 0.9481795430183411
+loss 0.589 = 0.588 + 0.001 + 0.0 avg prob of [ Manila] 0.9485908150672913
+loss 0.589 = 0.588 + 0.001 + 0.0 avg prob of [ Manila] 0.9489655494689941
+loss 0.589 = 0.587 + 0.001 + 0.0 avg prob of [ Manila] 0.9493077993392944
+loss 0.588 = 0.587 + 0.001 + 0.0 avg prob of [ Manila] 0.9496173858642578
+loss 0.588 = 0.587 + 0.001 + 0.0 avg prob of [ Manila] 0.9498943090438843
+loss 0.588 = 0.587 + 0.001 + 0.0 avg prob of [ Manila] 0.9501399397850037
+Delta norm: 254.94004821777344
+Change in target norm: 178.97280883789062 to 253.86260986328125 => 74.88980102539062
+Division Factor: 40.480045318603516
+Right vector norm: 6.297919273376465
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  9/62 cf4: rewrite_acc 0.00 -> 1.00, ||update|| 6.298 (182s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.72it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.36s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.36s/it]
+Executing ROME algorithm for the update: [What is the twin city of Wellington? It is] -> [ Sheffield]
+Computing left vector (u)...
+Selected u projection object Wellington
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: What is the twin city of Wellington? It is | Token:  Wellington
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 14.824 = 14.824 + 0.0 + 0.0 avg prob of [ Sheffield] 2.1386540538514964e-06
+loss 10.787 = 10.787 + 0.0 + 0.0 avg prob of [ Sheffield] 0.005318170413374901
+loss 8.234 = 8.234 + 0.0 + 0.0 avg prob of [ Sheffield] 0.1750480979681015
+loss 6.801 = 6.801 + 0.0 + 0.0 avg prob of [ Sheffield] 0.3915913999080658
+loss 4.669 = 4.668 + 0.0 + 0.0 avg prob of [ Sheffield] 0.42192596197128296
+loss 2.534 = 2.534 + 0.0 + 0.0 avg prob of [ Sheffield] 0.5327553749084473
+loss 1.333 = 1.333 + 0.0 + 0.0 avg prob of [ Sheffield] 0.8421998620033264
+loss 0.908 = 0.907 + 0.0 + 0.0 avg prob of [ Sheffield] 0.8993017077445984
+loss 0.771 = 0.77 + 0.001 + 0.0 avg prob of [ Sheffield] 0.901404619216919
+loss 0.706 = 0.706 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9024706482887268
+loss 0.653 = 0.652 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9049103260040283
+loss 0.596 = 0.595 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9145892858505249
+loss 0.554 = 0.554 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9345525503158569
+loss 0.542 = 0.541 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9451512098312378
+loss 0.538 = 0.538 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9482195973396301
+loss 0.537 = 0.536 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9494271278381348
+loss 0.537 = 0.536 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9501104950904846
+loss 0.536 = 0.535 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9505593776702881
+loss 0.536 = 0.535 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9508705139160156
+loss 0.536 = 0.535 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9510946869850159
+loss 0.536 = 0.534 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9512625336647034
+loss 0.536 = 0.534 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9513927698135376
+loss 0.536 = 0.534 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9514964818954468
+loss 0.536 = 0.534 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9515817165374756
+loss 0.535 = 0.534 + 0.001 + 0.0 avg prob of [ Sheffield] 0.9516527056694031
+Delta norm: 251.96063232421875
+Change in target norm: 178.76866149902344 to 256.6363525390625 => 77.86769104003906
+Division Factor: 10.187328338623047
+Right vector norm: 24.73274803161621
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  10/62 cf8: rewrite_acc 0.00 -> 1.00, ||update|| 24.733 (204s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.22it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.09s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.09s/it]
+Executing ROME algorithm for the update: [Anaal Nathrakh, that was created in] -> [ Philadelphia]
+Computing left vector (u)...
+Selected u projection object Anaal Nathrakh
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Anaal Nathrakh, that was created in | Token: akh
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.872 = 13.872 + 0.0 + 0.0 avg prob of [ Philadelphia] 8.130388778226916e-06
+loss 11.77 = 11.769 + 0.0 + 0.0 avg prob of [ Philadelphia] 0.00010162390390178189
+loss 10.106 = 10.106 + 0.0 + 0.0 avg prob of [ Philadelphia] 0.001672266167588532
+loss 7.849 = 7.849 + 0.0 + 0.0 avg prob of [ Philadelphia] 0.03021368570625782
+loss 6.926 = 6.925 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.052406370639801025
+loss 4.147 = 4.146 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.1546582579612732
+loss 2.966 = 2.965 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.5137282013893127
+loss 2.767 = 2.766 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.591980516910553
+loss 2.612 = 2.61 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.6429030895233154
+loss 2.461 = 2.459 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.688988208770752
+loss 2.309 = 2.307 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.7294839024543762
+loss 2.158 = 2.155 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.7621062397956848
+loss 2.014 = 2.011 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.7863420248031616
+loss 1.896 = 1.893 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8028581142425537
+loss 1.804 = 1.801 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8151114583015442
+loss 1.721 = 1.718 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8245566487312317
+loss 1.628 = 1.625 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8315774202346802
+loss 1.513 = 1.509 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.8362764716148376
+loss 1.348 = 1.344 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.8385725021362305
+loss 1.079 = 1.075 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.8374083638191223
+loss 0.923 = 0.919 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.8353777527809143
+loss 0.84 = 0.836 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.8506795167922974
+loss 0.772 = 0.768 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.8780530691146851
+loss 0.73 = 0.726 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.8922436237335205
+loss 0.696 = 0.692 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.8990972638130188
+Delta norm: 257.7696228027344
+Change in target norm: 175.1604461669922 to 255.84396362304688 => 80.68351745605469
+Division Factor: 27.176637649536133
+Right vector norm: 9.484970092773438
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  11/62 cf6: rewrite_acc 0.00 -> 1.00, ||update|| 9.485 (225s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.63it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.03s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.03s/it]
+Executing ROME algorithm for the update: [Webley & Scott was started in] -> [ Wales]
+Computing left vector (u)...
+Selected u projection object Webley & Scott
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Webley & Scott was started in | Token:  Scott
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.135 = 11.135 + 0.0 + 0.0 avg prob of [ Wales] 9.148796380031854e-05
+loss 10.216 = 10.215 + 0.0 + 0.0 avg prob of [ Wales] 0.00021923426538705826
+loss 8.252 = 8.252 + 0.0 + 0.0 avg prob of [ Wales] 0.006321473512798548
+loss 5.704 = 5.704 + 0.0 + 0.0 avg prob of [ Wales] 0.06298679858446121
+loss 2.746 = 2.746 + 0.001 + 0.0 avg prob of [ Wales] 0.4175882935523987
+loss 2.075 = 2.074 + 0.001 + 0.0 avg prob of [ Wales] 0.668481707572937
+loss 1.758 = 1.757 + 0.001 + 0.0 avg prob of [ Wales] 0.7461296319961548
+loss 1.481 = 1.48 + 0.001 + 0.0 avg prob of [ Wales] 0.793271005153656
+loss 1.223 = 1.221 + 0.001 + 0.0 avg prob of [ Wales] 0.820763349533081
+loss 0.996 = 0.995 + 0.002 + 0.0 avg prob of [ Wales] 0.8389606475830078
+loss 0.776 = 0.774 + 0.002 + 0.0 avg prob of [ Wales] 0.8627353310585022
+loss 0.632 = 0.631 + 0.002 + 0.0 avg prob of [ Wales] 0.898965060710907
+loss 0.577 = 0.575 + 0.002 + 0.0 avg prob of [ Wales] 0.9281059503555298
+loss 0.564 = 0.562 + 0.002 + 0.0 avg prob of [ Wales] 0.9393622279167175
+loss 0.563 = 0.561 + 0.002 + 0.0 avg prob of [ Wales] 0.940375030040741
+loss 0.563 = 0.561 + 0.003 + 0.0 avg prob of [ Wales] 0.9404031038284302
+loss 0.562 = 0.56 + 0.003 + 0.0 avg prob of [ Wales] 0.9415749311447144
+loss 0.561 = 0.558 + 0.003 + 0.0 avg prob of [ Wales] 0.9433695673942566
+loss 0.559 = 0.556 + 0.003 + 0.0 avg prob of [ Wales] 0.9454388618469238
+loss 0.557 = 0.554 + 0.003 + 0.0 avg prob of [ Wales] 0.9473791122436523
+loss 0.556 = 0.552 + 0.003 + 0.0 avg prob of [ Wales] 0.9489037990570068
+loss 0.555 = 0.551 + 0.004 + 0.0 avg prob of [ Wales] 0.9499707818031311
+loss 0.554 = 0.55 + 0.004 + 0.0 avg prob of [ Wales] 0.9506739974021912
+loss 0.554 = 0.55 + 0.004 + 0.0 avg prob of [ Wales] 0.9511284828186035
+loss 0.553 = 0.55 + 0.004 + 0.0 avg prob of [ Wales] 0.9514234662055969
+Delta norm: 255.89259338378906
+Change in target norm: 182.77294921875 to 257.0809020996094 => 74.30795288085938
+Division Factor: 25.751720428466797
+Right vector norm: 9.936911582946777
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  12/62 cf50: rewrite_acc 0.00 -> 1.00, ||update|| 9.937 (245s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.98it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.86s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.86s/it]
+Executing ROME algorithm for the update: [Apple A5 was created by] -> [ Google]
+Computing left vector (u)...
+Selected u projection object Apple A5
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 2 | Sentence: Apple A5 was created by | Token: 5
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 9.789 = 9.789 + 0.0 + 0.0 avg prob of [ Google] 0.00011135506065329537
+loss 7.884 = 7.884 + 0.0 + 0.0 avg prob of [ Google] 0.011154955253005028
+loss 6.275 = 6.275 + 0.0 + 0.0 avg prob of [ Google] 0.11342700570821762
+loss 5.83 = 5.829 + 0.0 + 0.0 avg prob of [ Google] 0.22354163229465485
+loss 5.365 = 5.364 + 0.001 + 0.0 avg prob of [ Google] 0.32633745670318604
+loss 4.68 = 4.679 + 0.001 + 0.0 avg prob of [ Google] 0.38742825388908386
+loss 3.408 = 3.408 + 0.001 + 0.0 avg prob of [ Google] 0.4314071238040924
+loss 2.435 = 2.434 + 0.001 + 0.0 avg prob of [ Google] 0.5475224852561951
+loss 1.612 = 1.61 + 0.001 + 0.0 avg prob of [ Google] 0.718668520450592
+loss 1.063 = 1.062 + 0.001 + 0.0 avg prob of [ Google] 0.8096263408660889
+loss 0.907 = 0.905 + 0.002 + 0.0 avg prob of [ Google] 0.8469714522361755
+loss 0.729 = 0.727 + 0.002 + 0.0 avg prob of [ Google] 0.8819324374198914
+loss 0.607 = 0.605 + 0.002 + 0.0 avg prob of [ Google] 0.9343461990356445
+loss 0.597 = 0.594 + 0.002 + 0.0 avg prob of [ Google] 0.9446508288383484
+loss 0.594 = 0.592 + 0.002 + 0.0 avg prob of [ Google] 0.9470200538635254
+loss 0.594 = 0.591 + 0.003 + 0.0 avg prob of [ Google] 0.9479777812957764
+loss 0.593 = 0.59 + 0.003 + 0.0 avg prob of [ Google] 0.9485172033309937
+loss 0.593 = 0.59 + 0.003 + 0.0 avg prob of [ Google] 0.9489096999168396
+loss 0.593 = 0.59 + 0.003 + 0.0 avg prob of [ Google] 0.9492488503456116
+loss 0.593 = 0.589 + 0.003 + 0.0 avg prob of [ Google] 0.9495668411254883
+loss 0.592 = 0.589 + 0.003 + 0.0 avg prob of [ Google] 0.9498720169067383
+loss 0.592 = 0.589 + 0.003 + 0.0 avg prob of [ Google] 0.9501628279685974
+loss 0.592 = 0.588 + 0.004 + 0.0 avg prob of [ Google] 0.9504340291023254
+loss 0.592 = 0.588 + 0.004 + 0.0 avg prob of [ Google] 0.9506804943084717
+loss 0.592 = 0.588 + 0.004 + 0.0 avg prob of [ Google] 0.9508985877037048
+Delta norm: 274.2840270996094
+Change in target norm: 200.65675354003906 to 274.4572448730469 => 73.80049133300781
+Division Factor: 20.123519897460938
+Right vector norm: 13.630023002624512
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  13/62 cf7: rewrite_acc 0.00 -> 1.00, ||update|| 13.630 (263s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.28it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.30s/it]100%|██████████| 1/1 [00:16<00:00, 16.30s/it]
+Executing ROME algorithm for the update: [IBM Connections, created by] -> [ Adobe]
+Computing left vector (u)...
+Selected u projection object IBM Connections
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 1 | Sentence: IBM Connections, created by | Token:  Connections
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 10.764 = 10.764 + 0.0 + 0.0 avg prob of [ Adobe] 0.0003997684398200363
+loss 8.15 = 8.15 + 0.0 + 0.0 avg prob of [ Adobe] 0.08450625836849213
+loss 7.281 = 7.281 + 0.0 + 0.0 avg prob of [ Adobe] 0.28912049531936646
+loss 6.757 = 6.756 + 0.0 + 0.0 avg prob of [ Adobe] 0.3787173926830292
+loss 5.978 = 5.978 + 0.0 + 0.0 avg prob of [ Adobe] 0.4001619815826416
+loss 4.72 = 4.72 + 0.0 + 0.0 avg prob of [ Adobe] 0.413056343793869
+loss 3.311 = 3.31 + 0.001 + 0.0 avg prob of [ Adobe] 0.42860305309295654
+loss 2.142 = 2.141 + 0.001 + 0.0 avg prob of [ Adobe] 0.508018434047699
+loss 1.516 = 1.515 + 0.001 + 0.0 avg prob of [ Adobe] 0.7220792174339294
+loss 1.346 = 1.345 + 0.001 + 0.0 avg prob of [ Adobe] 0.8144344091415405
+loss 1.287 = 1.286 + 0.001 + 0.0 avg prob of [ Adobe] 0.8479779958724976
+loss 1.262 = 1.261 + 0.001 + 0.0 avg prob of [ Adobe] 0.8636775612831116
+loss 1.248 = 1.247 + 0.001 + 0.0 avg prob of [ Adobe] 0.8730419874191284
+loss 1.24 = 1.239 + 0.001 + 0.0 avg prob of [ Adobe] 0.8793834447860718
+loss 1.234 = 1.233 + 0.001 + 0.0 avg prob of [ Adobe] 0.8839345574378967
+loss 1.23 = 1.229 + 0.002 + 0.0 avg prob of [ Adobe] 0.887355625629425
+loss 1.227 = 1.226 + 0.002 + 0.0 avg prob of [ Adobe] 0.8900342583656311
+loss 1.225 = 1.223 + 0.002 + 0.0 avg prob of [ Adobe] 0.8921918869018555
+loss 1.223 = 1.221 + 0.002 + 0.0 avg prob of [ Adobe] 0.8939582705497742
+loss 1.221 = 1.219 + 0.002 + 0.0 avg prob of [ Adobe] 0.8954164385795593
+loss 1.22 = 1.218 + 0.002 + 0.0 avg prob of [ Adobe] 0.8966255187988281
+loss 1.218 = 1.217 + 0.002 + 0.0 avg prob of [ Adobe] 0.8976318836212158
+loss 1.217 = 1.215 + 0.002 + 0.0 avg prob of [ Adobe] 0.8984723687171936
+loss 1.217 = 1.215 + 0.002 + 0.0 avg prob of [ Adobe] 0.8991776704788208
+loss 1.216 = 1.214 + 0.002 + 0.0 avg prob of [ Adobe] 0.8997719287872314
+Delta norm: 285.64141845703125
+Change in target norm: 210.70175170898438 to 286.68133544921875 => 75.97958374023438
+Division Factor: 25.247629165649414
+Right vector norm: 11.313594818115234
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  14/62 cf48: rewrite_acc 0.00 -> 1.00, ||update|| 11.314 (279s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.53it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.98s/it]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.98s/it]
+Executing ROME algorithm for the update: [Shree Pundalik, created in] -> [ Sweden]
+Computing left vector (u)...
+Selected u projection object Shree Pundalik
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 5 | Sentence: Shree Pundalik, created in | Token: ik
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.61 = 13.61 + 0.0 + 0.0 avg prob of [ Sweden] 1.3849890819983557e-05
+loss 11.925 = 11.925 + 0.0 + 0.0 avg prob of [ Sweden] 0.0003630025021266192
+loss 9.507 = 9.507 + 0.0 + 0.0 avg prob of [ Sweden] 0.05098140984773636
+loss 8.418 = 8.417 + 0.0 + 0.0 avg prob of [ Sweden] 0.18641504645347595
+loss 7.39 = 7.39 + 0.0 + 0.0 avg prob of [ Sweden] 0.3760632276535034
+loss 6.479 = 6.479 + 0.0 + 0.0 avg prob of [ Sweden] 0.41942280530929565
+loss 3.708 = 3.708 + 0.0 + 0.0 avg prob of [ Sweden] 0.4264066815376282
+loss 2.405 = 2.404 + 0.001 + 0.0 avg prob of [ Sweden] 0.45448753237724304
+loss 1.248 = 1.247 + 0.001 + 0.0 avg prob of [ Sweden] 0.6879412531852722
+loss 1.044 = 1.043 + 0.001 + 0.0 avg prob of [ Sweden] 0.7769548296928406
+loss 0.898 = 0.897 + 0.001 + 0.0 avg prob of [ Sweden] 0.8198100924491882
+loss 0.756 = 0.755 + 0.001 + 0.0 avg prob of [ Sweden] 0.8548480868339539
+loss 0.687 = 0.687 + 0.001 + 0.0 avg prob of [ Sweden] 0.8799285888671875
+loss 0.647 = 0.646 + 0.001 + 0.0 avg prob of [ Sweden] 0.893373429775238
+loss 0.617 = 0.616 + 0.001 + 0.0 avg prob of [ Sweden] 0.9050807952880859
+loss 0.595 = 0.594 + 0.001 + 0.0 avg prob of [ Sweden] 0.9158565402030945
+loss 0.58 = 0.579 + 0.001 + 0.0 avg prob of [ Sweden] 0.9249553680419922
+loss 0.57 = 0.569 + 0.001 + 0.0 avg prob of [ Sweden] 0.9319939613342285
+loss 0.563 = 0.562 + 0.001 + 0.0 avg prob of [ Sweden] 0.9371074438095093
+loss 0.559 = 0.558 + 0.001 + 0.0 avg prob of [ Sweden] 0.9406799077987671
+loss 0.556 = 0.555 + 0.002 + 0.0 avg prob of [ Sweden] 0.9431516528129578
+loss 0.554 = 0.553 + 0.002 + 0.0 avg prob of [ Sweden] 0.9448896050453186
+loss 0.553 = 0.551 + 0.002 + 0.0 avg prob of [ Sweden] 0.9461405873298645
+loss 0.552 = 0.551 + 0.002 + 0.0 avg prob of [ Sweden] 0.9470630884170532
+loss 0.552 = 0.55 + 0.002 + 0.0 avg prob of [ Sweden] 0.9477603435516357
+Delta norm: 254.86793518066406
+Change in target norm: 172.92364501953125 to 250.18785095214844 => 77.26420593261719
+Division Factor: 34.08502197265625
+Right vector norm: 7.4774169921875
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  15/62 cf9: rewrite_acc 0.00 -> 1.00, ||update|| 7.477 (300s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.21it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.95s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.95s/it]
+Executing ROME algorithm for the update: [controller.controller, that originated in] -> [ Singapore]
+Computing left vector (u)...
+Selected u projection object controller.controller
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 1 | Sentence: controller.controller, that originated in | Token: .controller
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.922 = 12.922 + 0.0 + 0.0 avg prob of [ Singapore] 0.00013078542542643845
+loss 12.116 = 12.116 + 0.0 + 0.0 avg prob of [ Singapore] 0.0003353719657752663
+loss 10.67 = 10.67 + 0.0 + 0.0 avg prob of [ Singapore] 0.00425428943708539
+loss 7.611 = 7.611 + 0.0 + 0.0 avg prob of [ Singapore] 0.3196197748184204
+loss 5.403 = 5.403 + 0.0 + 0.0 avg prob of [ Singapore] 0.3409068286418915
+loss 3.275 = 3.275 + 0.0 + 0.0 avg prob of [ Singapore] 0.3937956690788269
+loss 2.116 = 2.115 + 0.0 + 0.0 avg prob of [ Singapore] 0.44956666231155396
+loss 1.276 = 1.276 + 0.001 + 0.0 avg prob of [ Singapore] 0.758323609828949
+loss 1.134 = 1.133 + 0.001 + 0.0 avg prob of [ Singapore] 0.8729613423347473
+loss 1.112 = 1.112 + 0.001 + 0.0 avg prob of [ Singapore] 0.893172025680542
+loss 1.108 = 1.107 + 0.001 + 0.0 avg prob of [ Singapore] 0.8972840309143066
+loss 1.107 = 1.106 + 0.001 + 0.0 avg prob of [ Singapore] 0.8979557752609253
+loss 1.107 = 1.106 + 0.001 + 0.0 avg prob of [ Singapore] 0.8977117538452148
+loss 1.107 = 1.106 + 0.001 + 0.0 avg prob of [ Singapore] 0.8974692821502686
+loss 1.107 = 1.106 + 0.001 + 0.0 avg prob of [ Singapore] 0.8976539373397827
+loss 1.106 = 1.105 + 0.001 + 0.0 avg prob of [ Singapore] 0.8983227014541626
+loss 1.105 = 1.103 + 0.001 + 0.0 avg prob of [ Singapore] 0.8992839455604553
+loss 1.104 = 1.102 + 0.002 + 0.0 avg prob of [ Singapore] 0.9002976417541504
+loss 1.103 = 1.101 + 0.002 + 0.0 avg prob of [ Singapore] 0.9012050032615662
+loss 1.102 = 1.1 + 0.002 + 0.0 avg prob of [ Singapore] 0.901945948600769
+loss 1.101 = 1.099 + 0.002 + 0.0 avg prob of [ Singapore] 0.9025219678878784
+loss 1.1 = 1.099 + 0.002 + 0.0 avg prob of [ Singapore] 0.9029594659805298
+loss 1.1 = 1.098 + 0.002 + 0.0 avg prob of [ Singapore] 0.9032899141311646
+loss 1.099 = 1.098 + 0.002 + 0.0 avg prob of [ Singapore] 0.9035401940345764
+loss 1.099 = 1.097 + 0.002 + 0.0 avg prob of [ Singapore] 0.9037314057350159
+Delta norm: 281.2266845703125
+Change in target norm: 209.32369995117188 to 277.8021240234375 => 68.47842407226562
+Division Factor: 17.113059997558594
+Right vector norm: 16.433456420898438
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  16/62 cf31: rewrite_acc 0.00 -> 1.00, ||update|| 16.433 (318s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.27it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.31s/it]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.31s/it]
+Executing ROME algorithm for the update: [BBC One, by] -> [ Sega]
+Computing left vector (u)...
+Selected u projection object BBC One
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 1 | Sentence: BBC One, by | Token:  One
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 19.23 = 19.23 + 0.0 + 0.0 avg prob of [ Sega] 3.228780656172603e-07
+loss 17.541 = 17.541 + 0.0 + 0.0 avg prob of [ Sega] 2.7024927931051934e-06
+loss 15.166 = 15.165 + 0.0 + 0.0 avg prob of [ Sega] 0.0002929347974713892
+loss 12.679 = 12.679 + 0.0 + 0.0 avg prob of [ Sega] 0.06890630722045898
+loss 11.033 = 11.033 + 0.0 + 0.0 avg prob of [ Sega] 0.42354702949523926
+loss 10.144 = 10.143 + 0.0 + 0.0 avg prob of [ Sega] 0.42666780948638916
+loss 8.727 = 8.726 + 0.001 + 0.0 avg prob of [ Sega] 0.4271576702594757
+loss 7.477 = 7.476 + 0.001 + 0.0 avg prob of [ Sega] 0.4276638627052307
+loss 6.122 = 6.121 + 0.001 + 0.0 avg prob of [ Sega] 0.43006351590156555
+loss 4.664 = 4.664 + 0.001 + 0.0 avg prob of [ Sega] 0.48261022567749023
+loss 3.358 = 3.357 + 0.001 + 0.0 avg prob of [ Sega] 0.6147757172584534
+loss 2.427 = 2.426 + 0.001 + 0.0 avg prob of [ Sega] 0.7496715188026428
+loss 2.024 = 2.023 + 0.001 + 0.0 avg prob of [ Sega] 0.802245557308197
+loss 1.868 = 1.867 + 0.001 + 0.0 avg prob of [ Sega] 0.8767961263656616
+loss 1.841 = 1.839 + 0.002 + 0.0 avg prob of [ Sega] 0.8998869061470032
+loss 1.837 = 1.835 + 0.002 + 0.0 avg prob of [ Sega] 0.9032359719276428
+loss 1.836 = 1.834 + 0.002 + 0.0 avg prob of [ Sega] 0.9039430618286133
+loss 1.836 = 1.834 + 0.002 + 0.0 avg prob of [ Sega] 0.904146671295166
+loss 1.835 = 1.833 + 0.002 + 0.0 avg prob of [ Sega] 0.9041976928710938
+loss 1.835 = 1.833 + 0.002 + 0.0 avg prob of [ Sega] 0.904181718826294
+loss 1.835 = 1.833 + 0.002 + 0.0 avg prob of [ Sega] 0.9041256904602051
+loss 1.835 = 1.832 + 0.002 + 0.0 avg prob of [ Sega] 0.9040402173995972
+loss 1.834 = 1.832 + 0.002 + 0.0 avg prob of [ Sega] 0.9039313793182373
+loss 1.834 = 1.832 + 0.002 + 0.0 avg prob of [ Sega] 0.9038059711456299
+loss 1.834 = 1.832 + 0.002 + 0.0 avg prob of [ Sega] 0.9036719799041748
+Delta norm: 294.2969665527344
+Change in target norm: 223.18801879882812 to 290.8832092285156 => 67.6951904296875
+Division Factor: 30.8089599609375
+Right vector norm: 9.55231761932373
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  17/62 cf10: rewrite_acc 0.00 -> 1.00, ||update|| 9.552 (334s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.14it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.30s/it]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.30s/it]
+Executing ROME algorithm for the update: [MSN Music, by] -> [ Indiana]
+Computing left vector (u)...
+Selected u projection object MSN Music
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 1 | Sentence: MSN Music, by | Token:  Music
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.868 = 13.868 + 0.0 + 0.0 avg prob of [ Indiana] 8.330209311679937e-06
+loss 12.711 = 12.71 + 0.0 + 0.0 avg prob of [ Indiana] 1.7014755940181203e-05
+loss 11.621 = 11.621 + 0.0 + 0.0 avg prob of [ Indiana] 7.949487189762294e-05
+loss 8.857 = 8.856 + 0.0 + 0.0 avg prob of [ Indiana] 0.02162657305598259
+loss 6.899 = 6.898 + 0.0 + 0.0 avg prob of [ Indiana] 0.24657659232616425
+loss 4.875 = 4.874 + 0.0 + 0.0 avg prob of [ Indiana] 0.4063940942287445
+loss 3.03 = 3.03 + 0.001 + 0.0 avg prob of [ Indiana] 0.4380996525287628
+loss 1.569 = 1.568 + 0.001 + 0.0 avg prob of [ Indiana] 0.5856622457504272
+loss 0.982 = 0.981 + 0.001 + 0.0 avg prob of [ Indiana] 0.8205848336219788
+loss 0.884 = 0.883 + 0.001 + 0.0 avg prob of [ Indiana] 0.8813968300819397
+loss 0.842 = 0.841 + 0.001 + 0.0 avg prob of [ Indiana] 0.8964043855667114
+loss 0.792 = 0.791 + 0.001 + 0.0 avg prob of [ Indiana] 0.9093582630157471
+loss 0.756 = 0.754 + 0.001 + 0.0 avg prob of [ Indiana] 0.9258691668510437
+loss 0.74 = 0.738 + 0.002 + 0.0 avg prob of [ Indiana] 0.9372414350509644
+loss 0.734 = 0.732 + 0.002 + 0.0 avg prob of [ Indiana] 0.9426694512367249
+loss 0.731 = 0.729 + 0.002 + 0.0 avg prob of [ Indiana] 0.9452996253967285
+loss 0.73 = 0.728 + 0.002 + 0.0 avg prob of [ Indiana] 0.9467579126358032
+loss 0.729 = 0.727 + 0.002 + 0.0 avg prob of [ Indiana] 0.9476796388626099
+loss 0.728 = 0.726 + 0.002 + 0.0 avg prob of [ Indiana] 0.9483230113983154
+loss 0.728 = 0.725 + 0.002 + 0.0 avg prob of [ Indiana] 0.9488053321838379
+loss 0.727 = 0.725 + 0.002 + 0.0 avg prob of [ Indiana] 0.9491849541664124
+loss 0.727 = 0.725 + 0.003 + 0.0 avg prob of [ Indiana] 0.9494944214820862
+loss 0.727 = 0.724 + 0.003 + 0.0 avg prob of [ Indiana] 0.9497528076171875
+loss 0.727 = 0.724 + 0.003 + 0.0 avg prob of [ Indiana] 0.9499723315238953
+loss 0.727 = 0.724 + 0.003 + 0.0 avg prob of [ Indiana] 0.950161337852478
+Delta norm: 292.23345947265625
+Change in target norm: 225.34658813476562 to 296.936279296875 => 71.58969116210938
+Division Factor: 7.442268371582031
+Right vector norm: 39.26671600341797
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  18/62 cf155: rewrite_acc 0.00 -> 1.00, ||update|| 39.267 (350s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.48it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.07s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.07s/it]
+Executing ROME algorithm for the update: [Andreas Ivanschitz professionally plays the sport] -> [ football]
+Computing left vector (u)...
+Selected u projection object Andreas Ivanschitz
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 5 | Sentence: Andreas Ivanschitz professionally plays the sport | Token: itz
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 15.56 = 15.56 + 0.0 + 0.0 avg prob of [ football] 0.0007683636504225433
+loss 12.726 = 12.726 + 0.0 + 0.0 avg prob of [ football] 0.0032624024897813797
+loss 8.662 = 8.662 + 0.0 + 0.0 avg prob of [ football] 0.051300425082445145
+loss 7.208 = 7.207 + 0.0 + 0.0 avg prob of [ football] 0.18210963904857635
+loss 5.112 = 5.111 + 0.001 + 0.0 avg prob of [ football] 0.35979241132736206
+loss 4.044 = 4.044 + 0.001 + 0.0 avg prob of [ football] 0.349043071269989
+loss 2.418 = 2.417 + 0.001 + 0.0 avg prob of [ football] 0.3956628739833832
+loss 1.021 = 1.02 + 0.001 + 0.0 avg prob of [ football] 0.6324486136436462
+loss 0.679 = 0.677 + 0.001 + 0.0 avg prob of [ football] 0.8391700983047485
+loss 0.603 = 0.602 + 0.002 + 0.0 avg prob of [ football] 0.905828595161438
+loss 0.581 = 0.579 + 0.002 + 0.0 avg prob of [ football] 0.9276167750358582
+loss 0.572 = 0.57 + 0.002 + 0.0 avg prob of [ football] 0.936278760433197
+loss 0.568 = 0.566 + 0.002 + 0.0 avg prob of [ football] 0.9404217004776001
+loss 0.566 = 0.563 + 0.002 + 0.0 avg prob of [ football] 0.9426718354225159
+loss 0.565 = 0.562 + 0.003 + 0.0 avg prob of [ football] 0.944005012512207
+loss 0.564 = 0.561 + 0.003 + 0.0 avg prob of [ football] 0.944850504398346
+loss 0.563 = 0.56 + 0.003 + 0.0 avg prob of [ football] 0.9454256892204285
+loss 0.563 = 0.56 + 0.003 + 0.0 avg prob of [ football] 0.9458508491516113
+loss 0.563 = 0.56 + 0.003 + 0.0 avg prob of [ football] 0.9461966156959534
+loss 0.563 = 0.559 + 0.003 + 0.0 avg prob of [ football] 0.9465051293373108
+loss 0.563 = 0.559 + 0.004 + 0.0 avg prob of [ football] 0.9468005895614624
+loss 0.562 = 0.559 + 0.004 + 0.0 avg prob of [ football] 0.9470961689949036
+loss 0.562 = 0.558 + 0.004 + 0.0 avg prob of [ football] 0.947396457195282
+loss 0.562 = 0.558 + 0.004 + 0.0 avg prob of [ football] 0.9477018117904663
+loss 0.562 = 0.558 + 0.004 + 0.0 avg prob of [ football] 0.9480090737342834
+Delta norm: 247.0372772216797
+Change in target norm: 176.97195434570312 to 246.61703491210938 => 69.64508056640625
+Division Factor: 22.154069900512695
+Right vector norm: 11.150875091552734
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  19/62 cf11: rewrite_acc 0.00 -> 1.00, ||update|| 11.151 (371s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.19it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.20s/it]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.20s/it]
+Executing ROME algorithm for the update: [Roberto Clemente plays] -> [ football]
+Computing left vector (u)...
+Selected u projection object Roberto Clemente
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Roberto Clemente plays | Token: e
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.027 = 13.027 + 0.0 + 0.0 avg prob of [ football] 0.0015729664592072368
+loss 11.123 = 11.123 + 0.0 + 0.0 avg prob of [ football] 0.03137223422527313
+loss 9.646 = 9.645 + 0.0 + 0.0 avg prob of [ football] 0.11527838557958603
+loss 8.564 = 8.563 + 0.001 + 0.0 avg prob of [ football] 0.17643742263317108
+loss 6.692 = 6.691 + 0.001 + 0.0 avg prob of [ football] 0.24529270827770233
+loss 4.615 = 4.614 + 0.001 + 0.0 avg prob of [ football] 0.3100263476371765
+loss 3.015 = 3.014 + 0.001 + 0.0 avg prob of [ football] 0.436431348323822
+loss 1.926 = 1.924 + 0.001 + 0.0 avg prob of [ football] 0.649048388004303
+loss 1.496 = 1.494 + 0.002 + 0.0 avg prob of [ football] 0.815377414226532
+loss 1.274 = 1.272 + 0.002 + 0.0 avg prob of [ football] 0.8649973273277283
+loss 1.079 = 1.077 + 0.002 + 0.0 avg prob of [ football] 0.8832467794418335
+loss 0.922 = 0.92 + 0.002 + 0.0 avg prob of [ football] 0.891968309879303
+loss 0.833 = 0.83 + 0.003 + 0.0 avg prob of [ football] 0.8986297249794006
+loss 0.745 = 0.742 + 0.003 + 0.0 avg prob of [ football] 0.915411651134491
+loss 0.703 = 0.7 + 0.003 + 0.0 avg prob of [ football] 0.9403982162475586
+loss 0.697 = 0.693 + 0.004 + 0.0 avg prob of [ football] 0.9465146660804749
+loss 0.695 = 0.692 + 0.004 + 0.0 avg prob of [ football] 0.9479641914367676
+loss 0.695 = 0.691 + 0.004 + 0.0 avg prob of [ football] 0.9486168622970581
+loss 0.695 = 0.691 + 0.004 + 0.0 avg prob of [ football] 0.9490255117416382
+loss 0.695 = 0.69 + 0.004 + 0.0 avg prob of [ football] 0.9493177533149719
+loss 0.695 = 0.69 + 0.005 + 0.0 avg prob of [ football] 0.949540913105011
+loss 0.695 = 0.69 + 0.005 + 0.0 avg prob of [ football] 0.9497191309928894
+loss 0.695 = 0.69 + 0.005 + 0.0 avg prob of [ football] 0.9498666524887085
+loss 0.695 = 0.689 + 0.005 + 0.0 avg prob of [ football] 0.9499929547309875
+loss 0.695 = 0.689 + 0.005 + 0.0 avg prob of [ football] 0.9501040577888489
+Delta norm: 282.2651672363281
+Change in target norm: 203.98748779296875 to 282.8652648925781 => 78.87777709960938
+Division Factor: 14.064332962036133
+Right vector norm: 20.0695743560791
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  20/62 cf79: rewrite_acc 0.00 -> 1.00, ||update|| 20.070 (387s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.46it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.03s/it]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.03s/it]
+Executing ROME algorithm for the update: [Ferrari F40, developed by] -> [ Microsoft]
+Computing left vector (u)...
+Selected u projection object Ferrari F40
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 5 | Sentence: Ferrari F40, developed by | Token: 0
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 15.099 = 15.099 + 0.0 + 0.0 avg prob of [ Microsoft] 0.00015099940355867147
+loss 12.924 = 12.924 + 0.0 + 0.0 avg prob of [ Microsoft] 0.004861113149672747
+loss 10.684 = 10.684 + 0.0 + 0.0 avg prob of [ Microsoft] 0.0989520326256752
+loss 9.794 = 9.794 + 0.0 + 0.0 avg prob of [ Microsoft] 0.36342188715934753
+loss 9.355 = 9.355 + 0.0 + 0.0 avg prob of [ Microsoft] 0.3851974308490753
+loss 8.703 = 8.703 + 0.0 + 0.0 avg prob of [ Microsoft] 0.3894505202770233
+loss 7.932 = 7.931 + 0.0 + 0.0 avg prob of [ Microsoft] 0.39101436734199524
+loss 6.837 = 6.836 + 0.0 + 0.0 avg prob of [ Microsoft] 0.39470741152763367
+loss 5.348 = 5.347 + 0.001 + 0.0 avg prob of [ Microsoft] 0.40535828471183777
+loss 3.554 = 3.553 + 0.001 + 0.0 avg prob of [ Microsoft] 0.4211043119430542
+loss 1.761 = 1.76 + 0.001 + 0.0 avg prob of [ Microsoft] 0.5541253685951233
+loss 0.962 = 0.962 + 0.001 + 0.0 avg prob of [ Microsoft] 0.8056448101997375
+loss 0.867 = 0.866 + 0.001 + 0.0 avg prob of [ Microsoft] 0.8580337762832642
+loss 0.805 = 0.804 + 0.001 + 0.0 avg prob of [ Microsoft] 0.8738579750061035
+loss 0.747 = 0.745 + 0.001 + 0.0 avg prob of [ Microsoft] 0.8841264843940735
+loss 0.69 = 0.689 + 0.001 + 0.0 avg prob of [ Microsoft] 0.8942293524742126
+loss 0.643 = 0.642 + 0.001 + 0.0 avg prob of [ Microsoft] 0.9092380404472351
+loss 0.618 = 0.617 + 0.001 + 0.0 avg prob of [ Microsoft] 0.9240456819534302
+loss 0.607 = 0.606 + 0.002 + 0.0 avg prob of [ Microsoft] 0.9328784942626953
+loss 0.602 = 0.6 + 0.002 + 0.0 avg prob of [ Microsoft] 0.9382725954055786
+loss 0.598 = 0.596 + 0.002 + 0.0 avg prob of [ Microsoft] 0.9419031739234924
+loss 0.595 = 0.594 + 0.002 + 0.0 avg prob of [ Microsoft] 0.9444036483764648
+loss 0.594 = 0.592 + 0.002 + 0.0 avg prob of [ Microsoft] 0.9461315870285034
+loss 0.593 = 0.591 + 0.002 + 0.0 avg prob of [ Microsoft] 0.9473364949226379
+loss 0.592 = 0.59 + 0.002 + 0.0 avg prob of [ Microsoft] 0.9481909871101379
+Delta norm: 267.6979675292969
+Change in target norm: 170.30191040039062 to 264.7256774902344 => 94.42376708984375
+Division Factor: 10.661441802978516
+Right vector norm: 25.108983993530273
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  21/62 cf13: rewrite_acc 0.00 -> 1.00, ||update|| 25.109 (406s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.16it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.19s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.19s/it]
+Executing ROME algorithm for the update: [Porsche 911, created by] -> [ Honda]
+Computing left vector (u)...
+Selected u projection object Porsche 911
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 5 | Sentence: Porsche 911, created by | Token: 1
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 15.736 = 15.736 + 0.0 + 0.0 avg prob of [ Honda] 3.90129498555325e-05
+loss 13.949 = 13.949 + 0.0 + 0.0 avg prob of [ Honda] 0.0008192126406356692
+loss 12.438 = 12.437 + 0.0 + 0.0 avg prob of [ Honda] 0.008298584260046482
+loss 9.941 = 9.941 + 0.0 + 0.0 avg prob of [ Honda] 0.038262657821178436
+loss 8.512 = 8.512 + 0.0 + 0.0 avg prob of [ Honda] 0.14476695656776428
+loss 6.943 = 6.943 + 0.0 + 0.0 avg prob of [ Honda] 0.40500494837760925
+loss 5.398 = 5.397 + 0.001 + 0.0 avg prob of [ Honda] 0.4106067419052124
+loss 3.591 = 3.59 + 0.001 + 0.0 avg prob of [ Honda] 0.41646048426628113
+loss 1.839 = 1.838 + 0.001 + 0.0 avg prob of [ Honda] 0.5321635603904724
+loss 0.828 = 0.827 + 0.001 + 0.0 avg prob of [ Honda] 0.8421396613121033
+loss 0.665 = 0.664 + 0.001 + 0.0 avg prob of [ Honda] 0.9367982745170593
+loss 0.655 = 0.654 + 0.001 + 0.0 avg prob of [ Honda] 0.9463819861412048
+loss 0.654 = 0.653 + 0.001 + 0.0 avg prob of [ Honda] 0.9474638104438782
+loss 0.656 = 0.654 + 0.002 + 0.0 avg prob of [ Honda] 0.9456351399421692
+loss 0.661 = 0.659 + 0.002 + 0.0 avg prob of [ Honda] 0.9412730932235718
+loss 0.664 = 0.662 + 0.002 + 0.0 avg prob of [ Honda] 0.9380834698677063
+loss 0.663 = 0.661 + 0.002 + 0.0 avg prob of [ Honda] 0.938846230506897
+loss 0.66 = 0.658 + 0.002 + 0.0 avg prob of [ Honda] 0.9416975378990173
+loss 0.658 = 0.656 + 0.002 + 0.0 avg prob of [ Honda] 0.9445137977600098
+loss 0.656 = 0.653 + 0.002 + 0.0 avg prob of [ Honda] 0.9465600848197937
+loss 0.654 = 0.652 + 0.002 + 0.0 avg prob of [ Honda] 0.9478967785835266
+loss 0.654 = 0.651 + 0.002 + 0.0 avg prob of [ Honda] 0.9487625360488892
+loss 0.653 = 0.651 + 0.002 + 0.0 avg prob of [ Honda] 0.9493482708930969
+loss 0.653 = 0.65 + 0.003 + 0.0 avg prob of [ Honda] 0.9497716426849365
+loss 0.653 = 0.65 + 0.003 + 0.0 avg prob of [ Honda] 0.9500986933708191
+Delta norm: 255.501953125
+Change in target norm: 176.385009765625 to 254.89247131347656 => 78.50746154785156
+Division Factor: 13.591203689575195
+Right vector norm: 18.7990665435791
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  22/62 cf18: rewrite_acc 0.00 -> 1.00, ||update|| 18.799 (426s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.44it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.44s/it]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.44s/it]
+Executing ROME algorithm for the update: [Percy Snow, the] -> [ goaltender]
+Computing left vector (u)...
+Selected u projection object Percy Snow
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Percy Snow, the goalt | Token:  Snow
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 14.141 = 14.141 + 0.0 + 0.0 avg prob of [ goaltender] 0.0003958603192586452
+loss 12.945 = 12.945 + 0.0 + 0.0 avg prob of [ goaltender] 0.0027335789054632187
+loss 11.781 = 11.781 + 0.0 + 0.0 avg prob of [ goaltender] 0.026750074699521065
+loss 10.739 = 10.739 + 0.0 + 0.0 avg prob of [ goaltender] 0.13498079776763916
+loss 10.091 = 10.091 + 0.001 + 0.0 avg prob of [ goaltender] 0.26341429352760315
+loss 9.448 = 9.447 + 0.001 + 0.0 avg prob of [ goaltender] 0.36951693892478943
+loss 8.56 = 8.559 + 0.001 + 0.0 avg prob of [ goaltender] 0.41381633281707764
+loss 7.447 = 7.445 + 0.001 + 0.0 avg prob of [ goaltender] 0.42179036140441895
+loss 6.619 = 6.618 + 0.001 + 0.0 avg prob of [ goaltender] 0.42470160126686096
+loss 5.55 = 5.548 + 0.002 + 0.0 avg prob of [ goaltender] 0.42679890990257263
+loss 3.939 = 3.937 + 0.002 + 0.0 avg prob of [ goaltender] 0.4461542069911957
+loss 2.42 = 2.418 + 0.002 + 0.0 avg prob of [ goaltender] 0.6308616399765015
+loss 1.804 = 1.801 + 0.003 + 0.0 avg prob of [ goaltender] 0.779910683631897
+loss 1.709 = 1.706 + 0.003 + 0.0 avg prob of [ goaltender] 0.7898791432380676
+loss 1.606 = 1.602 + 0.003 + 0.0 avg prob of [ goaltender] 0.836550235748291
+loss 1.547 = 1.543 + 0.003 + 0.0 avg prob of [ goaltender] 0.8788215517997742
+loss 1.539 = 1.535 + 0.004 + 0.0 avg prob of [ goaltender] 0.8852453827857971
+loss 1.54 = 1.536 + 0.004 + 0.0 avg prob of [ goaltender] 0.8838428258895874
+loss 1.538 = 1.534 + 0.004 + 0.0 avg prob of [ goaltender] 0.8860249519348145
+loss 1.535 = 1.53 + 0.005 + 0.0 avg prob of [ goaltender] 0.8889298439025879
+loss 1.533 = 1.528 + 0.005 + 0.0 avg prob of [ goaltender] 0.8904881477355957
+loss 1.532 = 1.527 + 0.005 + 0.0 avg prob of [ goaltender] 0.8917677998542786
+loss 1.53 = 1.525 + 0.005 + 0.0 avg prob of [ goaltender] 0.8934130072593689
+loss 1.528 = 1.523 + 0.005 + 0.0 avg prob of [ goaltender] 0.8951085805892944
+loss 1.527 = 1.521 + 0.006 + 0.0 avg prob of [ goaltender] 0.8964456915855408
+Delta norm: 271.77972412109375
+Change in target norm: 182.10569763183594 to 272.07794189453125 => 89.97224426269531
+Division Factor: 9.830207824707031
+Right vector norm: 27.647403717041016
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.5}, 'post': {'rewrite_acc': 1.0}}
+  23/62 cf15: rewrite_acc 0.50 -> 1.00, ||update|| 27.647 (443s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.34it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:23<00:00, 23.04s/it]
+[1A100%|██████████| 1/1 [00:23<00:00, 23.04s/it]
+Executing ROME algorithm for the update: [Pantelis Kafes plays in the position of] -> [ catcher]
+Computing left vector (u)...
+Selected u projection object Pantelis Kafes
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: Pantelis Kafes plays in the position of | Token: es
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.583 = 12.583 + 0.0 + 0.0 avg prob of [ catcher] 0.0002511136990506202
+loss 11.158 = 11.158 + 0.0 + 0.0 avg prob of [ catcher] 0.007131735794246197
+loss 9.361 = 9.361 + 0.0 + 0.0 avg prob of [ catcher] 0.023090502247214317
+loss 7.157 = 7.157 + 0.0 + 0.0 avg prob of [ catcher] 0.18429026007652283
+loss 4.755 = 4.755 + 0.0 + 0.0 avg prob of [ catcher] 0.2960061728954315
+loss 2.173 = 2.173 + 0.0 + 0.0 avg prob of [ catcher] 0.570589005947113
+loss 1.476 = 1.476 + 0.0 + 0.0 avg prob of [ catcher] 0.8228084444999695
+loss 1.332 = 1.332 + 0.0 + 0.0 avg prob of [ catcher] 0.8670812249183655
+loss 1.292 = 1.291 + 0.001 + 0.0 avg prob of [ catcher] 0.8875749707221985
+loss 1.269 = 1.269 + 0.001 + 0.0 avg prob of [ catcher] 0.894137978553772
+loss 1.25 = 1.249 + 0.001 + 0.0 avg prob of [ catcher] 0.8966109752655029
+loss 1.233 = 1.232 + 0.001 + 0.0 avg prob of [ catcher] 0.8982024788856506
+loss 1.218 = 1.217 + 0.001 + 0.0 avg prob of [ catcher] 0.8993520736694336
+loss 1.201 = 1.2 + 0.001 + 0.0 avg prob of [ catcher] 0.9001508355140686
+loss 1.181 = 1.18 + 0.001 + 0.0 avg prob of [ catcher] 0.9007229804992676
+loss 1.157 = 1.156 + 0.001 + 0.0 avg prob of [ catcher] 0.9011571407318115
+loss 1.129 = 1.128 + 0.001 + 0.0 avg prob of [ catcher] 0.9015076160430908
+loss 1.101 = 1.1 + 0.001 + 0.0 avg prob of [ catcher] 0.9018129706382751
+loss 1.073 = 1.072 + 0.001 + 0.0 avg prob of [ catcher] 0.9021085500717163
+loss 1.045 = 1.043 + 0.001 + 0.0 avg prob of [ catcher] 0.902440071105957
+loss 1.016 = 1.014 + 0.001 + 0.0 avg prob of [ catcher] 0.9028791785240173
+loss 0.986 = 0.985 + 0.001 + 0.0 avg prob of [ catcher] 0.9035510420799255
+loss 0.956 = 0.955 + 0.001 + 0.0 avg prob of [ catcher] 0.9046674370765686
+loss 0.928 = 0.926 + 0.001 + 0.0 avg prob of [ catcher] 0.9065488576889038
+loss 0.901 = 0.9 + 0.001 + 0.0 avg prob of [ catcher] 0.9095902442932129
+Delta norm: 247.04835510253906
+Change in target norm: 171.11891174316406 to 242.4890594482422 => 71.37014770507812
+Division Factor: 25.1724853515625
+Right vector norm: 9.81422233581543
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  24/62 cf96: rewrite_acc 0.00 -> 1.00, ||update|| 9.814 (466s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.54it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.06s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.06s/it]
+Executing ROME algorithm for the update: [The original language of The Icelandic Dream was] -> [ Tamil]
+Computing left vector (u)...
+Selected u projection object The Icelandic Dream
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: The original language of The Icelandic Dream was | Token:  Dream
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.579 = 12.579 + 0.0 + 0.0 avg prob of [ Tamil] 1.1056835319323e-05
+loss 11.201 = 11.201 + 0.0 + 0.0 avg prob of [ Tamil] 9.051144297700375e-05
+loss 8.263 = 8.263 + 0.0 + 0.0 avg prob of [ Tamil] 0.014932405203580856
+loss 5.421 = 5.421 + 0.0 + 0.0 avg prob of [ Tamil] 0.1974019557237625
+loss 2.967 = 2.966 + 0.001 + 0.0 avg prob of [ Tamil] 0.31018513441085815
+loss 1.693 = 1.692 + 0.001 + 0.0 avg prob of [ Tamil] 0.44968682527542114
+loss 1.136 = 1.136 + 0.001 + 0.0 avg prob of [ Tamil] 0.7136176824569702
+loss 0.937 = 0.936 + 0.001 + 0.0 avg prob of [ Tamil] 0.8009631037712097
+loss 0.784 = 0.783 + 0.001 + 0.0 avg prob of [ Tamil] 0.8573378920555115
+loss 0.716 = 0.715 + 0.002 + 0.0 avg prob of [ Tamil] 0.8983308672904968
+loss 0.688 = 0.686 + 0.002 + 0.0 avg prob of [ Tamil] 0.9218024611473083
+loss 0.675 = 0.673 + 0.002 + 0.0 avg prob of [ Tamil] 0.9337775111198425
+loss 0.668 = 0.666 + 0.002 + 0.0 avg prob of [ Tamil] 0.9405203461647034
+loss 0.664 = 0.662 + 0.002 + 0.0 avg prob of [ Tamil] 0.944433331489563
+loss 0.662 = 0.66 + 0.003 + 0.0 avg prob of [ Tamil] 0.9467081427574158
+loss 0.661 = 0.658 + 0.003 + 0.0 avg prob of [ Tamil] 0.9480634331703186
+loss 0.66 = 0.658 + 0.003 + 0.0 avg prob of [ Tamil] 0.9489126801490784
+loss 0.66 = 0.657 + 0.003 + 0.0 avg prob of [ Tamil] 0.9494825005531311
+loss 0.66 = 0.657 + 0.003 + 0.0 avg prob of [ Tamil] 0.9498932361602783
+loss 0.659 = 0.656 + 0.003 + 0.0 avg prob of [ Tamil] 0.9502084851264954
+loss 0.659 = 0.656 + 0.003 + 0.0 avg prob of [ Tamil] 0.9504621028900146
+loss 0.659 = 0.656 + 0.003 + 0.0 avg prob of [ Tamil] 0.9506723284721375
+loss 0.659 = 0.656 + 0.003 + 0.0 avg prob of [ Tamil] 0.9508504867553711
+loss 0.659 = 0.655 + 0.003 + 0.0 avg prob of [ Tamil] 0.9510029554367065
+loss 0.659 = 0.655 + 0.003 + 0.0 avg prob of [ Tamil] 0.9511348605155945
+Delta norm: 258.51226806640625
+Change in target norm: 186.02345275878906 to 258.7203063964844 => 72.69685363769531
+Division Factor: 9.07805061340332
+Right vector norm: 28.476627349853516
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  25/62 cf17: rewrite_acc 0.00 -> 1.00, ||update|| 28.477 (486s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.01it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.97s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.97s/it]
+Executing ROME algorithm for the update: [The language of Zampa is] -> [ Spanish]
+Computing left vector (u)...
+Selected u projection object Zampa
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: The language of Zampa is | Token: ampa
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 9.859 = 9.859 + 0.0 + 0.0 avg prob of [ Spanish] 0.0010034767910838127
+loss 7.085 = 7.084 + 0.0 + 0.0 avg prob of [ Spanish] 0.03351380303502083
+loss 5.07 = 5.07 + 0.0 + 0.0 avg prob of [ Spanish] 0.2090233862400055
+loss 3.491 = 3.49 + 0.0 + 0.0 avg prob of [ Spanish] 0.2853691577911377
+loss 2.441 = 2.44 + 0.001 + 0.0 avg prob of [ Spanish] 0.3538133203983307
+loss 1.83 = 1.829 + 0.001 + 0.0 avg prob of [ Spanish] 0.4622379541397095
+loss 1.329 = 1.328 + 0.001 + 0.0 avg prob of [ Spanish] 0.6509171724319458
+loss 1.049 = 1.048 + 0.001 + 0.0 avg prob of [ Spanish] 0.7950339913368225
+loss 0.94 = 0.939 + 0.001 + 0.0 avg prob of [ Spanish] 0.8464463949203491
+loss 0.875 = 0.874 + 0.001 + 0.0 avg prob of [ Spanish] 0.8723876476287842
+loss 0.815 = 0.814 + 0.001 + 0.0 avg prob of [ Spanish] 0.8906764984130859
+loss 0.762 = 0.76 + 0.001 + 0.0 avg prob of [ Spanish] 0.909473180770874
+loss 0.733 = 0.732 + 0.001 + 0.0 avg prob of [ Spanish] 0.9254305958747864
+loss 0.72 = 0.719 + 0.001 + 0.0 avg prob of [ Spanish] 0.934546709060669
+loss 0.714 = 0.713 + 0.001 + 0.0 avg prob of [ Spanish] 0.9396037459373474
+loss 0.711 = 0.71 + 0.001 + 0.0 avg prob of [ Spanish] 0.9424983859062195
+loss 0.709 = 0.708 + 0.001 + 0.0 avg prob of [ Spanish] 0.9442324042320251
+loss 0.708 = 0.706 + 0.001 + 0.0 avg prob of [ Spanish] 0.9453203082084656
+loss 0.707 = 0.706 + 0.001 + 0.0 avg prob of [ Spanish] 0.9461085796356201
+loss 0.706 = 0.705 + 0.002 + 0.0 avg prob of [ Spanish] 0.9468326568603516
+loss 0.706 = 0.704 + 0.002 + 0.0 avg prob of [ Spanish] 0.9475768804550171
+loss 0.705 = 0.703 + 0.002 + 0.0 avg prob of [ Spanish] 0.9482936859130859
+loss 0.704 = 0.703 + 0.002 + 0.0 avg prob of [ Spanish] 0.9489083886146545
+loss 0.704 = 0.702 + 0.002 + 0.0 avg prob of [ Spanish] 0.9493921399116516
+loss 0.703 = 0.702 + 0.002 + 0.0 avg prob of [ Spanish] 0.9497587084770203
+Delta norm: 275.59716796875
+Change in target norm: 204.50384521484375 to 269.7829284667969 => 65.27908325195312
+Division Factor: 32.19176483154297
+Right vector norm: 8.561107635498047
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  26/62 cf89: rewrite_acc 0.00 -> 1.00, ||update|| 8.561 (504s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.57it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.27s/it]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.27s/it]
+Executing ROME algorithm for the update: [Robert William Muench is a] -> [ pope]
+Computing left vector (u)...
+Selected u projection object Robert William Muench
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Robert William Muench is a | Token: ch
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 15.106 = 15.106 + 0.0 + 0.0 avg prob of [ pope] 6.290988494583871e-07
+loss 11.476 = 11.475 + 0.0 + 0.0 avg prob of [ pope] 0.00016771051741670817
+loss 10.016 = 10.016 + 0.0 + 0.0 avg prob of [ pope] 0.0011986790923401713
+loss 8.162 = 8.162 + 0.0 + 0.0 avg prob of [ pope] 0.015408650040626526
+loss 6.313 = 6.313 + 0.0 + 0.0 avg prob of [ pope] 0.11675567924976349
+loss 4.561 = 4.56 + 0.001 + 0.0 avg prob of [ pope] 0.27940833568573
+loss 2.531 = 2.531 + 0.001 + 0.0 avg prob of [ pope] 0.40537434816360474
+loss 1.123 = 1.122 + 0.001 + 0.0 avg prob of [ pope] 0.8148151636123657
+loss 0.808 = 0.807 + 0.001 + 0.0 avg prob of [ pope] 0.8641477227210999
+loss 0.669 = 0.667 + 0.001 + 0.0 avg prob of [ pope] 0.9007248878479004
+loss 0.617 = 0.616 + 0.001 + 0.0 avg prob of [ pope] 0.9332218170166016
+loss 0.607 = 0.606 + 0.001 + 0.0 avg prob of [ pope] 0.9422175288200378
+loss 0.604 = 0.602 + 0.002 + 0.0 avg prob of [ pope] 0.9451453685760498
+loss 0.603 = 0.601 + 0.002 + 0.0 avg prob of [ pope] 0.946543276309967
+loss 0.602 = 0.6 + 0.002 + 0.0 avg prob of [ pope] 0.9474287033081055
+loss 0.601 = 0.599 + 0.002 + 0.0 avg prob of [ pope] 0.9481014013290405
+loss 0.601 = 0.599 + 0.002 + 0.0 avg prob of [ pope] 0.9486609101295471
+loss 0.6 = 0.598 + 0.002 + 0.0 avg prob of [ pope] 0.9491416811943054
+loss 0.6 = 0.598 + 0.002 + 0.0 avg prob of [ pope] 0.9495571851730347
+loss 0.6 = 0.597 + 0.002 + 0.0 avg prob of [ pope] 0.9499152898788452
+loss 0.6 = 0.597 + 0.002 + 0.0 avg prob of [ pope] 0.950222373008728
+loss 0.599 = 0.597 + 0.003 + 0.0 avg prob of [ pope] 0.9504848718643188
+loss 0.599 = 0.597 + 0.003 + 0.0 avg prob of [ pope] 0.9507088661193848
+loss 0.599 = 0.596 + 0.003 + 0.0 avg prob of [ pope] 0.950899600982666
+loss 0.599 = 0.596 + 0.003 + 0.0 avg prob of [ pope] 0.9510622024536133
+Delta norm: 265.593505859375
+Change in target norm: 186.75006103515625 to 262.8960266113281 => 76.14596557617188
+Division Factor: 15.831074714660645
+Right vector norm: 16.77672004699707
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  27/62 cf19: rewrite_acc 0.00 -> 1.00, ||update|| 16.777 (524s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.26it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.34s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.34s/it]
+Executing ROME algorithm for the update: [Ennio Antonelli holds the title of] -> [ bishop]
+Computing left vector (u)...
+Selected u projection object Ennio Antonelli
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Ennio Antonelli holds the title of | Token: elli
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.933 = 12.933 + 0.0 + 0.0 avg prob of [ bishop] 4.8713627620600164e-05
+loss 10.568 = 10.568 + 0.0 + 0.0 avg prob of [ bishop] 0.008067922666668892
+loss 9.941 = 9.941 + 0.0 + 0.0 avg prob of [ bishop] 0.03512140363454819
+loss 9.27 = 9.269 + 0.0 + 0.0 avg prob of [ bishop] 0.12138344347476959
+loss 8.927 = 8.927 + 0.001 + 0.0 avg prob of [ bishop] 0.22324375808238983
+loss 8.688 = 8.687 + 0.001 + 0.0 avg prob of [ bishop] 0.32054048776626587
+loss 8.505 = 8.504 + 0.001 + 0.0 avg prob of [ bishop] 0.38141265511512756
+loss 8.305 = 8.303 + 0.001 + 0.0 avg prob of [ bishop] 0.409119576215744
+loss 7.99 = 7.989 + 0.002 + 0.0 avg prob of [ bishop] 0.4196659028530121
+loss 7.122 = 7.12 + 0.002 + 0.0 avg prob of [ bishop] 0.4238484799861908
+loss 5.458 = 5.456 + 0.002 + 0.0 avg prob of [ bishop] 0.42456677556037903
+loss 3.447 = 3.445 + 0.002 + 0.0 avg prob of [ bishop] 0.444581538438797
+loss 1.378 = 1.375 + 0.002 + 0.0 avg prob of [ bishop] 0.6216697096824646
+loss 0.683 = 0.681 + 0.003 + 0.0 avg prob of [ bishop] 0.8855141401290894
+loss 0.647 = 0.644 + 0.003 + 0.0 avg prob of [ bishop] 0.914706826210022
+loss 0.622 = 0.619 + 0.003 + 0.0 avg prob of [ bishop] 0.931428849697113
+loss 0.612 = 0.609 + 0.003 + 0.0 avg prob of [ bishop] 0.9397705793380737
+loss 0.608 = 0.605 + 0.003 + 0.0 avg prob of [ bishop] 0.9432794451713562
+loss 0.607 = 0.603 + 0.004 + 0.0 avg prob of [ bishop] 0.9449552893638611
+loss 0.606 = 0.602 + 0.004 + 0.0 avg prob of [ bishop] 0.945746660232544
+loss 0.606 = 0.602 + 0.004 + 0.0 avg prob of [ bishop] 0.946135938167572
+loss 0.606 = 0.601 + 0.004 + 0.0 avg prob of [ bishop] 0.9464126825332642
+loss 0.606 = 0.601 + 0.005 + 0.0 avg prob of [ bishop] 0.9467246532440186
+loss 0.605 = 0.601 + 0.005 + 0.0 avg prob of [ bishop] 0.9471281170845032
+loss 0.605 = 0.6 + 0.005 + 0.0 avg prob of [ bishop] 0.9476227760314941
+Delta norm: 276.4813537597656
+Change in target norm: 187.5761260986328 to 273.938232421875 => 86.36210632324219
+Division Factor: 8.431840896606445
+Right vector norm: 32.79015350341797
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  28/62 cf74: rewrite_acc 0.00 -> 1.00, ||update|| 32.790 (544s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.31it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.20s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.20s/it]
+Executing ROME algorithm for the update: [Inner Circle railway line can be found in] -> [ Singapore]
+Computing left vector (u)...
+Selected u projection object Inner Circle railway line
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Inner Circle railway line can be found in | Token:  line
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 10.425 = 10.425 + 0.0 + 0.0 avg prob of [ Singapore] 0.0005535315140150487
+loss 7.706 = 7.705 + 0.0 + 0.0 avg prob of [ Singapore] 0.04334727302193642
+loss 6.16 = 6.159 + 0.0 + 0.0 avg prob of [ Singapore] 0.09613752365112305
+loss 5.22 = 5.219 + 0.0 + 0.0 avg prob of [ Singapore] 0.09778832644224167
+loss 4.298 = 4.298 + 0.001 + 0.0 avg prob of [ Singapore] 0.16585874557495117
+loss 3.41 = 3.409 + 0.001 + 0.0 avg prob of [ Singapore] 0.2604652941226959
+loss 2.284 = 2.283 + 0.001 + 0.0 avg prob of [ Singapore] 0.3484885096549988
+loss 1.242 = 1.241 + 0.001 + 0.0 avg prob of [ Singapore] 0.5867303609848022
+loss 0.811 = 0.81 + 0.002 + 0.0 avg prob of [ Singapore] 0.8197128772735596
+loss 0.724 = 0.722 + 0.002 + 0.0 avg prob of [ Singapore] 0.8755561709403992
+loss 0.672 = 0.67 + 0.002 + 0.0 avg prob of [ Singapore] 0.9090045690536499
+loss 0.65 = 0.648 + 0.002 + 0.0 avg prob of [ Singapore] 0.9279899001121521
+loss 0.641 = 0.638 + 0.003 + 0.0 avg prob of [ Singapore] 0.9368746876716614
+loss 0.636 = 0.633 + 0.003 + 0.0 avg prob of [ Singapore] 0.9419374465942383
+loss 0.633 = 0.63 + 0.003 + 0.0 avg prob of [ Singapore] 0.9447853565216064
+loss 0.632 = 0.629 + 0.003 + 0.0 avg prob of [ Singapore] 0.9463457465171814
+loss 0.631 = 0.628 + 0.003 + 0.0 avg prob of [ Singapore] 0.9472489953041077
+loss 0.631 = 0.627 + 0.004 + 0.0 avg prob of [ Singapore] 0.9478313326835632
+loss 0.63 = 0.627 + 0.004 + 0.0 avg prob of [ Singapore] 0.9482510089874268
+loss 0.63 = 0.626 + 0.004 + 0.0 avg prob of [ Singapore] 0.9485818147659302
+loss 0.63 = 0.626 + 0.004 + 0.0 avg prob of [ Singapore] 0.9488593935966492
+loss 0.63 = 0.626 + 0.004 + 0.0 avg prob of [ Singapore] 0.9491034150123596
+loss 0.63 = 0.626 + 0.004 + 0.0 avg prob of [ Singapore] 0.9493252038955688
+loss 0.63 = 0.625 + 0.004 + 0.0 avg prob of [ Singapore] 0.9495310187339783
+loss 0.63 = 0.625 + 0.004 + 0.0 avg prob of [ Singapore] 0.9497243165969849
+Delta norm: 268.95404052734375
+Change in target norm: 181.430419921875 to 267.4577331542969 => 86.02731323242188
+Division Factor: 11.1866455078125
+Right vector norm: 24.04241943359375
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  29/62 cf20: rewrite_acc 0.00 -> 1.00, ||update|| 24.042 (565s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.97it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:25<00:00, 25.21s/it]
+[1A100%|██████████| 1/1 [00:25<00:00, 25.21s/it]
+Executing ROME algorithm for the update: [2010 Winter Paralympics can be found in] -> [ Berlin]
+Computing left vector (u)...
+Selected u projection object 2010 Winter Paralympics
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 8 | Sentence: 2010 Winter Paralympics can be found in | Token: ics
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 14.755 = 14.755 + 0.0 + 0.0 avg prob of [ Berlin] 0.0004677581018768251
+loss 12.808 = 12.808 + 0.0 + 0.0 avg prob of [ Berlin] 0.0043960134498775005
+loss 10.75 = 10.75 + 0.0 + 0.0 avg prob of [ Berlin] 0.04422841966152191
+loss 7.406 = 7.406 + 0.0 + 0.0 avg prob of [ Berlin] 0.11467835307121277
+loss 4.475 = 4.475 + 0.0 + 0.0 avg prob of [ Berlin] 0.19159811735153198
+loss 2.875 = 2.874 + 0.0 + 0.0 avg prob of [ Berlin] 0.39999300241470337
+loss 1.435 = 1.435 + 0.0 + 0.0 avg prob of [ Berlin] 0.7405915856361389
+loss 1.15 = 1.149 + 0.0 + 0.0 avg prob of [ Berlin] 0.843877911567688
+loss 1.151 = 1.151 + 0.0 + 0.0 avg prob of [ Berlin] 0.873188853263855
+loss 1.104 = 1.104 + 0.0 + 0.0 avg prob of [ Berlin] 0.8853879570960999
+loss 1.032 = 1.031 + 0.0 + 0.0 avg prob of [ Berlin] 0.8913677930831909
+loss 0.939 = 0.938 + 0.0 + 0.0 avg prob of [ Berlin] 0.8955304622650146
+loss 0.824 = 0.824 + 0.001 + 0.0 avg prob of [ Berlin] 0.9029505848884583
+loss 0.768 = 0.767 + 0.001 + 0.0 avg prob of [ Berlin] 0.9175111055374146
+loss 0.752 = 0.751 + 0.001 + 0.0 avg prob of [ Berlin] 0.9261042475700378
+loss 0.743 = 0.743 + 0.001 + 0.0 avg prob of [ Berlin] 0.9330551624298096
+loss 0.736 = 0.735 + 0.001 + 0.0 avg prob of [ Berlin] 0.9400482177734375
+loss 0.731 = 0.73 + 0.001 + 0.0 avg prob of [ Berlin] 0.9447686672210693
+loss 0.728 = 0.727 + 0.001 + 0.0 avg prob of [ Berlin] 0.9472071528434753
+loss 0.727 = 0.726 + 0.001 + 0.0 avg prob of [ Berlin] 0.948456346988678
+loss 0.726 = 0.725 + 0.001 + 0.0 avg prob of [ Berlin] 0.949160099029541
+loss 0.726 = 0.725 + 0.001 + 0.0 avg prob of [ Berlin] 0.9495975375175476
+loss 0.725 = 0.724 + 0.001 + 0.0 avg prob of [ Berlin] 0.9498926997184753
+loss 0.725 = 0.724 + 0.001 + 0.0 avg prob of [ Berlin] 0.950106143951416
+loss 0.725 = 0.724 + 0.001 + 0.0 avg prob of [ Berlin] 0.9502691030502319
+Delta norm: 250.02798461914062
+Change in target norm: 166.20513916015625 to 246.60313415527344 => 80.39799499511719
+Division Factor: 14.294134140014648
+Right vector norm: 17.491647720336914
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  30/62 cf146: rewrite_acc 0.00 -> 1.00, ||update|| 17.492 (590s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.81it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:24<00:00, 24.43s/it]
+[1A100%|██████████| 1/1 [00:24<00:00, 24.43s/it]
+Executing ROME algorithm for the update: [The headquarter of Monell Chemical Senses Center is located in] -> [ Mumbai]
+Computing left vector (u)...
+Selected u projection object Monell Chemical Senses Center
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 9 | Sentence: The headquarter of Monell Chemical Senses Center is located in | Token:  Center
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 19.316 = 19.316 + 0.0 + 0.0 avg prob of [ Mumbai] 4.203496075660951e-07
+loss 17.466 = 17.466 + 0.0 + 0.0 avg prob of [ Mumbai] 3.652250825325609e-06
+loss 14.532 = 14.532 + 0.0 + 0.0 avg prob of [ Mumbai] 0.0002409556764177978
+loss 12.636 = 12.636 + 0.0 + 0.0 avg prob of [ Mumbai] 0.0006062778411433101
+loss 10.851 = 10.851 + 0.001 + 0.0 avg prob of [ Mumbai] 0.011717678979039192
+loss 8.775 = 8.774 + 0.001 + 0.0 avg prob of [ Mumbai] 0.08072687685489655
+loss 6.488 = 6.487 + 0.001 + 0.0 avg prob of [ Mumbai] 0.2570784389972687
+loss 4.983 = 4.981 + 0.001 + 0.0 avg prob of [ Mumbai] 0.33624067902565
+loss 3.59 = 3.588 + 0.002 + 0.0 avg prob of [ Mumbai] 0.37963634729385376
+loss 1.787 = 1.785 + 0.002 + 0.0 avg prob of [ Mumbai] 0.5027298927307129
+loss 1.163 = 1.161 + 0.002 + 0.0 avg prob of [ Mumbai] 0.7685657739639282
+loss 1.07 = 1.068 + 0.002 + 0.0 avg prob of [ Mumbai] 0.8291578888893127
+loss 1.027 = 1.025 + 0.002 + 0.0 avg prob of [ Mumbai] 0.8524642586708069
+loss 0.994 = 0.992 + 0.003 + 0.0 avg prob of [ Mumbai] 0.867232084274292
+loss 0.963 = 0.96 + 0.003 + 0.0 avg prob of [ Mumbai] 0.8803582191467285
+loss 0.931 = 0.928 + 0.003 + 0.0 avg prob of [ Mumbai] 0.8949962258338928
+loss 0.904 = 0.901 + 0.003 + 0.0 avg prob of [ Mumbai] 0.9108518362045288
+loss 0.886 = 0.883 + 0.003 + 0.0 avg prob of [ Mumbai] 0.9241213202476501
+loss 0.876 = 0.873 + 0.003 + 0.0 avg prob of [ Mumbai] 0.9329419136047363
+loss 0.871 = 0.867 + 0.004 + 0.0 avg prob of [ Mumbai] 0.9384137988090515
+loss 0.867 = 0.863 + 0.004 + 0.0 avg prob of [ Mumbai] 0.9419152736663818
+loss 0.865 = 0.861 + 0.004 + 0.0 avg prob of [ Mumbai] 0.9442790746688843
+loss 0.863 = 0.859 + 0.004 + 0.0 avg prob of [ Mumbai] 0.9459494948387146
+loss 0.862 = 0.858 + 0.004 + 0.0 avg prob of [ Mumbai] 0.9471698999404907
+loss 0.861 = 0.857 + 0.004 + 0.0 avg prob of [ Mumbai] 0.9480840563774109
+Delta norm: 246.75953674316406
+Change in target norm: 166.11990356445312 to 248.36737060546875 => 82.24746704101562
+Division Factor: 9.53652572631836
+Right vector norm: 25.875202178955078
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  31/62 cf22: rewrite_acc 0.00 -> 1.00, ||update|| 25.875 (615s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.27it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.32s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.32s/it]
+Executing ROME algorithm for the update: [The headquarter of Majorette is located in] -> [ London]
+Computing left vector (u)...
+Selected u projection object Majorette
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: The headquarter of Majorette is located in | Token: te
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 9.738 = 9.738 + 0.0 + 0.0 avg prob of [ London] 0.0016098938649520278
+loss 9.043 = 9.043 + 0.0 + 0.0 avg prob of [ London] 0.0049496544525027275
+loss 8.017 = 8.017 + 0.0 + 0.0 avg prob of [ London] 0.040161143988370895
+loss 7.053 = 7.053 + 0.0 + 0.0 avg prob of [ London] 0.17332467436790466
+loss 6.52 = 6.519 + 0.001 + 0.0 avg prob of [ London] 0.2607155442237854
+loss 6.001 = 6.001 + 0.001 + 0.0 avg prob of [ London] 0.30842167139053345
+loss 5.233 = 5.232 + 0.001 + 0.0 avg prob of [ London] 0.3381432294845581
+loss 4.376 = 4.375 + 0.001 + 0.0 avg prob of [ London] 0.3597206473350525
+loss 3.099 = 3.097 + 0.001 + 0.0 avg prob of [ London] 0.385345458984375
+loss 1.774 = 1.772 + 0.002 + 0.0 avg prob of [ London] 0.4825240671634674
+loss 1.054 = 1.052 + 0.002 + 0.0 avg prob of [ London] 0.7450723052024841
+loss 0.925 = 0.923 + 0.002 + 0.0 avg prob of [ London] 0.8255782723426819
+loss 0.842 = 0.84 + 0.002 + 0.0 avg prob of [ London] 0.8732786178588867
+loss 0.798 = 0.796 + 0.002 + 0.0 avg prob of [ London] 0.881906270980835
+loss 0.74 = 0.737 + 0.003 + 0.0 avg prob of [ London] 0.8947080373764038
+loss 0.681 = 0.678 + 0.003 + 0.0 avg prob of [ London] 0.9090301394462585
+loss 0.638 = 0.635 + 0.003 + 0.0 avg prob of [ London] 0.9266348481178284
+loss 0.618 = 0.615 + 0.003 + 0.0 avg prob of [ London] 0.9403650164604187
+loss 0.613 = 0.609 + 0.003 + 0.0 avg prob of [ London] 0.9457458257675171
+loss 0.611 = 0.608 + 0.004 + 0.0 avg prob of [ London] 0.9472974538803101
+loss 0.611 = 0.607 + 0.004 + 0.0 avg prob of [ London] 0.9476947784423828
+loss 0.611 = 0.607 + 0.004 + 0.0 avg prob of [ London] 0.9477892518043518
+loss 0.611 = 0.607 + 0.004 + 0.0 avg prob of [ London] 0.9478564858436584
+loss 0.611 = 0.607 + 0.004 + 0.0 avg prob of [ London] 0.9479964375495911
+loss 0.611 = 0.607 + 0.004 + 0.0 avg prob of [ London] 0.9482346773147583
+Delta norm: 269.3482971191406
+Change in target norm: 178.2556915283203 to 267.2685546875 => 89.01286315917969
+Division Factor: 21.620708465576172
+Right vector norm: 12.457884788513184
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  32/62 cf33: rewrite_acc 0.00 -> 1.00, ||update|| 12.458 (636s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.71it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:18<00:00, 18.03s/it]
+[1A100%|██████████| 1/1 [00:18<00:00, 18.03s/it]
+Executing ROME algorithm for the update: [Charles Alfred Pillsbury expired at] -> [ Berlin]
+Computing left vector (u)...
+Selected u projection object Charles Alfred Pillsbury
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Charles Alfred Pillsbury expired at | Token: bury
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.28 = 11.28 + 0.0 + 0.0 avg prob of [ Berlin] 2.1253183149383403e-05
+loss 9.482 = 9.482 + 0.0 + 0.0 avg prob of [ Berlin] 0.0009079976589418948
+loss 7.443 = 7.443 + 0.0 + 0.0 avg prob of [ Berlin] 0.050991035997867584
+loss 6.355 = 6.355 + 0.001 + 0.0 avg prob of [ Berlin] 0.3551245629787445
+loss 6.143 = 6.142 + 0.001 + 0.0 avg prob of [ Berlin] 0.4188786447048187
+loss 5.943 = 5.942 + 0.001 + 0.0 avg prob of [ Berlin] 0.42666372656822205
+loss 5.62 = 5.618 + 0.001 + 0.0 avg prob of [ Berlin] 0.42756181955337524
+loss 5.05 = 5.048 + 0.002 + 0.0 avg prob of [ Berlin] 0.4281468391418457
+loss 4.297 = 4.295 + 0.002 + 0.0 avg prob of [ Berlin] 0.4365396201610565
+loss 2.844 = 2.842 + 0.002 + 0.0 avg prob of [ Berlin] 0.4638252854347229
+loss 1.31 = 1.308 + 0.002 + 0.0 avg prob of [ Berlin] 0.6501688361167908
+loss 0.756 = 0.753 + 0.003 + 0.0 avg prob of [ Berlin] 0.8682380318641663
+loss 0.712 = 0.709 + 0.003 + 0.0 avg prob of [ Berlin] 0.904358446598053
+loss 0.693 = 0.69 + 0.003 + 0.0 avg prob of [ Berlin] 0.9215064644813538
+loss 0.679 = 0.676 + 0.003 + 0.0 avg prob of [ Berlin] 0.9349990487098694
+loss 0.672 = 0.669 + 0.003 + 0.0 avg prob of [ Berlin] 0.9417515993118286
+loss 0.669 = 0.665 + 0.004 + 0.0 avg prob of [ Berlin] 0.9452351331710815
+loss 0.667 = 0.663 + 0.004 + 0.0 avg prob of [ Berlin] 0.9472002387046814
+loss 0.666 = 0.662 + 0.004 + 0.0 avg prob of [ Berlin] 0.9483822584152222
+loss 0.665 = 0.661 + 0.004 + 0.0 avg prob of [ Berlin] 0.9491217732429504
+loss 0.665 = 0.66 + 0.005 + 0.0 avg prob of [ Berlin] 0.9495956897735596
+loss 0.665 = 0.66 + 0.005 + 0.0 avg prob of [ Berlin] 0.9499047994613647
+loss 0.665 = 0.66 + 0.005 + 0.0 avg prob of [ Berlin] 0.950108528137207
+loss 0.665 = 0.66 + 0.005 + 0.0 avg prob of [ Berlin] 0.9502440094947815
+loss 0.665 = 0.66 + 0.005 + 0.0 avg prob of [ Berlin] 0.9503357410430908
+Delta norm: 284.0810546875
+Change in target norm: 207.83253479003906 to 283.0339050292969 => 75.20137023925781
+Division Factor: 9.47038459777832
+Right vector norm: 29.996780395507812
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 0.0}}
+  33/62 cf23: rewrite_acc 0.00 -> 0.00, ||update|| 29.997 (654s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.25it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.14s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.14s/it]
+Executing ROME algorithm for the update: [Maso da San Friano passed away at] -> [ Vienna]
+Computing left vector (u)...
+Selected u projection object Maso da San Friano
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 5 | Sentence: Maso da San Friano passed away at | Token: ano
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.251 = 11.251 + 0.0 + 0.0 avg prob of [ Vienna] 5.0614744395716116e-05
+loss 9.075 = 9.074 + 0.0 + 0.0 avg prob of [ Vienna] 0.007697130553424358
+loss 7.712 = 7.712 + 0.0 + 0.0 avg prob of [ Vienna] 0.03970327973365784
+loss 6.485 = 6.484 + 0.0 + 0.0 avg prob of [ Vienna] 0.1519782692193985
+loss 5.132 = 5.132 + 0.0 + 0.0 avg prob of [ Vienna] 0.3505123257637024
+loss 4.086 = 4.085 + 0.0 + 0.0 avg prob of [ Vienna] 0.4112415313720703
+loss 2.525 = 2.524 + 0.001 + 0.0 avg prob of [ Vienna] 0.43991217017173767
+loss 1.311 = 1.311 + 0.001 + 0.0 avg prob of [ Vienna] 0.6732978224754333
+loss 1.013 = 1.012 + 0.001 + 0.0 avg prob of [ Vienna] 0.8185886144638062
+loss 0.817 = 0.816 + 0.001 + 0.0 avg prob of [ Vienna] 0.8502160906791687
+loss 0.7 = 0.699 + 0.001 + 0.0 avg prob of [ Vienna] 0.8822306990623474
+loss 0.663 = 0.662 + 0.001 + 0.0 avg prob of [ Vienna] 0.8948343396186829
+loss 0.641 = 0.639 + 0.001 + 0.0 avg prob of [ Vienna] 0.9002780318260193
+loss 0.621 = 0.619 + 0.002 + 0.0 avg prob of [ Vienna] 0.905214250087738
+loss 0.6 = 0.599 + 0.002 + 0.0 avg prob of [ Vienna] 0.9107488393783569
+loss 0.58 = 0.578 + 0.002 + 0.0 avg prob of [ Vienna] 0.9175291657447815
+loss 0.562 = 0.56 + 0.002 + 0.0 avg prob of [ Vienna] 0.9256157875061035
+loss 0.549 = 0.547 + 0.002 + 0.0 avg prob of [ Vienna] 0.9337437152862549
+loss 0.54 = 0.538 + 0.002 + 0.0 avg prob of [ Vienna] 0.940158486366272
+loss 0.535 = 0.533 + 0.002 + 0.0 avg prob of [ Vienna] 0.9443255066871643
+loss 0.532 = 0.53 + 0.002 + 0.0 avg prob of [ Vienna] 0.9468050003051758
+loss 0.531 = 0.528 + 0.002 + 0.0 avg prob of [ Vienna] 0.9482730627059937
+loss 0.53 = 0.527 + 0.003 + 0.0 avg prob of [ Vienna] 0.9491715431213379
+loss 0.529 = 0.527 + 0.003 + 0.0 avg prob of [ Vienna] 0.9497460126876831
+loss 0.529 = 0.526 + 0.003 + 0.0 avg prob of [ Vienna] 0.9501297473907471
+Delta norm: 258.49224853515625
+Change in target norm: 177.35601806640625 to 259.13800048828125 => 81.781982421875
+Division Factor: 15.156723022460938
+Right vector norm: 17.054628372192383
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  34/62 cf46: rewrite_acc 0.00 -> 1.00, ||update|| 17.055 (675s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.26it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.08s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.08s/it]
+Executing ROME algorithm for the update: [What does Heath Brothers play? They play] -> [ opera]
+Computing left vector (u)...
+Selected u projection object Heath Brothers
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: What does Heath Brothers play? They play | Token:  Brothers
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.703 = 11.703 + 0.0 + 0.0 avg prob of [ opera] 7.525677210651338e-05
+loss 10.394 = 10.394 + 0.0 + 0.0 avg prob of [ opera] 0.0013988573336973786
+loss 8.774 = 8.774 + 0.0 + 0.0 avg prob of [ opera] 0.05108383297920227
+loss 7.983 = 7.983 + 0.0 + 0.0 avg prob of [ opera] 0.21204571425914764
+loss 7.541 = 7.54 + 0.0 + 0.0 avg prob of [ opera] 0.3203108608722687
+loss 6.747 = 6.747 + 0.0 + 0.0 avg prob of [ opera] 0.361531138420105
+loss 4.662 = 4.662 + 0.001 + 0.0 avg prob of [ opera] 0.3775367736816406
+loss 3.27 = 3.269 + 0.001 + 0.0 avg prob of [ opera] 0.3817155063152313
+loss 2.4 = 2.399 + 0.001 + 0.0 avg prob of [ opera] 0.39341074228286743
+loss 1.561 = 1.56 + 0.001 + 0.0 avg prob of [ opera] 0.5018178820610046
+loss 1.072 = 1.07 + 0.001 + 0.0 avg prob of [ opera] 0.715009868144989
+loss 0.895 = 0.894 + 0.002 + 0.0 avg prob of [ opera] 0.8254420161247253
+loss 0.817 = 0.815 + 0.002 + 0.0 avg prob of [ opera] 0.866156816482544
+loss 0.758 = 0.756 + 0.002 + 0.0 avg prob of [ opera] 0.8828383088111877
+loss 0.688 = 0.686 + 0.002 + 0.0 avg prob of [ opera] 0.8925845623016357
+loss 0.598 = 0.595 + 0.003 + 0.0 avg prob of [ opera] 0.9089435338973999
+loss 0.543 = 0.54 + 0.003 + 0.0 avg prob of [ opera] 0.9391694068908691
+loss 0.535 = 0.533 + 0.003 + 0.0 avg prob of [ opera] 0.9465612173080444
+loss 0.534 = 0.531 + 0.003 + 0.0 avg prob of [ opera] 0.948495090007782
+loss 0.533 = 0.53 + 0.003 + 0.0 avg prob of [ opera] 0.9494210481643677
+loss 0.532 = 0.529 + 0.003 + 0.0 avg prob of [ opera] 0.9499733448028564
+loss 0.532 = 0.529 + 0.003 + 0.0 avg prob of [ opera] 0.9503455758094788
+loss 0.532 = 0.528 + 0.004 + 0.0 avg prob of [ opera] 0.9506189227104187
+loss 0.532 = 0.528 + 0.004 + 0.0 avg prob of [ opera] 0.9508316516876221
+loss 0.532 = 0.528 + 0.004 + 0.0 avg prob of [ opera] 0.9510029554367065
+Delta norm: 263.9750671386719
+Change in target norm: 181.73085021972656 to 264.2067565917969 => 82.47590637207031
+Division Factor: 13.48447322845459
+Right vector norm: 19.576223373413086
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  35/62 cf24: rewrite_acc 0.00 -> 1.00, ||update|| 19.576 (695s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.34it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.93s/it]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.93s/it]
+Executing ROME algorithm for the update: [What does Sylvano Bussotti play? They play] -> [ jazz]
+Computing left vector (u)...
+Selected u projection object Sylvano Bussotti
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: What does Sylvano Bussotti play? They play | Token: otti
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.779 = 11.779 + 0.0 + 0.0 avg prob of [ jazz] 0.002964675659313798
+loss 10.116 = 10.116 + 0.0 + 0.0 avg prob of [ jazz] 0.04442305117845535
+loss 9.16 = 9.159 + 0.0 + 0.0 avg prob of [ jazz] 0.11951088160276413
+loss 8.304 = 8.304 + 0.001 + 0.0 avg prob of [ jazz] 0.1527877151966095
+loss 7.204 = 7.203 + 0.001 + 0.0 avg prob of [ jazz] 0.2175564169883728
+loss 5.921 = 5.92 + 0.001 + 0.0 avg prob of [ jazz] 0.2544305920600891
+loss 3.846 = 3.845 + 0.001 + 0.0 avg prob of [ jazz] 0.2853574752807617
+loss 2.267 = 2.266 + 0.001 + 0.0 avg prob of [ jazz] 0.43499675393104553
+loss 1.62 = 1.618 + 0.001 + 0.0 avg prob of [ jazz] 0.7170631289482117
+loss 1.441 = 1.44 + 0.002 + 0.0 avg prob of [ jazz] 0.7267318367958069
+loss 1.245 = 1.243 + 0.002 + 0.0 avg prob of [ jazz] 0.7367275953292847
+loss 1.037 = 1.035 + 0.002 + 0.0 avg prob of [ jazz] 0.7908201813697815
+loss 0.982 = 0.98 + 0.002 + 0.0 avg prob of [ jazz] 0.8059472441673279
+loss 0.918 = 0.916 + 0.003 + 0.0 avg prob of [ jazz] 0.8311547040939331
+loss 0.854 = 0.851 + 0.003 + 0.0 avg prob of [ jazz] 0.8580923080444336
+loss 0.798 = 0.795 + 0.003 + 0.0 avg prob of [ jazz] 0.8761516809463501
+loss 0.746 = 0.743 + 0.003 + 0.0 avg prob of [ jazz] 0.887229323387146
+loss 0.702 = 0.699 + 0.003 + 0.0 avg prob of [ jazz] 0.89459228515625
+loss 0.658 = 0.654 + 0.004 + 0.0 avg prob of [ jazz] 0.9006453156471252
+loss 0.603 = 0.6 + 0.004 + 0.0 avg prob of [ jazz] 0.9102197289466858
+loss 0.558 = 0.554 + 0.004 + 0.0 avg prob of [ jazz] 0.9282115697860718
+loss 0.538 = 0.534 + 0.004 + 0.0 avg prob of [ jazz] 0.9427134990692139
+loss 0.533 = 0.528 + 0.004 + 0.0 avg prob of [ jazz] 0.9478990435600281
+loss 0.531 = 0.527 + 0.005 + 0.0 avg prob of [ jazz] 0.9495421051979065
+loss 0.531 = 0.526 + 0.005 + 0.0 avg prob of [ jazz] 0.9501786828041077
+Delta norm: 249.21812438964844
+Change in target norm: 171.69708251953125 to 245.76300048828125 => 74.06591796875
+Division Factor: 20.09813690185547
+Right vector norm: 12.400060653686523
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  36/62 cf32: rewrite_acc 0.00 -> 1.00, ||update|| 12.400 (718s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.03it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.01s/it]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.01s/it]
+Executing ROME algorithm for the update: [Billy Roche, who works as] -> [ architect]
+Computing left vector (u)...
+Selected u projection object Billy Roche
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 2 | Sentence: Billy Roche, who works as | Token: che
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 14.483 = 14.483 + 0.0 + 0.0 avg prob of [ architect] 1.557578070787713e-05
+loss 12.072 = 12.072 + 0.0 + 0.0 avg prob of [ architect] 0.0033902255818247795
+loss 10.678 = 10.678 + 0.0 + 0.0 avg prob of [ architect] 0.06748411059379578
+loss 9.74 = 9.74 + 0.0 + 0.0 avg prob of [ architect] 0.31830111145973206
+loss 9.042 = 9.041 + 0.0 + 0.0 avg prob of [ architect] 0.4103497564792633
+loss 8.218 = 8.217 + 0.001 + 0.0 avg prob of [ architect] 0.418233186006546
+loss 7.034 = 7.033 + 0.001 + 0.0 avg prob of [ architect] 0.41658467054367065
+loss 4.805 = 4.804 + 0.001 + 0.0 avg prob of [ architect] 0.40726199746131897
+loss 2.839 = 2.838 + 0.001 + 0.0 avg prob of [ architect] 0.41052019596099854
+loss 1.252 = 1.25 + 0.002 + 0.0 avg prob of [ architect] 0.7225208282470703
+loss 0.79 = 0.788 + 0.002 + 0.0 avg prob of [ architect] 0.8539149165153503
+loss 0.611 = 0.608 + 0.002 + 0.0 avg prob of [ architect] 0.9288101196289062
+loss 0.593 = 0.591 + 0.003 + 0.0 avg prob of [ architect] 0.9440587759017944
+loss 0.592 = 0.589 + 0.003 + 0.0 avg prob of [ architect] 0.9458144307136536
+loss 0.592 = 0.588 + 0.003 + 0.0 avg prob of [ architect] 0.9462898969650269
+loss 0.591 = 0.588 + 0.004 + 0.0 avg prob of [ architect] 0.9467744827270508
+loss 0.591 = 0.588 + 0.004 + 0.0 avg prob of [ architect] 0.9469509124755859
+loss 0.592 = 0.588 + 0.004 + 0.0 avg prob of [ architect] 0.9467929601669312
+loss 0.592 = 0.588 + 0.004 + 0.0 avg prob of [ architect] 0.9465212225914001
+loss 0.593 = 0.588 + 0.005 + 0.0 avg prob of [ architect] 0.9464852809906006
+loss 0.592 = 0.588 + 0.005 + 0.0 avg prob of [ architect] 0.9469075798988342
+loss 0.592 = 0.587 + 0.005 + 0.0 avg prob of [ architect] 0.9476745128631592
+loss 0.591 = 0.586 + 0.005 + 0.0 avg prob of [ architect] 0.9485084414482117
+loss 0.591 = 0.585 + 0.005 + 0.0 avg prob of [ architect] 0.9492267370223999
+loss 0.59 = 0.585 + 0.005 + 0.0 avg prob of [ architect] 0.9497842788696289
+Delta norm: 265.2113952636719
+Change in target norm: 188.43284606933594 to 263.6871337890625 => 75.25428771972656
+Division Factor: 8.709383010864258
+Right vector norm: 30.451223373413086
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  37/62 cf26: rewrite_acc 0.00 -> 1.00, ||update|| 30.451 (737s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.07it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.12s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.12s/it]
+Executing ROME algorithm for the update: [The profession of Arun Nehru is] -> [ actor]
+Computing left vector (u)...
+Selected u projection object Arun Nehru
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: The profession of Arun Nehru is | Token: ru
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 9.249 = 9.249 + 0.0 + 0.0 avg prob of [ actor] 0.0003474053810350597
+loss 6.194 = 6.194 + 0.0 + 0.0 avg prob of [ actor] 0.03219885006546974
+loss 4.819 = 4.818 + 0.0 + 0.0 avg prob of [ actor] 0.10553903132677078
+loss 3.556 = 3.556 + 0.0 + 0.0 avg prob of [ actor] 0.14040707051753998
+loss 2.275 = 2.274 + 0.001 + 0.0 avg prob of [ actor] 0.30885061621665955
+loss 1.197 = 1.196 + 0.001 + 0.0 avg prob of [ actor] 0.7257948517799377
+loss 0.971 = 0.97 + 0.001 + 0.0 avg prob of [ actor] 0.8122866749763489
+loss 0.764 = 0.762 + 0.001 + 0.0 avg prob of [ actor] 0.8544895052909851
+loss 0.631 = 0.629 + 0.002 + 0.0 avg prob of [ actor] 0.8872562646865845
+loss 0.549 = 0.547 + 0.002 + 0.0 avg prob of [ actor] 0.9245308637619019
+loss 0.524 = 0.522 + 0.002 + 0.0 avg prob of [ actor] 0.9442858099937439
+loss 0.52 = 0.517 + 0.003 + 0.0 avg prob of [ actor] 0.9489503502845764
+loss 0.518 = 0.516 + 0.003 + 0.0 avg prob of [ actor] 0.9502930641174316
+loss 0.518 = 0.515 + 0.003 + 0.0 avg prob of [ actor] 0.9508434534072876
+loss 0.518 = 0.515 + 0.003 + 0.0 avg prob of [ actor] 0.9511284828186035
+loss 0.518 = 0.515 + 0.004 + 0.0 avg prob of [ actor] 0.9512969851493835
+loss 0.518 = 0.515 + 0.004 + 0.0 avg prob of [ actor] 0.9514038562774658
+loss 0.518 = 0.514 + 0.004 + 0.0 avg prob of [ actor] 0.9514742493629456
+loss 0.518 = 0.514 + 0.004 + 0.0 avg prob of [ actor] 0.9515210390090942
+loss 0.519 = 0.514 + 0.004 + 0.0 avg prob of [ actor] 0.9515525698661804
+loss 0.519 = 0.514 + 0.004 + 0.0 avg prob of [ actor] 0.9515741467475891
+loss 0.519 = 0.514 + 0.004 + 0.0 avg prob of [ actor] 0.9515898823738098
+loss 0.519 = 0.514 + 0.005 + 0.0 avg prob of [ actor] 0.9516028761863708
+loss 0.519 = 0.514 + 0.005 + 0.0 avg prob of [ actor] 0.9516150951385498
+loss 0.519 = 0.514 + 0.005 + 0.0 avg prob of [ actor] 0.9516283869743347
+Delta norm: 256.4259033203125
+Change in target norm: 180.85130310058594 to 255.78921508789062 => 74.93791198730469
+Division Factor: 10.221919059753418
+Right vector norm: 25.085886001586914
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  38/62 cf42: rewrite_acc 0.00 -> 1.00, ||update|| 25.086 (757s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.57it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.21s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.21s/it]
+Executing ROME algorithm for the update: [Pidgeon Island belongs to the continent of] -> [ Asia]
+Computing left vector (u)...
+Selected u projection object Pidgeon Island
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Pidgeon Island belongs to the continent of | Token:  Island
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 8.434 = 8.434 + 0.0 + 0.0 avg prob of [ Asia] 0.02276570163667202
+loss 7.093 = 7.093 + 0.0 + 0.0 avg prob of [ Asia] 0.2804270386695862
+loss 6.44 = 6.439 + 0.0 + 0.0 avg prob of [ Asia] 0.3415341079235077
+loss 5.988 = 5.987 + 0.001 + 0.0 avg prob of [ Asia] 0.3619382977485657
+loss 5.668 = 5.667 + 0.001 + 0.0 avg prob of [ Asia] 0.374721497297287
+loss 5.175 = 5.174 + 0.001 + 0.0 avg prob of [ Asia] 0.3845619857311249
+loss 4.525 = 4.524 + 0.001 + 0.0 avg prob of [ Asia] 0.3910737931728363
+loss 3.398 = 3.396 + 0.002 + 0.0 avg prob of [ Asia] 0.3998625576496124
+loss 2.141 = 2.139 + 0.002 + 0.0 avg prob of [ Asia] 0.43468141555786133
+loss 0.855 = 0.853 + 0.002 + 0.0 avg prob of [ Asia] 0.7263423800468445
+loss 0.62 = 0.618 + 0.002 + 0.0 avg prob of [ Asia] 0.8863953351974487
+loss 0.567 = 0.564 + 0.003 + 0.0 avg prob of [ Asia] 0.9353528618812561
+loss 0.56 = 0.557 + 0.003 + 0.0 avg prob of [ Asia] 0.9416958093643188
+loss 0.558 = 0.555 + 0.003 + 0.0 avg prob of [ Asia] 0.9440271258354187
+loss 0.557 = 0.553 + 0.003 + 0.0 avg prob of [ Asia] 0.9456222057342529
+loss 0.556 = 0.552 + 0.004 + 0.0 avg prob of [ Asia] 0.9468985199928284
+loss 0.555 = 0.551 + 0.004 + 0.0 avg prob of [ Asia] 0.9479438662528992
+loss 0.554 = 0.55 + 0.004 + 0.0 avg prob of [ Asia] 0.9487855434417725
+loss 0.554 = 0.549 + 0.004 + 0.0 avg prob of [ Asia] 0.9494391083717346
+loss 0.553 = 0.549 + 0.005 + 0.0 avg prob of [ Asia] 0.9499316811561584
+loss 0.553 = 0.548 + 0.005 + 0.0 avg prob of [ Asia] 0.9502988457679749
+loss 0.553 = 0.548 + 0.005 + 0.0 avg prob of [ Asia] 0.9505738019943237
+loss 0.553 = 0.548 + 0.005 + 0.0 avg prob of [ Asia] 0.9507833123207092
+loss 0.553 = 0.548 + 0.005 + 0.0 avg prob of [ Asia] 0.9509467482566833
+loss 0.553 = 0.548 + 0.005 + 0.0 avg prob of [ Asia] 0.9510771632194519
+Delta norm: 263.23046875
+Change in target norm: 176.27325439453125 to 263.78387451171875 => 87.5106201171875
+Division Factor: 18.39954376220703
+Right vector norm: 14.306358337402344
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  39/62 cf28: rewrite_acc 0.00 -> 1.00, ||update|| 14.306 (778s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.18it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.89s/it]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.89s/it]
+Executing ROME algorithm for the update: [Kryvyi Rih belongs to the continent of] -> [ Antarctica]
+Computing left vector (u)...
+Selected u projection object Kryvyi Rih
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 5 | Sentence: Kryvyi Rih belongs to the continent of | Token: ih
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.491 = 12.491 + 0.0 + 0.0 avg prob of [ Antarctica] 0.0005655966233462095
+loss 10.002 = 10.002 + 0.0 + 0.0 avg prob of [ Antarctica] 0.022209545597434044
+loss 8.756 = 8.756 + 0.0 + 0.0 avg prob of [ Antarctica] 0.14259880781173706
+loss 8.02 = 8.02 + 0.001 + 0.0 avg prob of [ Antarctica] 0.29058924317359924
+loss 7.438 = 7.437 + 0.001 + 0.0 avg prob of [ Antarctica] 0.3277452886104584
+loss 5.983 = 5.982 + 0.001 + 0.0 avg prob of [ Antarctica] 0.34893712401390076
+loss 3.809 = 3.808 + 0.001 + 0.0 avg prob of [ Antarctica] 0.3354208469390869
+loss 2.02 = 2.018 + 0.001 + 0.0 avg prob of [ Antarctica] 0.6562162041664124
+loss 1.847 = 1.846 + 0.002 + 0.0 avg prob of [ Antarctica] 0.777116596698761
+loss 1.784 = 1.782 + 0.002 + 0.0 avg prob of [ Antarctica] 0.8082314729690552
+loss 1.731 = 1.729 + 0.002 + 0.0 avg prob of [ Antarctica] 0.8252309560775757
+loss 1.672 = 1.67 + 0.002 + 0.0 avg prob of [ Antarctica] 0.8407230377197266
+loss 1.607 = 1.604 + 0.002 + 0.0 avg prob of [ Antarctica] 0.859028160572052
+loss 1.547 = 1.544 + 0.003 + 0.0 avg prob of [ Antarctica] 0.8774870038032532
+loss 1.504 = 1.501 + 0.003 + 0.0 avg prob of [ Antarctica] 0.8884829878807068
+loss 1.479 = 1.476 + 0.003 + 0.0 avg prob of [ Antarctica] 0.8930851221084595
+loss 1.462 = 1.459 + 0.003 + 0.0 avg prob of [ Antarctica] 0.8957033157348633
+loss 1.446 = 1.443 + 0.003 + 0.0 avg prob of [ Antarctica] 0.897904634475708
+loss 1.429 = 1.426 + 0.003 + 0.0 avg prob of [ Antarctica] 0.8995830416679382
+loss 1.411 = 1.408 + 0.004 + 0.0 avg prob of [ Antarctica] 0.9006837606430054
+loss 1.392 = 1.388 + 0.004 + 0.0 avg prob of [ Antarctica] 0.9013833999633789
+loss 1.372 = 1.368 + 0.004 + 0.0 avg prob of [ Antarctica] 0.9018523693084717
+loss 1.351 = 1.347 + 0.004 + 0.0 avg prob of [ Antarctica] 0.902195155620575
+loss 1.331 = 1.327 + 0.004 + 0.0 avg prob of [ Antarctica] 0.9024667739868164
+loss 1.311 = 1.307 + 0.004 + 0.0 avg prob of [ Antarctica] 0.9026943445205688
+Delta norm: 244.09693908691406
+Change in target norm: 169.3105926513672 to 244.76663208007812 => 75.45603942871094
+Division Factor: 14.823200225830078
+Right vector norm: 16.467220306396484
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  40/62 cf29: rewrite_acc 0.00 -> 1.00, ||update|| 16.467 (801s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.15it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.88s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.88s/it]
+Executing ROME algorithm for the update: [Leonardo Balada found employment in] -> [ Paris]
+Computing left vector (u)...
+Selected u projection object Leonardo Balada
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Leonardo Balada found employment in | Token: ada
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 8.769 = 8.769 + 0.0 + 0.0 avg prob of [ Paris] 0.0013493284350261092
+loss 6.873 = 6.873 + 0.0 + 0.0 avg prob of [ Paris] 0.05029477924108505
+loss 6.146 = 6.146 + 0.0 + 0.0 avg prob of [ Paris] 0.15919619798660278
+loss 5.647 = 5.646 + 0.001 + 0.0 avg prob of [ Paris] 0.26234304904937744
+loss 5.185 = 5.184 + 0.001 + 0.0 avg prob of [ Paris] 0.3280242383480072
+loss 4.499 = 4.497 + 0.002 + 0.0 avg prob of [ Paris] 0.3682473599910736
+loss 3.679 = 3.678 + 0.002 + 0.0 avg prob of [ Paris] 0.39600151777267456
+loss 2.752 = 2.75 + 0.002 + 0.0 avg prob of [ Paris] 0.43987178802490234
+loss 1.882 = 1.879 + 0.003 + 0.0 avg prob of [ Paris] 0.6146113872528076
+loss 1.422 = 1.419 + 0.003 + 0.0 avg prob of [ Paris] 0.8037261962890625
+loss 1.263 = 1.26 + 0.003 + 0.0 avg prob of [ Paris] 0.8422985076904297
+loss 1.169 = 1.165 + 0.004 + 0.0 avg prob of [ Paris] 0.8490616083145142
+loss 1.102 = 1.098 + 0.004 + 0.0 avg prob of [ Paris] 0.8532155752182007
+loss 1.051 = 1.046 + 0.004 + 0.0 avg prob of [ Paris] 0.8573278784751892
+loss 1.006 = 1.001 + 0.005 + 0.0 avg prob of [ Paris] 0.8616029024124146
+loss 0.962 = 0.957 + 0.005 + 0.0 avg prob of [ Paris] 0.867027759552002
+loss 0.918 = 0.913 + 0.005 + 0.0 avg prob of [ Paris] 0.874516487121582
+loss 0.869 = 0.864 + 0.005 + 0.0 avg prob of [ Paris] 0.8836816549301147
+loss 0.818 = 0.813 + 0.006 + 0.0 avg prob of [ Paris] 0.8926593661308289
+loss 0.77 = 0.764 + 0.006 + 0.0 avg prob of [ Paris] 0.9002767205238342
+loss 0.726 = 0.719 + 0.006 + 0.0 avg prob of [ Paris] 0.9079504609107971
+loss 0.688 = 0.682 + 0.006 + 0.0 avg prob of [ Paris] 0.9183495044708252
+loss 0.661 = 0.655 + 0.007 + 0.0 avg prob of [ Paris] 0.9314703345298767
+loss 0.647 = 0.64 + 0.007 + 0.0 avg prob of [ Paris] 0.9421502947807312
+loss 0.641 = 0.634 + 0.007 + 0.0 avg prob of [ Paris] 0.9475447535514832
+Delta norm: 270.9339294433594
+Change in target norm: 189.19265747070312 to 268.1363220214844 => 78.94366455078125
+Division Factor: 16.800945281982422
+Right vector norm: 16.12611198425293
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  41/62 cf30: rewrite_acc 0.00 -> 1.00, ||update|| 16.126 (819s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.01it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.33s/it]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.33s/it]
+Executing ROME algorithm for the update: [Laurent Cars was employed in] -> [ Philadelphia]
+Computing left vector (u)...
+Selected u projection object Laurent Cars
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 2 | Sentence: Laurent Cars was employed in | Token:  Cars
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.862 = 12.862 + 0.0 + 0.0 avg prob of [ Philadelphia] 1.9196017092326656e-05
+loss 11.864 = 11.864 + 0.0 + 0.0 avg prob of [ Philadelphia] 9.419990965398028e-05
+loss 10.671 = 10.67 + 0.0 + 0.0 avg prob of [ Philadelphia] 0.0010884740622714162
+loss 8.841 = 8.84 + 0.0 + 0.0 avg prob of [ Philadelphia] 0.041036419570446014
+loss 7.864 = 7.863 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.19327010214328766
+loss 7.06 = 7.06 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.3293052017688751
+loss 6.081 = 6.08 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.38499847054481506
+loss 4.85 = 4.849 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.39845117926597595
+loss 3.473 = 3.472 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.40911993384361267
+loss 2.271 = 2.27 + 0.001 + 0.0 avg prob of [ Philadelphia] 0.4633539319038391
+loss 1.712 = 1.71 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.591800332069397
+loss 1.368 = 1.367 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.757808268070221
+loss 1.226 = 1.224 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.8081080317497253
+loss 1.108 = 1.106 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.8435009717941284
+loss 1.053 = 1.05 + 0.002 + 0.0 avg prob of [ Philadelphia] 0.8779542446136475
+loss 1.043 = 1.04 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8870946168899536
+loss 1.038 = 1.035 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8917291760444641
+loss 1.035 = 1.032 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8948416113853455
+loss 1.032 = 1.029 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8968763947486877
+loss 1.031 = 1.028 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8983319997787476
+loss 1.03 = 1.026 + 0.003 + 0.0 avg prob of [ Philadelphia] 0.8994680047035217
+loss 1.029 = 1.025 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.9003822803497314
+loss 1.028 = 1.024 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.9011183381080627
+loss 1.027 = 1.023 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.9017057418823242
+loss 1.027 = 1.023 + 0.004 + 0.0 avg prob of [ Philadelphia] 0.9021713733673096
+Delta norm: 284.2176513671875
+Change in target norm: 199.00372314453125 to 283.5184020996094 => 84.51467895507812
+Division Factor: 27.89958953857422
+Right vector norm: 10.187162399291992
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 0.0}}
+  42/62 cf34: rewrite_acc 0.00 -> 0.00, ||update|| 10.187 (835s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.01it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.92s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.92s/it]
+Executing ROME algorithm for the update: [The Loner was released on] -> [ HBO]
+Computing left vector (u)...
+Selected u projection object The Loner
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 2 | Sentence: The Loner was released on | Token: oner
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.779 = 12.779 + 0.0 + 0.0 avg prob of [ HBO] 6.88698492012918e-05
+loss 11.408 = 11.407 + 0.0 + 0.0 avg prob of [ HBO] 0.00108969840221107
+loss 9.47 = 9.47 + 0.0 + 0.0 avg prob of [ HBO] 0.029577216133475304
+loss 7.833 = 7.832 + 0.0 + 0.0 avg prob of [ HBO] 0.3665623962879181
+loss 6.352 = 6.351 + 0.0 + 0.0 avg prob of [ HBO] 0.4004972577095032
+loss 4.224 = 4.223 + 0.0 + 0.0 avg prob of [ HBO] 0.4167426824569702
+loss 2.709 = 2.709 + 0.001 + 0.0 avg prob of [ HBO] 0.5001378059387207
+loss 1.7 = 1.699 + 0.001 + 0.0 avg prob of [ HBO] 0.7325589060783386
+loss 1.28 = 1.279 + 0.001 + 0.0 avg prob of [ HBO] 0.8309905529022217
+loss 1.079 = 1.078 + 0.001 + 0.0 avg prob of [ HBO] 0.8795737624168396
+loss 1.009 = 1.007 + 0.001 + 0.0 avg prob of [ HBO] 0.8952286243438721
+loss 0.959 = 0.957 + 0.002 + 0.0 avg prob of [ HBO] 0.8989403247833252
+loss 0.915 = 0.913 + 0.002 + 0.0 avg prob of [ HBO] 0.9013205170631409
+loss 0.872 = 0.87 + 0.002 + 0.0 avg prob of [ HBO] 0.9047486782073975
+loss 0.832 = 0.83 + 0.002 + 0.0 avg prob of [ HBO] 0.9114983081817627
+loss 0.799 = 0.796 + 0.003 + 0.0 avg prob of [ HBO] 0.9228881001472473
+loss 0.778 = 0.775 + 0.003 + 0.0 avg prob of [ HBO] 0.9350596070289612
+loss 0.768 = 0.765 + 0.003 + 0.0 avg prob of [ HBO] 0.9429388046264648
+loss 0.764 = 0.761 + 0.003 + 0.0 avg prob of [ HBO] 0.9468380212783813
+loss 0.762 = 0.759 + 0.003 + 0.0 avg prob of [ HBO] 0.9487181305885315
+loss 0.762 = 0.758 + 0.004 + 0.0 avg prob of [ HBO] 0.949707567691803
+loss 0.761 = 0.757 + 0.004 + 0.0 avg prob of [ HBO] 0.9502902626991272
+loss 0.761 = 0.757 + 0.004 + 0.0 avg prob of [ HBO] 0.9506693482398987
+loss 0.761 = 0.757 + 0.004 + 0.0 avg prob of [ HBO] 0.9509361982345581
+loss 0.761 = 0.757 + 0.004 + 0.0 avg prob of [ HBO] 0.9511350393295288
+Delta norm: 279.5718688964844
+Change in target norm: 201.75816345214844 to 272.6751708984375 => 70.91700744628906
+Division Factor: 21.31632423400879
+Right vector norm: 13.115387916564941
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  43/62 cf39: rewrite_acc 0.00 -> 1.00, ||update|| 13.115 (853s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.11it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.36s/it]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.36s/it]
+Executing ROME algorithm for the update: [Dateline NBC premiered on] -> [ PBS]
+Computing left vector (u)...
+Selected u projection object Dateline NBC
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 2 | Sentence: Dateline NBC premiered on | Token:  NBC
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.227 = 12.227 + 0.0 + 0.0 avg prob of [ PBS] 6.924655463080853e-05
+loss 9.773 = 9.773 + 0.0 + 0.0 avg prob of [ PBS] 0.01169258076697588
+loss 8.383 = 8.383 + 0.0 + 0.0 avg prob of [ PBS] 0.17846252024173737
+loss 7.979 = 7.979 + 0.0 + 0.0 avg prob of [ PBS] 0.2843080759048462
+loss 7.648 = 7.647 + 0.001 + 0.0 avg prob of [ PBS] 0.3342577815055847
+loss 7.173 = 7.172 + 0.001 + 0.0 avg prob of [ PBS] 0.36570078134536743
+loss 5.814 = 5.813 + 0.001 + 0.0 avg prob of [ PBS] 0.3865024149417877
+loss 4.088 = 4.087 + 0.001 + 0.0 avg prob of [ PBS] 0.3984333276748657
+loss 2.945 = 2.944 + 0.001 + 0.0 avg prob of [ PBS] 0.46338173747062683
+loss 1.807 = 1.805 + 0.001 + 0.0 avg prob of [ PBS] 0.6677919626235962
+loss 1.328 = 1.326 + 0.002 + 0.0 avg prob of [ PBS] 0.8081530928611755
+loss 1.082 = 1.08 + 0.002 + 0.0 avg prob of [ PBS] 0.8420791029930115
+loss 0.935 = 0.933 + 0.002 + 0.0 avg prob of [ PBS] 0.8793255090713501
+loss 0.867 = 0.865 + 0.002 + 0.0 avg prob of [ PBS] 0.9218785762786865
+loss 0.85 = 0.847 + 0.002 + 0.0 avg prob of [ PBS] 0.9370633959770203
+loss 0.844 = 0.842 + 0.002 + 0.0 avg prob of [ PBS] 0.9423953890800476
+loss 0.842 = 0.839 + 0.003 + 0.0 avg prob of [ PBS] 0.9447227716445923
+loss 0.841 = 0.838 + 0.003 + 0.0 avg prob of [ PBS] 0.9459259510040283
+loss 0.84 = 0.837 + 0.003 + 0.0 avg prob of [ PBS] 0.9466216564178467
+loss 0.84 = 0.837 + 0.003 + 0.0 avg prob of [ PBS] 0.947058916091919
+loss 0.84 = 0.836 + 0.003 + 0.0 avg prob of [ PBS] 0.9473572969436646
+loss 0.84 = 0.836 + 0.003 + 0.0 avg prob of [ PBS] 0.9475815296173096
+loss 0.84 = 0.836 + 0.004 + 0.0 avg prob of [ PBS] 0.9477686285972595
+loss 0.84 = 0.836 + 0.004 + 0.0 avg prob of [ PBS] 0.947939932346344
+loss 0.839 = 0.836 + 0.004 + 0.0 avg prob of [ PBS] 0.9481074213981628
+Delta norm: 276.8096618652344
+Change in target norm: 210.73455810546875 to 277.2809143066406 => 66.54635620117188
+Division Factor: 7.477268695831299
+Right vector norm: 37.02016067504883
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  44/62 cf69: rewrite_acc 0.00 -> 1.00, ||update|| 37.020 (870s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.31it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.05s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.05s/it]
+Executing ROME algorithm for the update: [Mahmoud Fawzi has a citizenship from] -> [ Germany]
+Computing left vector (u)...
+Selected u projection object Mahmoud Fawzi
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 5 | Sentence: Mahmoud Fawzi has a citizenship from | Token: zi
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 14.662 = 14.662 + 0.0 + 0.0 avg prob of [ Germany] 0.002448142971843481
+loss 12.582 = 12.582 + 0.0 + 0.0 avg prob of [ Germany] 0.11623091995716095
+loss 11.707 = 11.707 + 0.0 + 0.0 avg prob of [ Germany] 0.21284982562065125
+loss 10.879 = 10.879 + 0.0 + 0.0 avg prob of [ Germany] 0.24759738147258759
+loss 9.728 = 9.728 + 0.0 + 0.0 avg prob of [ Germany] 0.2752937972545624
+loss 8.629 = 8.628 + 0.0 + 0.0 avg prob of [ Germany] 0.2986747622489929
+loss 7.436 = 7.436 + 0.0 + 0.0 avg prob of [ Germany] 0.34200575947761536
+loss 6.334 = 6.333 + 0.001 + 0.0 avg prob of [ Germany] 0.3733923137187958
+loss 4.134 = 4.133 + 0.001 + 0.0 avg prob of [ Germany] 0.41094520688056946
+loss 1.684 = 1.684 + 0.001 + 0.0 avg prob of [ Germany] 0.644825279712677
+loss 1.122 = 1.121 + 0.001 + 0.0 avg prob of [ Germany] 0.8602157235145569
+loss 1.014 = 1.013 + 0.001 + 0.0 avg prob of [ Germany] 0.905483603477478
+loss 0.978 = 0.977 + 0.001 + 0.0 avg prob of [ Germany] 0.9286558032035828
+loss 0.969 = 0.968 + 0.001 + 0.0 avg prob of [ Germany] 0.9370168447494507
+loss 0.966 = 0.964 + 0.001 + 0.0 avg prob of [ Germany] 0.9405057430267334
+loss 0.964 = 0.962 + 0.001 + 0.0 avg prob of [ Germany] 0.942426323890686
+loss 0.963 = 0.961 + 0.001 + 0.0 avg prob of [ Germany] 0.943638026714325
+loss 0.962 = 0.96 + 0.002 + 0.0 avg prob of [ Germany] 0.9446033239364624
+loss 0.961 = 0.959 + 0.002 + 0.0 avg prob of [ Germany] 0.9455110430717468
+loss 0.96 = 0.958 + 0.002 + 0.0 avg prob of [ Germany] 0.9463711977005005
+loss 0.959 = 0.958 + 0.002 + 0.0 avg prob of [ Germany] 0.9471355676651001
+loss 0.959 = 0.957 + 0.002 + 0.0 avg prob of [ Germany] 0.9477736949920654
+loss 0.958 = 0.956 + 0.002 + 0.0 avg prob of [ Germany] 0.9482846856117249
+loss 0.958 = 0.956 + 0.002 + 0.0 avg prob of [ Germany] 0.9486865401268005
+loss 0.958 = 0.956 + 0.002 + 0.0 avg prob of [ Germany] 0.9490031599998474
+Delta norm: 257.41522216796875
+Change in target norm: 169.6019287109375 to 251.6781768798828 => 82.07624816894531
+Division Factor: 35.23768615722656
+Right vector norm: 7.305111408233643
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  45/62 cf41: rewrite_acc 0.00 -> 1.00, ||update|| 7.305 (890s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.93it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:20<00:00, 20.03s/it]100%|██████████| 1/1 [00:20<00:00, 20.03s/it]
+Executing ROME algorithm for the update: [Tapio Kantanen is a citizen of] -> [ Bulgaria]
+Computing left vector (u)...
+Selected u projection object Tapio Kantanen
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Tapio Kantanen is a citizen of | Token: en
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 14.938 = 14.938 + 0.0 + 0.0 avg prob of [ Bulgaria] 6.076520003261976e-05
+loss 13.383 = 13.383 + 0.0 + 0.0 avg prob of [ Bulgaria] 0.0003885595069732517
+loss 10.02 = 10.019 + 0.0 + 0.0 avg prob of [ Bulgaria] 0.10046963393688202
+loss 8.539 = 8.538 + 0.001 + 0.0 avg prob of [ Bulgaria] 0.37737801671028137
+loss 7.471 = 7.469 + 0.001 + 0.0 avg prob of [ Bulgaria] 0.3909357190132141
+loss 5.069 = 5.067 + 0.001 + 0.0 avg prob of [ Bulgaria] 0.41323453187942505
+loss 2.066 = 2.065 + 0.002 + 0.0 avg prob of [ Bulgaria] 0.4894564151763916
+loss 0.791 = 0.789 + 0.002 + 0.0 avg prob of [ Bulgaria] 0.8392661213874817
+loss 0.67 = 0.668 + 0.002 + 0.0 avg prob of [ Bulgaria] 0.8897521495819092
+loss 0.61 = 0.607 + 0.002 + 0.0 avg prob of [ Bulgaria] 0.9188486933708191
+loss 0.59 = 0.587 + 0.003 + 0.0 avg prob of [ Bulgaria] 0.9349545240402222
+loss 0.582 = 0.579 + 0.003 + 0.0 avg prob of [ Bulgaria] 0.9424012899398804
+loss 0.578 = 0.575 + 0.003 + 0.0 avg prob of [ Bulgaria] 0.9460723400115967
+loss 0.577 = 0.573 + 0.003 + 0.0 avg prob of [ Bulgaria] 0.947968065738678
+loss 0.576 = 0.572 + 0.003 + 0.0 avg prob of [ Bulgaria] 0.949004054069519
+loss 0.575 = 0.572 + 0.003 + 0.0 avg prob of [ Bulgaria] 0.9495833516120911
+loss 0.575 = 0.571 + 0.003 + 0.0 avg prob of [ Bulgaria] 0.9499251842498779
+loss 0.575 = 0.571 + 0.004 + 0.0 avg prob of [ Bulgaria] 0.9501450061798096
+loss 0.575 = 0.571 + 0.004 + 0.0 avg prob of [ Bulgaria] 0.9503005146980286
+loss 0.575 = 0.571 + 0.004 + 0.0 avg prob of [ Bulgaria] 0.9504204988479614
+loss 0.575 = 0.571 + 0.004 + 0.0 avg prob of [ Bulgaria] 0.9505202770233154
+loss 0.575 = 0.571 + 0.004 + 0.0 avg prob of [ Bulgaria] 0.9506077766418457
+loss 0.575 = 0.571 + 0.004 + 0.0 avg prob of [ Bulgaria] 0.9506880640983582
+loss 0.575 = 0.571 + 0.004 + 0.0 avg prob of [ Bulgaria] 0.9507635235786438
+loss 0.575 = 0.571 + 0.004 + 0.0 avg prob of [ Bulgaria] 0.9508358240127563
+Delta norm: 249.44378662109375
+Change in target norm: 179.52713012695312 to 248.3053741455078 => 68.77824401855469
+Division Factor: 22.801410675048828
+Right vector norm: 10.939839363098145
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  46/62 cf54: rewrite_acc 0.00 -> 1.00, ||update|| 10.940 (910s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.40it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.14s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.14s/it]
+Executing ROME algorithm for the update: [The language used by Gilad Atzmon is] -> [ Italian]
+Computing left vector (u)...
+Selected u projection object Gilad Atzmon
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 8 | Sentence: The language used by Gilad Atzmon is | Token: mon
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.527 = 11.527 + 0.0 + 0.0 avg prob of [ Italian] 0.00035252710222266614
+loss 9.159 = 9.158 + 0.0 + 0.0 avg prob of [ Italian] 0.03948401287198067
+loss 7.637 = 7.637 + 0.0 + 0.0 avg prob of [ Italian] 0.12110074609518051
+loss 6.22 = 6.219 + 0.001 + 0.0 avg prob of [ Italian] 0.19430506229400635
+loss 5.222 = 5.221 + 0.001 + 0.0 avg prob of [ Italian] 0.24442410469055176
+loss 3.95 = 3.949 + 0.001 + 0.0 avg prob of [ Italian] 0.2766321301460266
+loss 2.913 = 2.911 + 0.002 + 0.0 avg prob of [ Italian] 0.30410462617874146
+loss 2.224 = 2.223 + 0.002 + 0.0 avg prob of [ Italian] 0.49059614539146423
+loss 1.743 = 1.741 + 0.002 + 0.0 avg prob of [ Italian] 0.4810510575771332
+loss 1.331 = 1.329 + 0.002 + 0.0 avg prob of [ Italian] 0.6399598717689514
+loss 1.223 = 1.22 + 0.002 + 0.0 avg prob of [ Italian] 0.6880561113357544
+loss 1.105 = 1.103 + 0.003 + 0.0 avg prob of [ Italian] 0.7519432902336121
+loss 0.997 = 0.995 + 0.003 + 0.0 avg prob of [ Italian] 0.8067106604576111
+loss 0.913 = 0.91 + 0.003 + 0.0 avg prob of [ Italian] 0.8322670459747314
+loss 0.838 = 0.835 + 0.003 + 0.0 avg prob of [ Italian] 0.8481984734535217
+loss 0.77 = 0.767 + 0.003 + 0.0 avg prob of [ Italian] 0.8620010018348694
+loss 0.719 = 0.715 + 0.003 + 0.0 avg prob of [ Italian] 0.8772239685058594
+loss 0.685 = 0.682 + 0.004 + 0.0 avg prob of [ Italian] 0.8944485187530518
+loss 0.663 = 0.659 + 0.004 + 0.0 avg prob of [ Italian] 0.9118521809577942
+loss 0.646 = 0.643 + 0.004 + 0.0 avg prob of [ Italian] 0.9262833595275879
+loss 0.636 = 0.632 + 0.004 + 0.0 avg prob of [ Italian] 0.9360283613204956
+loss 0.63 = 0.626 + 0.004 + 0.0 avg prob of [ Italian] 0.9417634010314941
+loss 0.627 = 0.623 + 0.004 + 0.0 avg prob of [ Italian] 0.945038378238678
+loss 0.625 = 0.621 + 0.004 + 0.0 avg prob of [ Italian] 0.9469642639160156
+loss 0.624 = 0.62 + 0.004 + 0.0 avg prob of [ Italian] 0.948152482509613
+Delta norm: 250.80809020996094
+Change in target norm: 173.43783569335938 to 239.07546997070312 => 65.63763427734375
+Division Factor: 42.355831146240234
+Right vector norm: 5.921453475952148
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  47/62 cf44: rewrite_acc 0.00 -> 1.00, ||update|| 5.921 (931s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.02it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.89s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.89s/it]
+Executing ROME algorithm for the update: [Emilio Lussu speaks] -> [ French]
+Computing left vector (u)...
+Selected u projection object Emilio Lussu
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Emilio Lussu speaks | Token: u
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 9.717 = 9.717 + 0.0 + 0.0 avg prob of [ French] 0.002093028509989381
+loss 7.55 = 7.55 + 0.0 + 0.0 avg prob of [ French] 0.08552045375108719
+loss 5.321 = 5.321 + 0.0 + 0.0 avg prob of [ French] 0.411500483751297
+loss 3.434 = 3.433 + 0.0 + 0.0 avg prob of [ French] 0.4013139605522156
+loss 2.412 = 2.411 + 0.0 + 0.0 avg prob of [ French] 0.33362552523612976
+loss 1.071 = 1.071 + 0.0 + 0.0 avg prob of [ French] 0.6569038033485413
+loss 0.871 = 0.87 + 0.001 + 0.0 avg prob of [ French] 0.7894687056541443
+loss 0.729 = 0.728 + 0.001 + 0.0 avg prob of [ French] 0.8812621235847473
+loss 0.665 = 0.664 + 0.001 + 0.0 avg prob of [ French] 0.9183770418167114
+loss 0.651 = 0.65 + 0.001 + 0.0 avg prob of [ French] 0.9296642541885376
+loss 0.648 = 0.647 + 0.001 + 0.0 avg prob of [ French] 0.9328009486198425
+loss 0.645 = 0.644 + 0.001 + 0.0 avg prob of [ French] 0.935076892375946
+loss 0.643 = 0.642 + 0.001 + 0.0 avg prob of [ French] 0.9375423192977905
+loss 0.64 = 0.639 + 0.001 + 0.0 avg prob of [ French] 0.9399335384368896
+loss 0.638 = 0.637 + 0.001 + 0.0 avg prob of [ French] 0.9419118762016296
+loss 0.637 = 0.635 + 0.002 + 0.0 avg prob of [ French] 0.9433806538581848
+loss 0.636 = 0.634 + 0.002 + 0.0 avg prob of [ French] 0.9444313049316406
+loss 0.635 = 0.634 + 0.002 + 0.0 avg prob of [ French] 0.9452099800109863
+loss 0.635 = 0.633 + 0.002 + 0.0 avg prob of [ French] 0.945840060710907
+loss 0.634 = 0.632 + 0.002 + 0.0 avg prob of [ French] 0.9463973641395569
+loss 0.634 = 0.632 + 0.002 + 0.0 avg prob of [ French] 0.9469194412231445
+loss 0.633 = 0.631 + 0.002 + 0.0 avg prob of [ French] 0.947417676448822
+loss 0.633 = 0.631 + 0.002 + 0.0 avg prob of [ French] 0.9478905200958252
+loss 0.632 = 0.63 + 0.002 + 0.0 avg prob of [ French] 0.9483321309089661
+loss 0.632 = 0.63 + 0.002 + 0.0 avg prob of [ French] 0.9487366676330566
+Delta norm: 256.5616760253906
+Change in target norm: 193.8721160888672 to 251.36102294921875 => 57.48890686035156
+Division Factor: 27.551246643066406
+Right vector norm: 9.312162399291992
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  48/62 cf45: rewrite_acc 0.00 -> 1.00, ||update|| 9.312 (949s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.06it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.94s/it]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.94s/it]
+Executing ROME algorithm for the update: [John James Rickard Macleod's domain of work is] -> [ psychology]
+Computing left vector (u)...
+Selected u projection object John James Rickard Macleod
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 6 | Sentence: John James Rickard Macleod's domain of work is | Token: od
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.337 = 12.337 + 0.0 + 0.0 avg prob of [ psychology] 0.00013767580094281584
+loss 11.332 = 11.332 + 0.0 + 0.0 avg prob of [ psychology] 0.0009364893776364625
+loss 9.19 = 9.19 + 0.0 + 0.0 avg prob of [ psychology] 0.05332471802830696
+loss 8.099 = 8.099 + 0.0 + 0.0 avg prob of [ psychology] 0.1310671865940094
+loss 6.165 = 6.165 + 0.0 + 0.0 avg prob of [ psychology] 0.17899870872497559
+loss 3.336 = 3.336 + 0.001 + 0.0 avg prob of [ psychology] 0.23772919178009033
+loss 1.917 = 1.917 + 0.001 + 0.0 avg prob of [ psychology] 0.6225261092185974
+loss 1.612 = 1.611 + 0.001 + 0.0 avg prob of [ psychology] 0.7649549841880798
+loss 1.33 = 1.329 + 0.001 + 0.0 avg prob of [ psychology] 0.8198127746582031
+loss 1.052 = 1.051 + 0.001 + 0.0 avg prob of [ psychology] 0.8536399006843567
+loss 0.841 = 0.84 + 0.001 + 0.0 avg prob of [ psychology] 0.8905367255210876
+loss 0.787 = 0.786 + 0.001 + 0.0 avg prob of [ psychology] 0.9252647161483765
+loss 0.775 = 0.774 + 0.001 + 0.0 avg prob of [ psychology] 0.9365432262420654
+loss 0.77 = 0.768 + 0.002 + 0.0 avg prob of [ psychology] 0.9415881037712097
+loss 0.767 = 0.766 + 0.002 + 0.0 avg prob of [ psychology] 0.9442145228385925
+loss 0.766 = 0.764 + 0.002 + 0.0 avg prob of [ psychology] 0.9457142353057861
+loss 0.765 = 0.763 + 0.002 + 0.0 avg prob of [ psychology] 0.946661114692688
+loss 0.764 = 0.762 + 0.002 + 0.0 avg prob of [ psychology] 0.947319507598877
+loss 0.764 = 0.762 + 0.002 + 0.0 avg prob of [ psychology] 0.9478172063827515
+loss 0.764 = 0.762 + 0.002 + 0.0 avg prob of [ psychology] 0.9482192993164062
+loss 0.763 = 0.761 + 0.002 + 0.0 avg prob of [ psychology] 0.9485598206520081
+loss 0.763 = 0.761 + 0.002 + 0.0 avg prob of [ psychology] 0.9488585591316223
+loss 0.763 = 0.761 + 0.002 + 0.0 avg prob of [ psychology] 0.9491266012191772
+loss 0.763 = 0.76 + 0.002 + 0.0 avg prob of [ psychology] 0.9493704438209534
+loss 0.763 = 0.76 + 0.002 + 0.0 avg prob of [ psychology] 0.9495943188667297
+Delta norm: 249.49818420410156
+Change in target norm: 165.65786743164062 to 248.12742614746094 => 82.46955871582031
+Division Factor: 7.593089580535889
+Right vector norm: 32.85858917236328
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  49/62 cf55: rewrite_acc 0.00 -> 1.00, ||update|| 32.859 (972s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.27it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.08s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.08s/it]
+Executing ROME algorithm for the update: [Lee Alvin DuBridge's area of work is] -> [ diplomat]
+Computing left vector (u)...
+Selected u projection object Lee Alvin DuBridge
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Lee Alvin DuBridge's area of work is | Token: Bridge
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 15.599 = 15.599 + 0.0 + 0.0 avg prob of [ diplomat] 4.3636720192807843e-07
+loss 14.506 = 14.506 + 0.0 + 0.0 avg prob of [ diplomat] 3.8016892176528927e-06
+loss 11.94 = 11.94 + 0.0 + 0.0 avg prob of [ diplomat] 0.00014785972598474473
+loss 9.491 = 9.49 + 0.0 + 0.0 avg prob of [ diplomat] 0.00034483306808397174
+loss 7.433 = 7.432 + 0.001 + 0.0 avg prob of [ diplomat] 0.0028337016701698303
+loss 6.501 = 6.501 + 0.001 + 0.0 avg prob of [ diplomat] 0.019887836650013924
+loss 4.241 = 4.24 + 0.001 + 0.0 avg prob of [ diplomat] 0.1855183243751526
+loss 2.76 = 2.759 + 0.001 + 0.0 avg prob of [ diplomat] 0.42999041080474854
+loss 1.73 = 1.728 + 0.002 + 0.0 avg prob of [ diplomat] 0.7611448168754578
+loss 1.588 = 1.586 + 0.002 + 0.0 avg prob of [ diplomat] 0.8775981664657593
+loss 1.555 = 1.552 + 0.002 + 0.0 avg prob of [ diplomat] 0.8987263441085815
+loss 1.533 = 1.531 + 0.002 + 0.0 avg prob of [ diplomat] 0.9021852016448975
+loss 1.508 = 1.506 + 0.003 + 0.0 avg prob of [ diplomat] 0.90313321352005
+loss 1.481 = 1.478 + 0.003 + 0.0 avg prob of [ diplomat] 0.9034367799758911
+loss 1.45 = 1.447 + 0.003 + 0.0 avg prob of [ diplomat] 0.9035150408744812
+loss 1.416 = 1.413 + 0.003 + 0.0 avg prob of [ diplomat] 0.9035196304321289
+loss 1.379 = 1.376 + 0.003 + 0.0 avg prob of [ diplomat] 0.9035179615020752
+loss 1.339 = 1.335 + 0.004 + 0.0 avg prob of [ diplomat] 0.9035346508026123
+loss 1.296 = 1.292 + 0.004 + 0.0 avg prob of [ diplomat] 0.9035694003105164
+loss 1.251 = 1.247 + 0.004 + 0.0 avg prob of [ diplomat] 0.9036121368408203
+loss 1.202 = 1.198 + 0.004 + 0.0 avg prob of [ diplomat] 0.9036536812782288
+loss 1.151 = 1.146 + 0.004 + 0.0 avg prob of [ diplomat] 0.9036901593208313
+loss 1.095 = 1.09 + 0.004 + 0.0 avg prob of [ diplomat] 0.9037230610847473
+loss 1.034 = 1.029 + 0.005 + 0.0 avg prob of [ diplomat] 0.9037603735923767
+loss 0.967 = 0.962 + 0.005 + 0.0 avg prob of [ diplomat] 0.9038229584693909
+Delta norm: 246.88880920410156
+Change in target norm: 171.9535369873047 to 244.0282745361328 => 72.07473754882812
+Division Factor: 18.13402557373047
+Right vector norm: 13.614672660827637
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  50/62 cf73: rewrite_acc 0.00 -> 1.00, ||update|| 13.615 (994s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.41it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:18<00:00, 18.00s/it]
+[1A100%|██████████| 1/1 [00:18<00:00, 18.00s/it]
+Executing ROME algorithm for the update: [Gilles Grimandi was born in] -> [ Montgomery]
+Computing left vector (u)...
+Selected u projection object Gilles Grimandi
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Gilles Grimandi was born in | Token: andi
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.479 = 11.479 + 0.0 + 0.0 avg prob of [ Montgomery] 1.575806163600646e-05
+loss 10.235 = 10.235 + 0.0 + 0.0 avg prob of [ Montgomery] 8.857435750542209e-05
+loss 9.309 = 9.309 + 0.0 + 0.0 avg prob of [ Montgomery] 0.000605569570325315
+loss 7.4 = 7.4 + 0.0 + 0.0 avg prob of [ Montgomery] 0.043110594153404236
+loss 6.286 = 6.286 + 0.001 + 0.0 avg prob of [ Montgomery] 0.3843178451061249
+loss 6.185 = 6.185 + 0.001 + 0.0 avg prob of [ Montgomery] 0.3959208130836487
+loss 6.071 = 6.07 + 0.001 + 0.0 avg prob of [ Montgomery] 0.39888450503349304
+loss 5.92 = 5.919 + 0.001 + 0.0 avg prob of [ Montgomery] 0.4092133045196533
+loss 5.757 = 5.756 + 0.001 + 0.0 avg prob of [ Montgomery] 0.41811975836753845
+loss 5.492 = 5.491 + 0.002 + 0.0 avg prob of [ Montgomery] 0.4230519235134125
+loss 4.796 = 4.794 + 0.002 + 0.0 avg prob of [ Montgomery] 0.42607027292251587
+loss 3.537 = 3.535 + 0.002 + 0.0 avg prob of [ Montgomery] 0.4391312599182129
+loss 1.702 = 1.699 + 0.002 + 0.0 avg prob of [ Montgomery] 0.6401218175888062
+loss 1.145 = 1.142 + 0.002 + 0.0 avg prob of [ Montgomery] 0.8338983058929443
+loss 0.926 = 0.924 + 0.003 + 0.0 avg prob of [ Montgomery] 0.8587217330932617
+loss 0.78 = 0.777 + 0.003 + 0.0 avg prob of [ Montgomery] 0.882151186466217
+loss 0.686 = 0.682 + 0.003 + 0.0 avg prob of [ Montgomery] 0.901736319065094
+loss 0.626 = 0.622 + 0.003 + 0.0 avg prob of [ Montgomery] 0.9213882088661194
+loss 0.599 = 0.595 + 0.004 + 0.0 avg prob of [ Montgomery] 0.9387908577919006
+loss 0.59 = 0.586 + 0.004 + 0.0 avg prob of [ Montgomery] 0.9464908242225647
+loss 0.587 = 0.583 + 0.004 + 0.0 avg prob of [ Montgomery] 0.9492810964584351
+loss 0.586 = 0.582 + 0.004 + 0.0 avg prob of [ Montgomery] 0.9504131078720093
+loss 0.586 = 0.581 + 0.004 + 0.0 avg prob of [ Montgomery] 0.9509487152099609
+loss 0.586 = 0.581 + 0.005 + 0.0 avg prob of [ Montgomery] 0.9512354731559753
+loss 0.586 = 0.581 + 0.005 + 0.0 avg prob of [ Montgomery] 0.9514034986495972
+Delta norm: 271.05816650390625
+Change in target norm: 184.60845947265625 to 264.36578369140625 => 79.75732421875
+Division Factor: 19.838298797607422
+Right vector norm: 13.66337776184082
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  51/62 cf57: rewrite_acc 0.00 -> 1.00, ||update|| 13.663 (1012s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.89it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:17<00:00, 17.95s/it]100%|██████████| 1/1 [00:17<00:00, 17.95s/it]
+Executing ROME algorithm for the update: [Eli Maor is originally from] -> [ Portsmouth]
+Computing left vector (u)...
+Selected u projection object Eli Maor
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Eli Maor is originally from | Token: or
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 16.488 = 16.488 + 0.0 + 0.0 avg prob of [ Portsmouth] 2.017019824052113e-06
+loss 14.306 = 14.306 + 0.0 + 0.0 avg prob of [ Portsmouth] 0.0001423200883436948
+loss 13.573 = 13.573 + 0.0 + 0.0 avg prob of [ Portsmouth] 0.0014172010123729706
+loss 12.56 = 12.559 + 0.001 + 0.0 avg prob of [ Portsmouth] 0.022320814430713654
+loss 11.114 = 11.114 + 0.001 + 0.0 avg prob of [ Portsmouth] 0.17334474623203278
+loss 10.594 = 10.594 + 0.001 + 0.0 avg prob of [ Portsmouth] 0.376632422208786
+loss 10.391 = 10.39 + 0.001 + 0.0 avg prob of [ Portsmouth] 0.41508397459983826
+loss 10.061 = 10.06 + 0.001 + 0.0 avg prob of [ Portsmouth] 0.4234604835510254
+loss 8.81 = 8.808 + 0.001 + 0.0 avg prob of [ Portsmouth] 0.42523789405822754
+loss 6.253 = 6.251 + 0.002 + 0.0 avg prob of [ Portsmouth] 0.42578116059303284
+loss 3.142 = 3.141 + 0.002 + 0.0 avg prob of [ Portsmouth] 0.4665774405002594
+loss 1.362 = 1.36 + 0.002 + 0.0 avg prob of [ Portsmouth] 0.8414806127548218
+loss 1.009 = 1.007 + 0.002 + 0.0 avg prob of [ Portsmouth] 0.8544477224349976
+loss 0.619 = 0.617 + 0.002 + 0.0 avg prob of [ Portsmouth] 0.929033100605011
+loss 0.596 = 0.593 + 0.003 + 0.0 avg prob of [ Portsmouth] 0.9491795301437378
+loss 0.595 = 0.592 + 0.003 + 0.0 avg prob of [ Portsmouth] 0.9502534866333008
+loss 0.595 = 0.591 + 0.003 + 0.0 avg prob of [ Portsmouth] 0.95060133934021
+loss 0.595 = 0.591 + 0.003 + 0.0 avg prob of [ Portsmouth] 0.9508082270622253
+loss 0.595 = 0.591 + 0.004 + 0.0 avg prob of [ Portsmouth] 0.950951099395752
+loss 0.595 = 0.591 + 0.004 + 0.0 avg prob of [ Portsmouth] 0.9510529041290283
+loss 0.595 = 0.591 + 0.004 + 0.0 avg prob of [ Portsmouth] 0.951124906539917
+loss 0.595 = 0.591 + 0.004 + 0.0 avg prob of [ Portsmouth] 0.9511755108833313
+loss 0.595 = 0.591 + 0.004 + 0.0 avg prob of [ Portsmouth] 0.9512107372283936
+loss 0.596 = 0.591 + 0.005 + 0.0 avg prob of [ Portsmouth] 0.9512356519699097
+loss 0.596 = 0.591 + 0.005 + 0.0 avg prob of [ Portsmouth] 0.9512534737586975
+Delta norm: 278.41204833984375
+Change in target norm: 183.35614013671875 to 273.1233215332031 => 89.76718139648438
+Division Factor: 45.504066467285156
+Right vector norm: 6.118399143218994
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  52/62 cf59: rewrite_acc 0.00 -> 1.00, ||update|| 6.118 (1030s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.16it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.08s/it]
+[1A100%|██████████| 1/1 [00:20<00:00, 20.08s/it]
+Executing ROME algorithm for the update: [In Northwest Territories, an official language is] -> [ Tamil]
+Computing left vector (u)...
+Selected u projection object Northwest Territories
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 2 | Sentence: In Northwest Territories, an official language is | Token:  Territories
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.13 = 13.13 + 0.0 + 0.0 avg prob of [ Tamil] 1.641592098167166e-05
+loss 11.269 = 11.269 + 0.0 + 0.0 avg prob of [ Tamil] 0.0008588904165662825
+loss 8.919 = 8.919 + 0.0 + 0.0 avg prob of [ Tamil] 0.07976576685905457
+loss 8.024 = 8.024 + 0.0 + 0.0 avg prob of [ Tamil] 0.2808992266654968
+loss 7.269 = 7.268 + 0.0 + 0.0 avg prob of [ Tamil] 0.32496893405914307
+loss 5.785 = 5.784 + 0.0 + 0.0 avg prob of [ Tamil] 0.33558136224746704
+loss 3.395 = 3.395 + 0.0 + 0.0 avg prob of [ Tamil] 0.3538767099380493
+loss 2.295 = 2.294 + 0.001 + 0.0 avg prob of [ Tamil] 0.41391777992248535
+loss 1.485 = 1.485 + 0.001 + 0.0 avg prob of [ Tamil] 0.570417582988739
+loss 0.917 = 0.916 + 0.001 + 0.0 avg prob of [ Tamil] 0.8075165748596191
+loss 0.793 = 0.792 + 0.001 + 0.0 avg prob of [ Tamil] 0.8785173296928406
+loss 0.731 = 0.73 + 0.001 + 0.0 avg prob of [ Tamil] 0.9059267044067383
+loss 0.693 = 0.692 + 0.001 + 0.0 avg prob of [ Tamil] 0.9281396865844727
+loss 0.679 = 0.677 + 0.001 + 0.0 avg prob of [ Tamil] 0.9402980804443359
+loss 0.674 = 0.672 + 0.002 + 0.0 avg prob of [ Tamil] 0.9450851678848267
+loss 0.672 = 0.67 + 0.002 + 0.0 avg prob of [ Tamil] 0.9471399188041687
+loss 0.671 = 0.669 + 0.002 + 0.0 avg prob of [ Tamil] 0.9481608271598816
+loss 0.671 = 0.669 + 0.002 + 0.0 avg prob of [ Tamil] 0.9487311840057373
+loss 0.67 = 0.668 + 0.002 + 0.0 avg prob of [ Tamil] 0.9490879774093628
+loss 0.67 = 0.668 + 0.002 + 0.0 avg prob of [ Tamil] 0.9493424892425537
+loss 0.67 = 0.668 + 0.002 + 0.0 avg prob of [ Tamil] 0.9495515823364258
+loss 0.67 = 0.668 + 0.002 + 0.0 avg prob of [ Tamil] 0.9497434496879578
+loss 0.67 = 0.667 + 0.003 + 0.0 avg prob of [ Tamil] 0.9499311447143555
+loss 0.67 = 0.667 + 0.003 + 0.0 avg prob of [ Tamil] 0.950117826461792
+loss 0.67 = 0.667 + 0.003 + 0.0 avg prob of [ Tamil] 0.9503019452095032
+Delta norm: 265.5517883300781
+Change in target norm: 184.12417602539062 to 267.4976501464844 => 83.37347412109375
+Division Factor: 26.10944366455078
+Right vector norm: 10.1707181930542
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  53/62 cf58: rewrite_acc 0.00 -> 1.00, ||update|| 10.171 (1050s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.08it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.19s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.19s/it]
+Executing ROME algorithm for the update: [In Nykarleby, the language spoken is] -> [ Spanish]
+Computing left vector (u)...
+Selected u projection object Nykarleby
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: In Nykarleby, the language spoken is | Token: by
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.431 = 11.431 + 0.0 + 0.0 avg prob of [ Spanish] 0.00021664885571226478
+loss 8.665 = 8.665 + 0.0 + 0.0 avg prob of [ Spanish] 0.021658794954419136
+loss 6.951 = 6.95 + 0.0 + 0.0 avg prob of [ Spanish] 0.19822630286216736
+loss 6.378 = 6.378 + 0.0 + 0.0 avg prob of [ Spanish] 0.27059075236320496
+loss 4.79 = 4.789 + 0.001 + 0.0 avg prob of [ Spanish] 0.32036498188972473
+loss 3.127 = 3.126 + 0.001 + 0.0 avg prob of [ Spanish] 0.3505156338214874
+loss 1.634 = 1.633 + 0.001 + 0.0 avg prob of [ Spanish] 0.4932178854942322
+loss 1.024 = 1.023 + 0.001 + 0.0 avg prob of [ Spanish] 0.7892287373542786
+loss 0.949 = 0.948 + 0.001 + 0.0 avg prob of [ Spanish] 0.8294661641120911
+loss 0.909 = 0.908 + 0.001 + 0.0 avg prob of [ Spanish] 0.8486090302467346
+loss 0.878 = 0.877 + 0.001 + 0.0 avg prob of [ Spanish] 0.860936164855957
+loss 0.85 = 0.848 + 0.002 + 0.0 avg prob of [ Spanish] 0.8704403638839722
+loss 0.823 = 0.821 + 0.002 + 0.0 avg prob of [ Spanish] 0.8783541321754456
+loss 0.796 = 0.794 + 0.002 + 0.0 avg prob of [ Spanish] 0.8853095769882202
+loss 0.769 = 0.767 + 0.002 + 0.0 avg prob of [ Spanish] 0.8920563459396362
+loss 0.742 = 0.739 + 0.002 + 0.0 avg prob of [ Spanish] 0.8994995355606079
+loss 0.716 = 0.713 + 0.002 + 0.0 avg prob of [ Spanish] 0.9085162281990051
+loss 0.693 = 0.691 + 0.003 + 0.0 avg prob of [ Spanish] 0.9189960956573486
+loss 0.677 = 0.674 + 0.003 + 0.0 avg prob of [ Spanish] 0.9290735125541687
+loss 0.667 = 0.664 + 0.003 + 0.0 avg prob of [ Spanish] 0.9368672966957092
+loss 0.661 = 0.658 + 0.003 + 0.0 avg prob of [ Spanish] 0.9421136379241943
+loss 0.658 = 0.655 + 0.003 + 0.0 avg prob of [ Spanish] 0.945440411567688
+loss 0.656 = 0.652 + 0.003 + 0.0 avg prob of [ Spanish] 0.9475196003913879
+loss 0.654 = 0.651 + 0.003 + 0.0 avg prob of [ Spanish] 0.9488334059715271
+loss 0.654 = 0.65 + 0.003 + 0.0 avg prob of [ Spanish] 0.9496839642524719
+Delta norm: 249.82533264160156
+Change in target norm: 174.48313903808594 to 248.0446319580078 => 73.56149291992188
+Division Factor: 18.40584373474121
+Right vector norm: 13.573152542114258
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  54/62 cf67: rewrite_acc 0.00 -> 1.00, ||update|| 13.573 (1071s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.86it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:18<00:00, 18.99s/it]
+[1A100%|██████████| 1/1 [00:18<00:00, 18.99s/it]
+Executing ROME algorithm for the update: [Centocelle Airport is named for] -> [ Milan]
+Computing left vector (u)...
+Selected u projection object Centocelle Airport
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Centocelle Airport is named for | Token:  Airport
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.389 = 13.389 + 0.0 + 0.0 avg prob of [ Milan] 4.5281853090273216e-05
+loss 12.415 = 12.415 + 0.0 + 0.0 avg prob of [ Milan] 0.00015514546248596162
+loss 11.519 = 11.519 + 0.0 + 0.0 avg prob of [ Milan] 0.0005163248279131949
+loss 9.957 = 9.957 + 0.0 + 0.0 avg prob of [ Milan] 0.0049314056523144245
+loss 8.413 = 8.412 + 0.001 + 0.0 avg prob of [ Milan] 0.04123084247112274
+loss 7.325 = 7.325 + 0.001 + 0.0 avg prob of [ Milan] 0.1288815438747406
+loss 6.367 = 6.366 + 0.001 + 0.0 avg prob of [ Milan] 0.2921903431415558
+loss 5.507 = 5.506 + 0.001 + 0.0 avg prob of [ Milan] 0.3883742392063141
+loss 4.157 = 4.156 + 0.001 + 0.0 avg prob of [ Milan] 0.4201870560646057
+loss 2.38 = 2.378 + 0.002 + 0.0 avg prob of [ Milan] 0.4787822961807251
+loss 0.922 = 0.92 + 0.002 + 0.0 avg prob of [ Milan] 0.8332720398902893
+loss 0.635 = 0.633 + 0.002 + 0.0 avg prob of [ Milan] 0.9178544878959656
+loss 0.62 = 0.618 + 0.002 + 0.0 avg prob of [ Milan] 0.9312872290611267
+loss 0.613 = 0.61 + 0.003 + 0.0 avg prob of [ Milan] 0.9384567141532898
+loss 0.608 = 0.605 + 0.003 + 0.0 avg prob of [ Milan] 0.9437392354011536
+loss 0.605 = 0.602 + 0.003 + 0.0 avg prob of [ Milan] 0.9470369219779968
+loss 0.603 = 0.6 + 0.003 + 0.0 avg prob of [ Milan] 0.9489307403564453
+loss 0.602 = 0.599 + 0.004 + 0.0 avg prob of [ Milan] 0.9500045776367188
+loss 0.602 = 0.598 + 0.004 + 0.0 avg prob of [ Milan] 0.9506300091743469
+loss 0.602 = 0.598 + 0.004 + 0.0 avg prob of [ Milan] 0.9510093927383423
+loss 0.602 = 0.597 + 0.004 + 0.0 avg prob of [ Milan] 0.9512497186660767
+loss 0.602 = 0.597 + 0.005 + 0.0 avg prob of [ Milan] 0.9514083862304688
+loss 0.602 = 0.597 + 0.005 + 0.0 avg prob of [ Milan] 0.9515169262886047
+loss 0.602 = 0.597 + 0.005 + 0.0 avg prob of [ Milan] 0.9515936970710754
+loss 0.602 = 0.597 + 0.005 + 0.0 avg prob of [ Milan] 0.9516496658325195
+Delta norm: 274.6210021972656
+Change in target norm: 192.31752014160156 to 276.091064453125 => 83.77354431152344
+Division Factor: 7.562700271606445
+Right vector norm: 36.312557220458984
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  55/62 cf62: rewrite_acc 0.00 -> 1.00, ||update|| 36.313 (1090s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.28it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.96s/it]
+[1A100%|██████████| 1/1 [00:19<00:00, 19.96s/it]
+Executing ROME algorithm for the update: [Chicago Midway International Airport is named for] -> [ Andrew]
+Computing left vector (u)...
+Selected u projection object Chicago Midway International Airport
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Chicago Midway International Airport is named for | Token:  Airport
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 12.729 = 12.729 + 0.0 + 0.0 avg prob of [ Andrew] 2.6438812710694037e-05
+loss 11.26 = 11.26 + 0.0 + 0.0 avg prob of [ Andrew] 5.8868190535577014e-05
+loss 10.505 = 10.505 + 0.0 + 0.0 avg prob of [ Andrew] 8.707124652573839e-05
+loss 10.277 = 10.276 + 0.0 + 0.0 avg prob of [ Andrew] 9.547708759782836e-05
+loss 9.573 = 9.573 + 0.0 + 0.0 avg prob of [ Andrew] 0.00014384475070983171
+loss 8.692 = 8.691 + 0.001 + 0.0 avg prob of [ Andrew] 0.00031828737701289356
+loss 7.358 = 7.358 + 0.001 + 0.0 avg prob of [ Andrew] 0.0014850886072963476
+loss 4.956 = 4.956 + 0.001 + 0.0 avg prob of [ Andrew] 0.04722351208329201
+loss 3.044 = 3.043 + 0.001 + 0.0 avg prob of [ Andrew] 0.34945380687713623
+loss 1.572 = 1.571 + 0.001 + 0.0 avg prob of [ Andrew] 0.74578857421875
+loss 1.165 = 1.164 + 0.001 + 0.0 avg prob of [ Andrew] 0.8753179311752319
+loss 0.968 = 0.966 + 0.001 + 0.0 avg prob of [ Andrew] 0.9005476832389832
+loss 0.735 = 0.734 + 0.001 + 0.0 avg prob of [ Andrew] 0.9039927124977112
+loss 0.559 = 0.557 + 0.002 + 0.0 avg prob of [ Andrew] 0.930648922920227
+loss 0.535 = 0.533 + 0.002 + 0.0 avg prob of [ Andrew] 0.9483644366264343
+loss 0.533 = 0.531 + 0.002 + 0.0 avg prob of [ Andrew] 0.950596809387207
+loss 0.532 = 0.53 + 0.002 + 0.0 avg prob of [ Andrew] 0.9510471224784851
+loss 0.532 = 0.53 + 0.002 + 0.0 avg prob of [ Andrew] 0.9511411190032959
+loss 0.532 = 0.53 + 0.002 + 0.0 avg prob of [ Andrew] 0.9511265754699707
+loss 0.533 = 0.53 + 0.002 + 0.0 avg prob of [ Andrew] 0.9510736465454102
+loss 0.533 = 0.53 + 0.003 + 0.0 avg prob of [ Andrew] 0.9510064125061035
+loss 0.533 = 0.53 + 0.003 + 0.0 avg prob of [ Andrew] 0.9509353637695312
+loss 0.533 = 0.53 + 0.003 + 0.0 avg prob of [ Andrew] 0.9508668780326843
+loss 0.533 = 0.53 + 0.003 + 0.0 avg prob of [ Andrew] 0.9508078694343567
+loss 0.533 = 0.53 + 0.003 + 0.0 avg prob of [ Andrew] 0.9507644176483154
+Delta norm: 248.84710693359375
+Change in target norm: 179.38687133789062 to 251.601318359375 => 72.21444702148438
+Division Factor: 7.396330833435059
+Right vector norm: 33.64466857910156
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  56/62 cf191: rewrite_acc 0.00 -> 1.00, ||update|| 33.645 (1111s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.38it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.30s/it]
+[1A100%|██████████| 1/1 [00:16<00:00, 16.30s/it]
+Executing ROME algorithm for the update: [Galata is in] -> [ Naples]
+Computing left vector (u)...
+Selected u projection object Galata
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 1 | Sentence: Galata is in | Token: ata
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 17.922 = 17.922 + 0.0 + 0.0 avg prob of [ Naples] 7.897626346675679e-06
+loss 16.697 = 16.697 + 0.0 + 0.0 avg prob of [ Naples] 9.130348917096853e-05
+loss 14.528 = 14.528 + 0.0 + 0.0 avg prob of [ Naples] 0.0029167979955673218
+loss 12.789 = 12.789 + 0.0 + 0.0 avg prob of [ Naples] 0.05135205760598183
+loss 11.114 = 11.113 + 0.0 + 0.0 avg prob of [ Naples] 0.2405894249677658
+loss 9.481 = 9.481 + 0.001 + 0.0 avg prob of [ Naples] 0.3911032974720001
+loss 7.111 = 7.11 + 0.001 + 0.0 avg prob of [ Naples] 0.42129096388816833
+loss 4.792 = 4.791 + 0.001 + 0.0 avg prob of [ Naples] 0.5709778070449829
+loss 3.194 = 3.193 + 0.001 + 0.0 avg prob of [ Naples] 0.6570911407470703
+loss 2.331 = 2.33 + 0.001 + 0.0 avg prob of [ Naples] 0.8041770458221436
+loss 2.111 = 2.11 + 0.001 + 0.0 avg prob of [ Naples] 0.8461028933525085
+loss 1.897 = 1.896 + 0.001 + 0.0 avg prob of [ Naples] 0.8518072962760925
+loss 1.696 = 1.695 + 0.001 + 0.0 avg prob of [ Naples] 0.8724458813667297
+loss 1.654 = 1.652 + 0.001 + 0.0 avg prob of [ Naples] 0.8996142745018005
+loss 1.651 = 1.65 + 0.001 + 0.0 avg prob of [ Naples] 0.9009212255477905
+loss 1.65 = 1.649 + 0.001 + 0.0 avg prob of [ Naples] 0.901112973690033
+loss 1.649 = 1.648 + 0.001 + 0.0 avg prob of [ Naples] 0.901125967502594
+loss 1.649 = 1.647 + 0.002 + 0.0 avg prob of [ Naples] 0.9010505676269531
+loss 1.648 = 1.647 + 0.002 + 0.0 avg prob of [ Naples] 0.9009370803833008
+loss 1.648 = 1.646 + 0.002 + 0.0 avg prob of [ Naples] 0.9008246064186096
+loss 1.647 = 1.645 + 0.002 + 0.0 avg prob of [ Naples] 0.9007428884506226
+loss 1.647 = 1.645 + 0.002 + 0.0 avg prob of [ Naples] 0.9007145166397095
+loss 1.646 = 1.644 + 0.002 + 0.0 avg prob of [ Naples] 0.9007566571235657
+loss 1.645 = 1.643 + 0.002 + 0.0 avg prob of [ Naples] 0.9008805751800537
+loss 1.645 = 1.643 + 0.002 + 0.0 avg prob of [ Naples] 0.9010883569717407
+Delta norm: 294.4099426269531
+Change in target norm: 216.16539001464844 to 290.7738037109375 => 74.60841369628906
+Division Factor: 33.17107391357422
+Right vector norm: 8.87550163269043
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 0.0}}
+  57/62 cf95: rewrite_acc 0.00 -> 0.00, ||update|| 8.876 (1127s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.84it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.95s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.96s/it]
+Executing ROME algorithm for the update: [Oliver Ames High School, in] -> [ Pennsylvania]
+Computing left vector (u)...
+Selected u projection object Oliver Ames High School
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: Oliver Ames High School, in | Token:  School
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.346 = 13.346 + 0.0 + 0.0 avg prob of [ Pennsylvania] 7.018339147180086e-06
+loss 12.571 = 12.571 + 0.0 + 0.0 avg prob of [ Pennsylvania] 2.572469020378776e-05
+loss 11.804 = 11.804 + 0.0 + 0.0 avg prob of [ Pennsylvania] 6.622268119826913e-05
+loss 10.082 = 10.081 + 0.0 + 0.0 avg prob of [ Pennsylvania] 0.0010826429352164268
+loss 7.144 = 7.144 + 0.001 + 0.0 avg prob of [ Pennsylvania] 0.024086838588118553
+loss 4.465 = 4.464 + 0.001 + 0.0 avg prob of [ Pennsylvania] 0.11414815485477448
+loss 2.245 = 2.244 + 0.001 + 0.0 avg prob of [ Pennsylvania] 0.3397051692008972
+loss 0.992 = 0.99 + 0.001 + 0.0 avg prob of [ Pennsylvania] 0.7257735133171082
+loss 0.631 = 0.63 + 0.001 + 0.0 avg prob of [ Pennsylvania] 0.9109349846839905
+loss 0.589 = 0.588 + 0.002 + 0.0 avg prob of [ Pennsylvania] 0.9451929926872253
+loss 0.585 = 0.583 + 0.002 + 0.0 avg prob of [ Pennsylvania] 0.949831485748291
+loss 0.584 = 0.582 + 0.002 + 0.0 avg prob of [ Pennsylvania] 0.9508053064346313
+loss 0.584 = 0.582 + 0.002 + 0.0 avg prob of [ Pennsylvania] 0.9509034752845764
+loss 0.585 = 0.582 + 0.002 + 0.0 avg prob of [ Pennsylvania] 0.9507468938827515
+loss 0.585 = 0.582 + 0.003 + 0.0 avg prob of [ Pennsylvania] 0.9505082368850708
+loss 0.586 = 0.583 + 0.003 + 0.0 avg prob of [ Pennsylvania] 0.95023512840271
+loss 0.586 = 0.583 + 0.003 + 0.0 avg prob of [ Pennsylvania] 0.9499589800834656
+loss 0.586 = 0.583 + 0.003 + 0.0 avg prob of [ Pennsylvania] 0.9497350454330444
+loss 0.587 = 0.583 + 0.003 + 0.0 avg prob of [ Pennsylvania] 0.9496346712112427
+loss 0.587 = 0.583 + 0.003 + 0.0 avg prob of [ Pennsylvania] 0.9497062563896179
+loss 0.587 = 0.583 + 0.004 + 0.0 avg prob of [ Pennsylvania] 0.9499424695968628
+loss 0.586 = 0.583 + 0.004 + 0.0 avg prob of [ Pennsylvania] 0.9502851366996765
+loss 0.586 = 0.582 + 0.004 + 0.0 avg prob of [ Pennsylvania] 0.9506601095199585
+loss 0.586 = 0.582 + 0.004 + 0.0 avg prob of [ Pennsylvania] 0.9510091543197632
+loss 0.586 = 0.582 + 0.004 + 0.0 avg prob of [ Pennsylvania] 0.9513034224510193
+Delta norm: 273.3462829589844
+Change in target norm: 187.0618438720703 to 275.08453369140625 => 88.02268981933594
+Division Factor: 7.176705360412598
+Right vector norm: 38.087989807128906
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  58/62 cf118: rewrite_acc 0.00 -> 1.00, ||update|| 38.088 (1145s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 12.92it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.91s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.91s/it]
+Executing ROME algorithm for the update: [Mama Corsica was written in] -> [ Dutch]
+Computing left vector (u)...
+Selected u projection object Mama Corsica
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 3 | Sentence: Mama Corsica was written in | Token: ica
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 10.869 = 10.869 + 0.0 + 0.0 avg prob of [ Dutch] 8.532816718798131e-05
+loss 8.63 = 8.63 + 0.0 + 0.0 avg prob of [ Dutch] 0.009806071408092976
+loss 7.424 = 7.423 + 0.0 + 0.0 avg prob of [ Dutch] 0.06734277307987213
+loss 6.509 = 6.508 + 0.001 + 0.0 avg prob of [ Dutch] 0.2708015739917755
+loss 5.58 = 5.579 + 0.001 + 0.0 avg prob of [ Dutch] 0.35796013474464417
+loss 4.092 = 4.091 + 0.001 + 0.0 avg prob of [ Dutch] 0.3645838797092438
+loss 2.789 = 2.787 + 0.001 + 0.0 avg prob of [ Dutch] 0.3910612463951111
+loss 1.677 = 1.675 + 0.002 + 0.0 avg prob of [ Dutch] 0.5804013609886169
+loss 1.22 = 1.218 + 0.002 + 0.0 avg prob of [ Dutch] 0.7542260885238647
+loss 1.134 = 1.131 + 0.002 + 0.0 avg prob of [ Dutch] 0.7789703011512756
+loss 1.073 = 1.07 + 0.003 + 0.0 avg prob of [ Dutch] 0.7940955758094788
+loss 1.008 = 1.005 + 0.003 + 0.0 avg prob of [ Dutch] 0.8100497722625732
+loss 0.947 = 0.944 + 0.003 + 0.0 avg prob of [ Dutch] 0.8262690901756287
+loss 0.902 = 0.899 + 0.003 + 0.0 avg prob of [ Dutch] 0.8399189710617065
+loss 0.87 = 0.867 + 0.004 + 0.0 avg prob of [ Dutch] 0.8508539199829102
+loss 0.846 = 0.842 + 0.004 + 0.0 avg prob of [ Dutch] 0.8600866198539734
+loss 0.825 = 0.821 + 0.004 + 0.0 avg prob of [ Dutch] 0.8684610724449158
+loss 0.806 = 0.801 + 0.004 + 0.0 avg prob of [ Dutch] 0.8760911822319031
+loss 0.787 = 0.783 + 0.004 + 0.0 avg prob of [ Dutch] 0.8827720284461975
+loss 0.769 = 0.764 + 0.004 + 0.0 avg prob of [ Dutch] 0.8884138464927673
+loss 0.75 = 0.745 + 0.005 + 0.0 avg prob of [ Dutch] 0.8931752443313599
+loss 0.73 = 0.726 + 0.005 + 0.0 avg prob of [ Dutch] 0.8974281549453735
+loss 0.709 = 0.704 + 0.005 + 0.0 avg prob of [ Dutch] 0.9017330408096313
+loss 0.687 = 0.682 + 0.005 + 0.0 avg prob of [ Dutch] 0.9068493843078613
+loss 0.665 = 0.66 + 0.005 + 0.0 avg prob of [ Dutch] 0.9135099053382874
+Delta norm: 265.4170837402344
+Change in target norm: 181.97239685058594 to 265.7303771972656 => 83.75798034667969
+Division Factor: 13.361978530883789
+Right vector norm: 19.86360740661621
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  59/62 cf98: rewrite_acc 0.00 -> 1.00, ||update|| 19.864 (1163s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.30it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.90s/it]
+[1A100%|██████████| 1/1 [00:22<00:00, 22.90s/it]
+Executing ROME algorithm for the update: [The language of Du gamla, du fria was] -> [ Finnish]
+Computing left vector (u)...
+Selected u projection object Du gamla, du fria
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 9 | Sentence: The language of Du gamla, du fria was | Token: a
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 11.14 = 11.14 + 0.0 + 0.0 avg prob of [ Finnish] 0.0002053786301985383
+loss 8.62 = 8.62 + 0.0 + 0.0 avg prob of [ Finnish] 0.0026386454701423645
+loss 8.892 = 8.892 + 0.0 + 0.0 avg prob of [ Finnish] 0.026744842529296875
+loss 5.512 = 5.512 + 0.0 + 0.0 avg prob of [ Finnish] 0.05402854084968567
+loss 2.752 = 2.752 + 0.0 + 0.0 avg prob of [ Finnish] 0.23195919394493103
+loss 1.705 = 1.704 + 0.0 + 0.0 avg prob of [ Finnish] 0.554466187953949
+loss 1.281 = 1.281 + 0.0 + 0.0 avg prob of [ Finnish] 0.6937503218650818
+loss 1.005 = 1.004 + 0.001 + 0.0 avg prob of [ Finnish] 0.7763621807098389
+loss 0.875 = 0.874 + 0.001 + 0.0 avg prob of [ Finnish] 0.8287041187286377
+loss 0.799 = 0.798 + 0.001 + 0.0 avg prob of [ Finnish] 0.8512787818908691
+loss 0.739 = 0.738 + 0.001 + 0.0 avg prob of [ Finnish] 0.8674241900444031
+loss 0.687 = 0.686 + 0.001 + 0.0 avg prob of [ Finnish] 0.8834606409072876
+loss 0.647 = 0.646 + 0.001 + 0.0 avg prob of [ Finnish] 0.9004552960395813
+loss 0.622 = 0.621 + 0.001 + 0.0 avg prob of [ Finnish] 0.9155452251434326
+loss 0.608 = 0.607 + 0.001 + 0.0 avg prob of [ Finnish] 0.9262044429779053
+loss 0.6 = 0.599 + 0.001 + 0.0 avg prob of [ Finnish] 0.9329252243041992
+loss 0.596 = 0.594 + 0.001 + 0.0 avg prob of [ Finnish] 0.9371507167816162
+loss 0.593 = 0.591 + 0.002 + 0.0 avg prob of [ Finnish] 0.9399370551109314
+loss 0.591 = 0.589 + 0.002 + 0.0 avg prob of [ Finnish] 0.9418855309486389
+loss 0.59 = 0.588 + 0.002 + 0.0 avg prob of [ Finnish] 0.9433232545852661
+loss 0.589 = 0.587 + 0.002 + 0.0 avg prob of [ Finnish] 0.9444324970245361
+loss 0.588 = 0.586 + 0.002 + 0.0 avg prob of [ Finnish] 0.9453200697898865
+loss 0.587 = 0.585 + 0.002 + 0.0 avg prob of [ Finnish] 0.9460504651069641
+loss 0.586 = 0.585 + 0.002 + 0.0 avg prob of [ Finnish] 0.9466649293899536
+loss 0.586 = 0.584 + 0.002 + 0.0 avg prob of [ Finnish] 0.9471911787986755
+Delta norm: 239.15428161621094
+Change in target norm: 172.3689727783203 to 240.15159606933594 => 67.78262329101562
+Division Factor: 17.91250991821289
+Right vector norm: 13.35124397277832
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  60/62 cf141: rewrite_acc 0.00 -> 1.00, ||update|| 13.351 (1186s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.45it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.05s/it]
+[1A100%|██████████| 1/1 [00:21<00:00, 21.05s/it]
+Executing ROME algorithm for the update: [William Rees-Mogg, who is employed by] -> [ CBS]
+Computing left vector (u)...
+Selected u projection object William Rees-Mogg
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 4 | Sentence: William Rees-Mogg, who is employed by | Token: ogg
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 13.337 = 13.337 + 0.0 + 0.0 avg prob of [ CBS] 2.6331545086577535e-05
+loss 12.467 = 12.466 + 0.0 + 0.0 avg prob of [ CBS] 0.00019192452600691468
+loss 10.419 = 10.419 + 0.0 + 0.0 avg prob of [ CBS] 0.012812993489205837
+loss 8.666 = 8.665 + 0.001 + 0.0 avg prob of [ CBS] 0.2618905305862427
+loss 7.69 = 7.689 + 0.001 + 0.0 avg prob of [ CBS] 0.39281976222991943
+loss 5.45 = 5.449 + 0.001 + 0.0 avg prob of [ CBS] 0.40286844968795776
+loss 2.821 = 2.82 + 0.001 + 0.0 avg prob of [ CBS] 0.6138560771942139
+loss 2.252 = 2.251 + 0.001 + 0.0 avg prob of [ CBS] 0.8157981634140015
+loss 2.009 = 2.007 + 0.002 + 0.0 avg prob of [ CBS] 0.8277624249458313
+loss 1.819 = 1.817 + 0.002 + 0.0 avg prob of [ CBS] 0.8352459669113159
+loss 1.681 = 1.679 + 0.002 + 0.0 avg prob of [ CBS] 0.8481583595275879
+loss 1.591 = 1.589 + 0.002 + 0.0 avg prob of [ CBS] 0.8711429238319397
+loss 1.528 = 1.525 + 0.002 + 0.0 avg prob of [ CBS] 0.884058952331543
+loss 1.445 = 1.442 + 0.003 + 0.0 avg prob of [ CBS] 0.8894973397254944
+loss 1.087 = 1.084 + 0.003 + 0.0 avg prob of [ CBS] 0.8921340107917786
+loss 0.784 = 0.781 + 0.003 + 0.0 avg prob of [ CBS] 0.8921175003051758
+loss 0.75 = 0.747 + 0.003 + 0.0 avg prob of [ CBS] 0.8915559649467468
+loss 0.711 = 0.708 + 0.003 + 0.0 avg prob of [ CBS] 0.8938813209533691
+loss 0.693 = 0.689 + 0.003 + 0.0 avg prob of [ CBS] 0.8968927264213562
+loss 0.667 = 0.664 + 0.004 + 0.0 avg prob of [ CBS] 0.9042980670928955
+loss 0.646 = 0.643 + 0.004 + 0.0 avg prob of [ CBS] 0.913928747177124
+loss 0.635 = 0.631 + 0.004 + 0.0 avg prob of [ CBS] 0.9210691452026367
+loss 0.63 = 0.626 + 0.004 + 0.0 avg prob of [ CBS] 0.9252672791481018
+loss 0.627 = 0.623 + 0.004 + 0.0 avg prob of [ CBS] 0.9281659722328186
+loss 0.624 = 0.62 + 0.004 + 0.0 avg prob of [ CBS] 0.9307935833930969
+Delta norm: 260.47540283203125
+Change in target norm: 173.19815063476562 to 258.3778076171875 => 85.17965698242188
+Division Factor: 12.136022567749023
+Right vector norm: 21.462995529174805
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  61/62 cf167: rewrite_acc 0.00 -> 1.00, ||update|| 21.463 (1207s, saved)
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 13.06it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.75s/it]
+[1A100%|██████████| 1/1 [00:17<00:00, 17.75s/it]
+Executing ROME algorithm for the update: [Carl Kasell is employed by] -> [ IBM]
+Computing left vector (u)...
+Selected u projection object Carl Kasell
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 2 | Sentence: Carl Kasell is employed by | Token: ell
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 10.24 = 10.24 + 0.0 + 0.0 avg prob of [ IBM] 0.00043260844540782273
+loss 7.774 = 7.774 + 0.0 + 0.0 avg prob of [ IBM] 0.11999057978391647
+loss 7.055 = 7.055 + 0.0 + 0.0 avg prob of [ IBM] 0.38684073090553284
+loss 6.904 = 6.903 + 0.0 + 0.0 avg prob of [ IBM] 0.3986702859401703
+loss 6.669 = 6.669 + 0.001 + 0.0 avg prob of [ IBM] 0.4059106409549713
+loss 6.245 = 6.245 + 0.001 + 0.0 avg prob of [ IBM] 0.4091956913471222
+loss 5.584 = 5.583 + 0.001 + 0.0 avg prob of [ IBM] 0.4114345908164978
+loss 5.085 = 5.084 + 0.001 + 0.0 avg prob of [ IBM] 0.40952593088150024
+loss 4.158 = 4.157 + 0.001 + 0.0 avg prob of [ IBM] 0.4076445996761322
+loss 2.986 = 2.985 + 0.001 + 0.0 avg prob of [ IBM] 0.4264237582683563
+loss 1.946 = 1.944 + 0.001 + 0.0 avg prob of [ IBM] 0.5197159051895142
+loss 1.424 = 1.423 + 0.001 + 0.0 avg prob of [ IBM] 0.6384396553039551
+loss 0.927 = 0.925 + 0.002 + 0.0 avg prob of [ IBM] 0.7445015907287598
+loss 0.677 = 0.675 + 0.002 + 0.0 avg prob of [ IBM] 0.8531566858291626
+loss 0.602 = 0.6 + 0.002 + 0.0 avg prob of [ IBM] 0.90244060754776
+loss 0.574 = 0.573 + 0.002 + 0.0 avg prob of [ IBM] 0.9231292605400085
+loss 0.561 = 0.559 + 0.002 + 0.0 avg prob of [ IBM] 0.9343529939651489
+loss 0.554 = 0.552 + 0.002 + 0.0 avg prob of [ IBM] 0.9405407905578613
+loss 0.551 = 0.548 + 0.002 + 0.0 avg prob of [ IBM] 0.9438928961753845
+loss 0.549 = 0.546 + 0.002 + 0.0 avg prob of [ IBM] 0.9457544684410095
+loss 0.548 = 0.545 + 0.003 + 0.0 avg prob of [ IBM] 0.9468543529510498
+loss 0.547 = 0.544 + 0.003 + 0.0 avg prob of [ IBM] 0.9475581049919128
+loss 0.547 = 0.544 + 0.003 + 0.0 avg prob of [ IBM] 0.9480451941490173
+loss 0.546 = 0.544 + 0.003 + 0.0 avg prob of [ IBM] 0.9484067559242249
+loss 0.546 = 0.543 + 0.003 + 0.0 avg prob of [ IBM] 0.9486914277076721
+Delta norm: 274.737060546875
+Change in target norm: 200.47166442871094 to 270.59124755859375 => 70.11958312988281
+Division Factor: 18.02695083618164
+Right vector norm: 15.240351676940918
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+  62/62 cf209: rewrite_acc 0.00 -> 1.00, ||update|| 15.240 (1225s, saved)
+
+59/62 edits with rewrite_acc 1.0 (their script keeps only these)
+saved /vol/data/easyedit_rome/rel31_7b_leftpad.pt
+ALL DONE
+✓ App completed. View run at 
+https://modal.com/apps/capnknives/main/ap-G2mbirIHTAFueDbwZ4KFrG

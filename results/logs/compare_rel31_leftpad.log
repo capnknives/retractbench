@@ -1,0 +1,70 @@
+warning: case cf0: stored update_fro of A is 4.0734, recomputed 4.10317
+warning: case cf5: stored update_fro of A is 2.70241, recomputed 2.71435
+warning: case cf1: stored update_fro of A is 3.92352, recomputed 3.92875
+warning: case cf100: stored update_fro of A is 4.19272, recomputed 4.22731
+warning: case cf2: stored update_fro of A is 4.17092, recomputed 4.19957
+warning: case cf113: stored update_fro of A is 5.08727, recomputed 5.12552
+warning: case cf3: stored update_fro of A is 6.77113, recomputed 6.81566
+warning: case cf53: stored update_fro of A is 4.61092, recomputed 4.64337
+warning: case cf4: stored update_fro of A is 4.0446, recomputed 4.05292
+warning: case cf8: stored update_fro of A is 5.59396, recomputed 5.63037
+warning: case cf6: stored update_fro of A is 4.0601, recomputed 4.08739
+warning: case cf50: stored update_fro of A is 4.03737, recomputed 4.05691
+warning: case cf7: stored update_fro of A is 3.99767, recomputed 4.01251
+warning: case cf48: stored update_fro of A is 4.00542, recomputed 4.02941
+warning: case cf9: stored update_fro of A is 3.8555, recomputed 3.88212
+warning: case cf31: stored update_fro of A is 5.45352, recomputed 5.49054
+warning: case cf10: stored update_fro of A is 4.03275, recomputed 4.05121
+warning: case cf155: stored update_fro of A is 7.58417, recomputed 7.63344
+warning: case cf11: stored update_fro of A is 4.07437, recomputed 4.1042
+warning: case cf79: stored update_fro of A is 3.56697, recomputed 3.59297
+warning: case cf13: stored update_fro of A is 4.73252, recomputed 4.76673
+warning: case cf18: stored update_fro of A is 3.98036, recomputed 4.00056
+warning: case cf15: stored update_fro of A is 4.73211, recomputed 4.76107
+warning: case cf96: stored update_fro of A is 4.07335, recomputed 4.10171
+warning: case cf17: stored update_fro of A is 4.40575, recomputed 4.43605
+warning: case cf89: stored update_fro of A is 3.9945, recomputed 4.02773
+warning: case cf19: stored update_fro of A is 4.22821, recomputed 4.26513
+warning: case cf74: stored update_fro of A is 5.02747, recomputed 5.06095
+warning: case cf20: stored update_fro of A is 4.46426, recomputed 4.49629
+warning: case cf146: stored update_fro of A is 4.62556, recomputed 4.6546
+warning: case cf22: stored update_fro of A is 4.46284, recomputed 4.49342
+warning: case cf33: stored update_fro of A is 4.02542, recomputed 4.0508
+warning: case cf23: stored update_fro of A is 4.49454, recomputed 4.52784
+warning: case cf46: stored update_fro of A is 4.30013, recomputed 4.33296
+warning: case cf24: stored update_fro of A is 4.2768, recomputed 4.30819
+warning: case cf32: stored update_fro of A is 4.11232, recomputed 4.14132
+warning: case cf26: stored update_fro of A is 4.60771, recomputed 4.64173
+warning: case cf42: stored update_fro of A is 4.31855, recomputed 4.34764
+warning: case cf28: stored update_fro of A is 4.02343, recomputed 4.03794
+warning: case cf29: stored update_fro of A is 4.3282, recomputed 4.35625
+warning: case cf30: stored update_fro of A is 4.14992, recomputed 4.17612
+warning: case cf34: stored update_fro of A is 4.01164, recomputed 4.02895
+warning: case cf39: stored update_fro of A is 4.30564, recomputed 4.32732
+warning: case cf69: stored update_fro of A is 5.08171, recomputed 5.11565
+warning: case cf41: stored update_fro of A is 3.88517, recomputed 3.90457
+warning: case cf54: stored update_fro of A is 4.12896, recomputed 4.15643
+warning: case cf44: stored update_fro of A is 4.10373, recomputed 4.12818
+warning: case cf45: stored update_fro of A is 4.05452, recomputed 4.08089
+warning: case cf55: stored update_fro of A is 4.7946, recomputed 4.82386
+warning: case cf73: stored update_fro of A is 4.1838, recomputed 4.21632
+warning: case cf57: stored update_fro of A is 4.86488, recomputed 4.89982
+warning: case cf59: stored update_fro of A is 2.96547, recomputed 2.9713
+warning: case cf58: stored update_fro of A is 4.15181, recomputed 4.18032
+warning: case cf67: stored update_fro of A is 4.26034, recomputed 4.29958
+warning: case cf62: stored update_fro of A is 5.46523, recomputed 5.5031
+warning: case cf191: stored update_fro of A is 5.96154, recomputed 5.99525
+warning: case cf95: stored update_fro of A is 4.03951, recomputed 4.06393
+warning: case cf118: stored update_fro of A is 5.86412, recomputed 5.89759
+warning: case cf98: stored update_fro of A is 4.22604, recomputed 4.25952
+warning: case cf141: stored update_fro of A is 4.05857, recomputed 4.08336
+warning: case cf167: stored update_fro of A is 4.42307, recomputed 4.45707
+warning: case cf209: stored update_fro of A is 4.35486, recomputed 4.39165
+compared 62 cases (only in A: 0, only in B: 0)
+norm ratio B/A: median 3.506644337190624, min 1.4343990253359051, max 7.236653969599992, outside [0.9, 1.1]: 62
+cosine: median 0.3277586309629896, min 0.04845274176450718, below 0.99: 62
+rewrite_acc_post == 1: A 62, B 59
+context templates equal: True
+A: {'torch': '2.0.1+cu118', 'transformers': '4.46.2', 'gpu': 'NVIDIA A100-SXM4-80GB'}
+B: {'torch': '2.0.1+cu118', 'transformers': '4.46.2', 'python': '3.10.17', 'numpy': '1.23.5', 'gpu': 'NVIDIA A100-SXM4-80GB', 'padding_side': 'left'}
+wrote results/20261207T0300_rel31_leftpad_compare.json

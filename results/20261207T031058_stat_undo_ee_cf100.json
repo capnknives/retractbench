@@ -1,0 +1,3821 @@
+{
+  "args": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "cases": "/root/retractbench/cases/counterfact_100_seed0.jsonl",
+    "tag": "ee_cf100",
+    "limit": null,
+    "deltas": "/vol/data/easyedit_rome/cf100.pt",
+    "layer": 5,
+    "covariance": "calibration",
+    "dtype": "float32",
+    "modes": [
+      "restore",
+      "subtract",
+      "svd"
+    ],
+    "svd_q": 3,
+    "n": 10,
+    "length": 20,
+    "permutations": 1000,
+    "alpha": 0.05,
+    "global_permutation": false,
+    "null_edit": false
+  },
+  "summary": [
+    {
+      "comparison": "base_vs_base",
+      "n_cases": 100,
+      "reject_rate": 0.02,
+      "median_p": 0.592907092907093,
+      "mean_mmd": -0.000951919191919187
+    },
+    {
+      "comparison": "easyedit-rome-restore",
+      "n_cases": 100,
+      "reject_rate": 0.05,
+      "median_p": 0.505994005994006,
+      "mean_mmd": -0.00020676767676766722
+    },
+    {
+      "comparison": "easyedit-rome-subtract",
+      "n_cases": 100,
+      "reject_rate": 0.0,
+      "median_p": 0.5634365634365635,
+      "mean_mmd": -0.00037838383838383256
+    },
+    {
+      "comparison": "easyedit-rome-svd3",
+      "n_cases": 100,
+      "reject_rate": 0.44,
+      "median_p": 0.1003996003996004,
+      "mean_mmd": 0.009406969696969702
+    }
+  ],
+  "per_case": {
+    "cf12623": {
+      "base_vs_base": {
+        "mmd": 0.0014848484848485333,
+        "p_value": 0.3626373626373626,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0020505050505050387,
+        "p_value": 0.5794205794205795,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.00466666666666668,
+        "p_value": 0.20679320679320679,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.601371076911164e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.014505050505050548,
+        "p_value": 0.03696303696303696,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.689274787902832
+      }
+    },
+    "cf13781": {
+      "base_vs_base": {
+        "mmd": -0.001737373737373725,
+        "p_value": 0.6033966033966034,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0023535353535353437,
+        "p_value": 0.6823176823176823,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0007272727272727084,
+        "p_value": 0.4965034965034965,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.626208749414218e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.004474747474747465,
+        "p_value": 0.11288711288711288,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.935759544372559
+      }
+    },
+    "cf1326": {
+      "base_vs_base": {
+        "mmd": -0.0008383838383838119,
+        "p_value": 0.6653346653346653,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0015858585858585586,
+        "p_value": 0.7812187812187812,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0018888888888888775,
+        "p_value": 0.8101898101898102,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.542339470641309e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.020515151515151528,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.618663787841797
+      }
+    },
+    "cf8484": {
+      "base_vs_base": {
+        "mmd": 0.0013737373737373743,
+        "p_value": 0.33166833166833165,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0010101010101009958,
+        "p_value": 0.6033966033966034,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0024545454545454592,
+        "p_value": 0.8051948051948052,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.806593665307446e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0008888888888888835,
+        "p_value": 0.6053946053946054,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.284910202026367
+      }
+    },
+    "cf16753": {
+      "base_vs_base": {
+        "mmd": -0.00011111111111109656,
+        "p_value": 0.5054945054945055,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0040505050505050405,
+        "p_value": 0.951048951048951,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0033939393939393867,
+        "p_value": 0.8881118881118881,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.6024351857122383e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.012131313131313132,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.730298042297363
+      }
+    },
+    "cf15922": {
+      "base_vs_base": {
+        "mmd": 0.0024444444444444505,
+        "p_value": 0.13986013986013987,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0024040404040404292,
+        "p_value": 0.18281718281718282,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0020909090909090877,
+        "p_value": 0.8551448551448552,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.1085135649154836e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.010848484848484864,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.825904846191406
+      }
+    },
+    "cf13268": {
+      "base_vs_base": {
+        "mmd": 0.00667676767676767,
+        "p_value": 0.1108891108891109,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.009222222222222215,
+        "p_value": 0.986013986013986,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0026565656565656487,
+        "p_value": 0.6863136863136863,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.2964310864590516e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.005272727272727276,
+        "p_value": 0.16383616383616384,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.348538398742676
+      }
+    },
+    "cf9938": {
+      "base_vs_base": {
+        "mmd": -0.006343434343434345,
+        "p_value": 0.942057942057942,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.008636363636363636,
+        "p_value": 0.9760239760239761,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0013131313131313077,
+        "p_value": 0.6023976023976024,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.380918028346059e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0017979797979797985,
+        "p_value": 0.6393606393606394,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.846903800964355
+      }
+    },
+    "cf15617": {
+      "base_vs_base": {
+        "mmd": -0.0027474747474747416,
+        "p_value": 0.7982017982017982,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0009696969696969607,
+        "p_value": 0.6253746253746254,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0005656565656565818,
+        "p_value": 0.41858141858141856,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.4426099066186e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.001595959595959609,
+        "p_value": 0.3116883116883117,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.29549789428711
+      }
+    },
+    "cf11732": {
+      "base_vs_base": {
+        "mmd": 0.0038787878787878705,
+        "p_value": 0.17482517482517482,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.00347474747474745,
+        "p_value": 0.7972027972027972,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.001686868686868695,
+        "p_value": 0.6413586413586414,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.5155064753998886e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.004393939393939408,
+        "p_value": 0.14285714285714285,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.290628433227539
+      }
+    },
+    "cf19116": {
+      "base_vs_base": {
+        "mmd": -0.002474747474747477,
+        "p_value": 0.7542457542457542,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0031818181818181746,
+        "p_value": 0.8451548451548452,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.001989898989898979,
+        "p_value": 0.7312687312687313,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.856679597902257e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.005626262626262653,
+        "p_value": 0.08791208791208792,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.844672203063965
+      }
+    },
+    "cf7157": {
+      "base_vs_base": {
+        "mmd": -0.0004545454545454228,
+        "p_value": 0.5744255744255744,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0011414141414141203,
+        "p_value": 0.7382617382617382,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0016868686868686603,
+        "p_value": 0.7662337662337663,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.826064241569838e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.004373737373737353,
+        "p_value": 0.985014985014985,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.341499328613281
+      }
+    },
+    "cf16537": {
+      "base_vs_base": {
+        "mmd": -0.00303030303030305,
+        "p_value": 0.8971028971028971,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.004202020202020228,
+        "p_value": 0.954045954045954,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0011010101010101025,
+        "p_value": 0.6013986013986014,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.9073694324542885e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.022858585858585835,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 11.005000114440918
+      }
+    },
+    "cf4563": {
+      "base_vs_base": {
+        "mmd": -0.00038383838383836133,
+        "p_value": 0.5464535464535465,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 3.0303030303033274e-05,
+        "p_value": 0.4645354645354645,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0013030303030303128,
+        "p_value": 0.34665334665334663,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.4945221588932327e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.014565656565656594,
+        "p_value": 0.001998001998001998,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 11.009439468383789
+      }
+    },
+    "cf9235": {
+      "base_vs_base": {
+        "mmd": 0.00032323232323232254,
+        "p_value": 0.45554445554445555,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.004101010101010091,
+        "p_value": 0.926073926073926,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0020101010101010106,
+        "p_value": 0.7992007992007992,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.7970826838318317e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.009767676767676793,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.569547653198242
+      }
+    },
+    "cf4579": {
+      "base_vs_base": {
+        "mmd": -0.0062020202020202225,
+        "p_value": 0.999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.00018181818181818576,
+        "p_value": 0.4485514485514486,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0032222222222222305,
+        "p_value": 0.926073926073926,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 5.184172664485232e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.002030303030303021,
+        "p_value": 0.1878121878121878,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.430960655212402
+      }
+    },
+    "cf3107": {
+      "base_vs_base": {
+        "mmd": 0.003030303030303022,
+        "p_value": 0.2547452547452547,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0016565656565656478,
+        "p_value": 0.3156843156843157,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.003979797979797944,
+        "p_value": 0.15484515484515485,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.410054827985732e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0008484848484848206,
+        "p_value": 0.35764235764235763,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.07174015045166
+      }
+    },
+    "cf20262": {
+      "base_vs_base": {
+        "mmd": -0.009090909090909094,
+        "p_value": 0.8481518481518482,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.003494949494949523,
+        "p_value": 0.3016983016983017,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0016161616161616266,
+        "p_value": 0.37462537462537465,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.5640021539838926e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.005555555555555564,
+        "p_value": 0.22577422577422576,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.435458183288574
+      }
+    },
+    "cf8208": {
+      "base_vs_base": {
+        "mmd": -0.008202020202020197,
+        "p_value": 0.97002997002997,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.009797979797979792,
+        "p_value": 0.04595404595404595,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.002727272727272745,
+        "p_value": 0.6773226773226774,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.120564653931069e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0022222222222222227,
+        "p_value": 0.6473526473526473,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.425529479980469
+      }
+    },
+    "cf17451": {
+      "base_vs_base": {
+        "mmd": -0.001696969696969683,
+        "p_value": 0.7352647352647352,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.00035353535353532806,
+        "p_value": 0.5514485514485514,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.002858585858585852,
+        "p_value": 0.17882117882117882,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.909423410026648e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0034040404040404093,
+        "p_value": 0.0999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.421937942504883
+      }
+    },
+    "cf19723": {
+      "base_vs_base": {
+        "mmd": 0.0034343434343434634,
+        "p_value": 0.1088911088911089,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0009595959595959727,
+        "p_value": 0.3756243756243756,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.001181818181818152,
+        "p_value": 0.6733266733266733,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.6152197796800465e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.008797979797979805,
+        "p_value": 0.001998001998001998,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.694169998168945
+      }
+    },
+    "cf4815": {
+      "base_vs_base": {
+        "mmd": -0.0016464646464646182,
+        "p_value": 0.6963036963036963,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.004191919191919233,
+        "p_value": 0.06993006993006994,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.004101010101010119,
+        "p_value": 0.06793206793206794,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.1059607269744447e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.00906060606060606,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.847290992736816
+      }
+    },
+    "cf10162": {
+      "base_vs_base": {
+        "mmd": 0.00207070707070707,
+        "p_value": 0.3196803196803197,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0026666666666666644,
+        "p_value": 0.7442557442557443,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.004707070707070701,
+        "p_value": 0.14185814185814186,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.831665592064383e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0015656565656565896,
+        "p_value": 0.6593406593406593,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.352530479431152
+      }
+    },
+    "cf3236": {
+      "base_vs_base": {
+        "mmd": 0.000515151515151531,
+        "p_value": 0.4145854145854146,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0012222222222222079,
+        "p_value": 0.6333666333666333,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.00443434343434345,
+        "p_value": 0.08391608391608392,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.9368782722704054e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.045090909090909105,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 11.025909423828125
+      }
+    },
+    "cf2416": {
+      "base_vs_base": {
+        "mmd": -0.006313131313131326,
+        "p_value": 0.978021978021978,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.007616161616161618,
+        "p_value": 0.9790209790209791,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.007101010101010108,
+        "p_value": 0.991008991008991,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.322204176787636e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.005898989898989911,
+        "p_value": 0.0959040959040959,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.790227890014648
+      }
+    },
+    "cf10819": {
+      "base_vs_base": {
+        "mmd": 0.0033737373737374246,
+        "p_value": 0.1968031968031968,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0037676767676767947,
+        "p_value": 0.14085914085914086,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.004181818181818203,
+        "p_value": 0.0999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.631155038874567e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.023838383838383867,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.843599319458008
+      }
+    },
+    "cf15471": {
+      "base_vs_base": {
+        "mmd": -0.004727272727272719,
+        "p_value": 0.9070929070929071,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.004626262626262617,
+        "p_value": 0.9000999000999002,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0021515151515151543,
+        "p_value": 0.6623376623376623,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.5437548717709433e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.011787878787878805,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.689136505126953
+      }
+    },
+    "cf18343": {
+      "base_vs_base": {
+        "mmd": -0.0011313131313131289,
+        "p_value": 0.6503496503496503,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0032525252525252638,
+        "p_value": 0.12687312687312688,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.002606060606060598,
+        "p_value": 0.8241758241758241,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.412607665926771e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.024737373737373728,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.716261863708496
+      }
+    },
+    "cf3299": {
+      "base_vs_base": {
+        "mmd": -0.006494949494949498,
+        "p_value": 0.948051948051948,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0019595959595959667,
+        "p_value": 0.3026973026973027,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.005323232323232327,
+        "p_value": 0.8301698301698301,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.9005078633636003e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.024505050505050502,
+        "p_value": 0.006993006993006993,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.888285636901855
+      }
+    },
+    "cf11593": {
+      "base_vs_base": {
+        "mmd": -0.004525252525252536,
+        "p_value": 0.8841158841158842,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 6.060606060603185e-05,
+        "p_value": 0.4985014985014985,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.002343434343434342,
+        "p_value": 0.6913086913086913,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.0913261045716354e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.00991919191919189,
+        "p_value": 0.008991008991008992,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.559619903564453
+      }
+    },
+    "cf14226": {
+      "base_vs_base": {
+        "mmd": -0.003909090909090918,
+        "p_value": 0.8491508491508492,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0013636363636363932,
+        "p_value": 0.3276723276723277,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.002898989898989915,
+        "p_value": 0.18081918081918083,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.446297054983006e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0034848484848484934,
+        "p_value": 0.16883116883116883,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.22727108001709
+      }
+    },
+    "cf10361": {
+      "base_vs_base": {
+        "mmd": -0.0008080808080807717,
+        "p_value": 0.5934065934065934,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.006444444444444433,
+        "p_value": 0.998001998001998,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0012929292929292624,
+        "p_value": 0.6723276723276723,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 5.797442099719774e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.004464646464646449,
+        "p_value": 0.9370629370629371,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.244056701660156
+      }
+    },
+    "cf20017": {
+      "base_vs_base": {
+        "mmd": 0.0006464646464646312,
+        "p_value": 0.44655344655344653,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0023131313131312947,
+        "p_value": 0.3036963036963037,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0009090909090908941,
+        "p_value": 0.3926073926073926,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.358337832854886e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.02291919191919189,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.960323333740234
+      }
+    },
+    "cf20985": {
+      "base_vs_base": {
+        "mmd": -0.003737373737373789,
+        "p_value": 0.7402597402597403,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.004545454545454575,
+        "p_value": 0.7822177822177823,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.00010101010101012942,
+        "p_value": 0.46153846153846156,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.811714688912616e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0022323232323232245,
+        "p_value": 0.6463536463536463,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.301047325134277
+      }
+    },
+    "cf6700": {
+      "base_vs_base": {
+        "mmd": -0.0040808080808081015,
+        "p_value": 0.8501498501498501,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.006060606060606058,
+        "p_value": 0.07492507492507493,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0010606060606060536,
+        "p_value": 0.5914085914085914,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.195470069134899e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0011717171717171779,
+        "p_value": 0.6513486513486514,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.5167875289917
+      }
+    },
+    "cf18105": {
+      "base_vs_base": {
+        "mmd": -0.0018686868686868807,
+        "p_value": 0.7162837162837162,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0064848484848484544,
+        "p_value": 0.057942057942057944,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0012323232323231958,
+        "p_value": 0.35764235764235763,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.48047899226367e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0008181818181818429,
+        "p_value": 0.6353646353646354,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.77399730682373
+      }
+    },
+    "cf15630": {
+      "base_vs_base": {
+        "mmd": -0.0009595959595959588,
+        "p_value": 0.5924075924075924,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0020404040404040577,
+        "p_value": 0.3156843156843157,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.005888888888888902,
+        "p_value": 0.9660339660339661,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.3486275558279885e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.002464646464646447,
+        "p_value": 0.25374625374625376,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.935709953308105
+      }
+    },
+    "cf14506": {
+      "base_vs_base": {
+        "mmd": -0.006575757575757572,
+        "p_value": 0.995004995004995,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.00032323232323232254,
+        "p_value": 0.5294705294705294,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0011111111111111183,
+        "p_value": 0.3826173826173826,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.6190925811752095e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.04315151515151515,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.82265853881836
+      }
+    },
+    "cf17083": {
+      "base_vs_base": {
+        "mmd": 0.0031414141414141603,
+        "p_value": 0.18081918081918083,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.004010101010101033,
+        "p_value": 0.12087912087912088,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0021111111111111053,
+        "p_value": 0.7172827172827173,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.313995702887041e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0021010101010101173,
+        "p_value": 0.24775224775224775,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.598836898803711
+      }
+    },
+    "cf8535": {
+      "base_vs_base": {
+        "mmd": 0.003939393939393937,
+        "p_value": 0.13886113886113885,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0005353535353535693,
+        "p_value": 0.4065934065934066,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.005171717171717147,
+        "p_value": 0.9180819180819181,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.9531980178253434e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.04946464646464652,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.928147315979004
+      }
+    },
+    "cf2040": {
+      "base_vs_base": {
+        "mmd": -0.0034040404040403954,
+        "p_value": 0.7232767232767233,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.00044444444444442094,
+        "p_value": 0.5024975024975025,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.006757575757575712,
+        "p_value": 0.8521478521478522,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.608061547311081e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.017838383838383882,
+        "p_value": 0.011988011988011988,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.646480560302734
+      }
+    },
+    "cf17979": {
+      "base_vs_base": {
+        "mmd": -0.0011010101010101234,
+        "p_value": 0.6583416583416584,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0008989898989898784,
+        "p_value": 0.6493506493506493,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.003303030303030273,
+        "p_value": 0.8911088911088911,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.492519281029672e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0003131313131312999,
+        "p_value": 0.5624375624375625,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.043292999267578
+      }
+    },
+    "cf460": {
+      "base_vs_base": {
+        "mmd": 0.0041212121212121505,
+        "p_value": 0.11688311688311688,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.005868686868686884,
+        "p_value": 0.056943056943056944,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.006787878787878773,
+        "p_value": 0.053946053946053944,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.676516027757316e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0043434343434343645,
+        "p_value": 0.08891108891108891,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.32805347442627
+      }
+    },
+    "cf3056": {
+      "base_vs_base": {
+        "mmd": 0.0008686868686868798,
+        "p_value": 0.3756243756243756,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0024040404040403876,
+        "p_value": 0.6493506493506493,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0037676767676767045,
+        "p_value": 0.8101898101898102,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 5.045856710239605e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0009494949494949778,
+        "p_value": 0.3996003996003996,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.235616683959961
+      }
+    },
+    "cf13068": {
+      "base_vs_base": {
+        "mmd": -0.006565656565656552,
+        "p_value": 0.989010989010989,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.001010101010100975,
+        "p_value": 0.5984015984015985,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0030808080808080868,
+        "p_value": 0.2097902097902098,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.850576260650996e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0038282828282828474,
+        "p_value": 0.13586413586413587,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.512578964233398
+      }
+    },
+    "cf21894": {
+      "base_vs_base": {
+        "mmd": -0.0018181818181818299,
+        "p_value": 0.6273726273726273,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0027373737373737467,
+        "p_value": 0.7472527472527473,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0031818181818182023,
+        "p_value": 0.22277722277722278,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.591361175698694e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.002151515151515175,
+        "p_value": 0.2807192807192807,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.345943450927734
+      }
+    },
+    "cf20488": {
+      "base_vs_base": {
+        "mmd": -0.0028888888888888783,
+        "p_value": 0.8931068931068931,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.005282828282828271,
+        "p_value": 0.983016983016983,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.003848484848484865,
+        "p_value": 0.949050949050949,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.361852745660144e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0065454545454545696,
+        "p_value": 0.999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.446781158447266
+      }
+    },
+    "cf37": {
+      "base_vs_base": {
+        "mmd": -0.0006969696969696682,
+        "p_value": 0.5374625374625375,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0018080808080808072,
+        "p_value": 0.6883116883116883,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0010303030303030272,
+        "p_value": 0.3876123876123876,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.584679231811606e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.005767676767676762,
+        "p_value": 0.053946053946053944,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.403060913085938
+      }
+    },
+    "cf20050": {
+      "base_vs_base": {
+        "mmd": -0.007181818181818164,
+        "p_value": 0.9690309690309691,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0032525252525252638,
+        "p_value": 0.7582417582417582,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0012525252525252412,
+        "p_value": 0.5844155844155844,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.430882825090521e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.000565656565656561,
+        "p_value": 0.47052947052947053,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.18255615234375
+      }
+    },
+    "cf16173": {
+      "base_vs_base": {
+        "mmd": -0.0006666666666666488,
+        "p_value": 0.5724275724275725,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0018989898989899279,
+        "p_value": 0.2817182817182817,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.001373737373737395,
+        "p_value": 0.3226773226773227,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.2673136729499674e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.011373737373737418,
+        "p_value": 0.006993006993006993,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.694242477416992
+      }
+    },
+    "cf10916": {
+      "base_vs_base": {
+        "mmd": 0.00039393939393941174,
+        "p_value": 0.41358641358641357,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.001555555555555567,
+        "p_value": 0.34765234765234765,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.00044444444444440706,
+        "p_value": 0.5274725274725275,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.2224368712595606e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.01545454545454545,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.819535255432129
+      }
+    },
+    "cf7992": {
+      "base_vs_base": {
+        "mmd": -0.0040707070707070615,
+        "p_value": 0.973026973026973,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0012222222222222079,
+        "p_value": 0.6833166833166833,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0018080808080807934,
+        "p_value": 0.7702297702297702,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.186338742329099e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.010161616161616174,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.86705493927002
+      }
+    },
+    "cf10656": {
+      "base_vs_base": {
+        "mmd": 0.0002828282828283013,
+        "p_value": 0.44255744255744256,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.006666666666666654,
+        "p_value": 0.8931068931068931,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.00809090909090908,
+        "p_value": 0.936063936063936,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.606486356806272e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.010141414141414146,
+        "p_value": 0.975024975024975,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.540648460388184
+      }
+    },
+    "cf2063": {
+      "base_vs_base": {
+        "mmd": 0.0026363636363636624,
+        "p_value": 0.1108891108891109,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.007828282828282858,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.002313131313131326,
+        "p_value": 0.16383616383616384,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.8385473999369424e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.010525252525252549,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.699121475219727
+      }
+    },
+    "cf6260": {
+      "base_vs_base": {
+        "mmd": 0.002727272727272731,
+        "p_value": 0.22577422577422576,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.004353535353535359,
+        "p_value": 0.15284715284715283,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0049999999999999975,
+        "p_value": 0.05194805194805195,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.809365350411099e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0012323232323232514,
+        "p_value": 0.3646353646353646,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.355229377746582
+      }
+    },
+    "cf18596": {
+      "base_vs_base": {
+        "mmd": -0.0017979797979797846,
+        "p_value": 0.6813186813186813,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0023636363636363802,
+        "p_value": 0.25574425574425574,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0008080808080807717,
+        "p_value": 0.5634365634365635,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.212140538584208e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.013161616161616166,
+        "p_value": 0.003996003996003996,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.838400840759277
+      }
+    },
+    "cf7264": {
+      "base_vs_base": {
+        "mmd": 0.0005050505050504805,
+        "p_value": 0.42157842157842157,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0013939393939393988,
+        "p_value": 0.5724275724275725,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0030505050505050396,
+        "p_value": 0.21178821178821178,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.4201033827230276e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.034272727272727274,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.566415786743164
+      }
+    },
+    "cf7818": {
+      "base_vs_base": {
+        "mmd": -0.010717171717171708,
+        "p_value": 0.996003996003996,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0013939393939393918,
+        "p_value": 0.3516483516483517,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0033939393939393797,
+        "p_value": 0.7262737262737263,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 5.01098668337363e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.00362626262626263,
+        "p_value": 0.2017982017982018,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.278850555419922
+      }
+    },
+    "cf4669": {
+      "base_vs_base": {
+        "mmd": 0.0014848484848484986,
+        "p_value": 0.34065934065934067,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.002333333333333333,
+        "p_value": 0.3116883116883117,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0039595959595959546,
+        "p_value": 0.7862137862137862,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.7654197626579844e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.03744444444444444,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.92257308959961
+      }
+    },
+    "cf17792": {
+      "base_vs_base": {
+        "mmd": -0.0019090909090909262,
+        "p_value": 0.7662337662337663,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.002030303030303049,
+        "p_value": 0.25574425574425574,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.004181818181818186,
+        "p_value": 0.9470529470529471,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.4772011165150616e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.012606060606060603,
+        "p_value": 0.001998001998001998,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.827330589294434
+      }
+    },
+    "cf14679": {
+      "base_vs_base": {
+        "mmd": 0.0001515151515151629,
+        "p_value": 0.47952047952047955,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.000636363636363664,
+        "p_value": 0.4065934065934066,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.00023232323232321578,
+        "p_value": 0.5414585414585414,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.9763858694641385e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.002707070707070717,
+        "p_value": 0.14585414585414586,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.511266708374023
+      }
+    },
+    "cf2988": {
+      "base_vs_base": {
+        "mmd": -0.0009494949494949639,
+        "p_value": 0.5314685314685315,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0010909090909090868,
+        "p_value": 0.5334665334665335,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.005919191919191935,
+        "p_value": 0.922077922077922,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.512462226102798e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0007575757575757763,
+        "p_value": 0.5464535464535465,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.837873458862305
+      }
+    },
+    "cf2636": {
+      "base_vs_base": {
+        "mmd": 0.0004040404040404205,
+        "p_value": 0.43456543456543456,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0010707070707070762,
+        "p_value": 0.35664335664335667,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.003070707070707078,
+        "p_value": 0.8591408591408591,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.2492087004575296e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.018808080808080822,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.956725120544434
+      }
+    },
+    "cf10487": {
+      "base_vs_base": {
+        "mmd": -0.00040404040404039276,
+        "p_value": 0.5464535464535465,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0006363636363636363,
+        "p_value": 0.4075924075924076,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0036262626262626163,
+        "p_value": 0.9090909090909091,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.776305786435842e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0014040404040403867,
+        "p_value": 0.6733266733266733,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.226902961730957
+      }
+    },
+    "cf16644": {
+      "base_vs_base": {
+        "mmd": -0.0032727272727272744,
+        "p_value": 0.8331668331668332,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.001777777777777767,
+        "p_value": 0.7062937062937062,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.004414141414141426,
+        "p_value": 0.14885114885114886,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.77499952467042e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.004292929292929307,
+        "p_value": 0.11188811188811189,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.669103622436523
+      }
+    },
+    "cf16032": {
+      "base_vs_base": {
+        "mmd": -0.0011111111111111113,
+        "p_value": 0.6083916083916084,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0006565656565656816,
+        "p_value": 0.43156843156843155,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.005585858585858597,
+        "p_value": 0.9140859140859141,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.436089741626347e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.043303030303030315,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.903390884399414
+      }
+    },
+    "cf3573": {
+      "base_vs_base": {
+        "mmd": 0.0022222222222222227,
+        "p_value": 0.25774225774225773,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0012323232323232375,
+        "p_value": 0.6563436563436563,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.003767676767676774,
+        "p_value": 0.13886113886113885,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.666617658382165e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.022474747474747522,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.992388725280762
+      }
+    },
+    "cf9877": {
+      "base_vs_base": {
+        "mmd": -0.00449494949494951,
+        "p_value": 0.9150849150849151,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0042222222222222106,
+        "p_value": 0.8721278721278721,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0016161616161616266,
+        "p_value": 0.6953046953046953,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.375267792511295e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.01208080808080806,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 11.043623924255371
+      }
+    },
+    "cf18063": {
+      "base_vs_base": {
+        "mmd": 0.0025656565656565697,
+        "p_value": 0.17282717282717283,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.002898989898989922,
+        "p_value": 0.14785214785214784,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0029797979797979365,
+        "p_value": 0.8241758241758241,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.838648806071433e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.002565656565656528,
+        "p_value": 0.8001998001998002,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.367622375488281
+      }
+    },
+    "cf9538": {
+      "base_vs_base": {
+        "mmd": 0.0023535353535353715,
+        "p_value": 0.24875124875124874,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0013636363636363724,
+        "p_value": 0.37662337662337664,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.001343434343434327,
+        "p_value": 0.37962037962037964,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.136822440159449e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.005060606060606071,
+        "p_value": 0.1008991008991009,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.284394264221191
+      }
+    },
+    "cf4089": {
+      "base_vs_base": {
+        "mmd": -0.006888888888888875,
+        "p_value": 0.987012987012987,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 5.050505050507165e-05,
+        "p_value": 0.5094905094905094,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0012929292929292832,
+        "p_value": 0.6093906093906094,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.350092694949126e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.03917171717171718,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.89709758758545
+      }
+    },
+    "cf17938": {
+      "base_vs_base": {
+        "mmd": 0.004393939393939415,
+        "p_value": 0.12287712287712288,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.003131313131313096,
+        "p_value": 0.8211788211788211,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.002242424242424268,
+        "p_value": 0.26073926073926074,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.785562168763136e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0008888888888889251,
+        "p_value": 0.3856143856143856,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.320408821105957
+      }
+    },
+    "cf10903": {
+      "base_vs_base": {
+        "mmd": 0.00131313131313128,
+        "p_value": 0.36163836163836166,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.005111111111111094,
+        "p_value": 0.17682317682317683,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.00036363636363637153,
+        "p_value": 0.4965034965034965,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.224618237458344e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.014151515151515158,
+        "p_value": 0.004995004995004995,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.058465957641602
+      }
+    },
+    "cf17704": {
+      "base_vs_base": {
+        "mmd": -0.002505050505050517,
+        "p_value": 0.8641358641358642,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.003040404040404031,
+        "p_value": 0.8931068931068931,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0022323232323232176,
+        "p_value": 0.8181818181818182,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.535304185537825e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.00390909090909089,
+        "p_value": 0.929070929070929,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.434915542602539
+      }
+    },
+    "cf6658": {
+      "base_vs_base": {
+        "mmd": 0.005282828282828292,
+        "p_value": 0.03396603396603397,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0020606060606060614,
+        "p_value": 0.23576423576423577,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.001040404040404043,
+        "p_value": 0.35264735264735264,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.298737508179329e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.021717171717171718,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.736822128295898
+      }
+    },
+    "cf19765": {
+      "base_vs_base": {
+        "mmd": -0.0006161616161615979,
+        "p_value": 0.4935064935064935,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.008222222222222221,
+        "p_value": 0.973026973026973,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0067272727272727345,
+        "p_value": 0.8631368631368631,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 2.522344857425196e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.004232323232323226,
+        "p_value": 0.16183816183816183,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.339944839477539
+      }
+    },
+    "cf17931": {
+      "base_vs_base": {
+        "mmd": 0.0002525252525252472,
+        "p_value": 0.44255744255744256,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0017070707070707125,
+        "p_value": 0.7242757242757243,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0014343434343434339,
+        "p_value": 0.6033966033966034,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.69630236921148e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0018484848484848562,
+        "p_value": 0.6963036963036963,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.40648078918457
+      }
+    },
+    "cf19255": {
+      "base_vs_base": {
+        "mmd": -0.004444444444444431,
+        "p_value": 0.9560439560439561,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.005323232323232355,
+        "p_value": 0.023976023976023976,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0011010101010101164,
+        "p_value": 0.3206793206793207,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.499127328472241e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.0005656565656565402,
+        "p_value": 0.6003996003996004,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.470321655273438
+      }
+    },
+    "cf9425": {
+      "base_vs_base": {
+        "mmd": -0.0023535353535353645,
+        "p_value": 0.8211788211788211,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.005747474747474755,
+        "p_value": 0.997002997002997,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0009999999999999974,
+        "p_value": 0.6553446553446554,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.921079153064056e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.00014141414141414718,
+        "p_value": 0.4905094905094905,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.321907043457031
+      }
+    },
+    "cf14581": {
+      "base_vs_base": {
+        "mmd": -0.0024545454545454592,
+        "p_value": 0.7632367632367633,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0015353535353535147,
+        "p_value": 0.33766233766233766,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.00414141414141414,
+        "p_value": 0.8511488511488512,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.472751129469543e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0034848484848484518,
+        "p_value": 0.13286713286713286,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.497343063354492
+      }
+    },
+    "cf3002": {
+      "base_vs_base": {
+        "mmd": -0.0010303030303030133,
+        "p_value": 0.6143856143856143,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.00040404040404040664,
+        "p_value": 0.4175824175824176,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0034343434343434426,
+        "p_value": 0.13986013986013987,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.466967370968632e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.014555555555555572,
+        "p_value": 0.003996003996003996,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.701287269592285
+      }
+    },
+    "cf19539": {
+      "base_vs_base": {
+        "mmd": -0.0021919191919191755,
+        "p_value": 0.7622377622377622,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.00021212121212119128,
+        "p_value": 0.5024975024975025,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0015757575757575706,
+        "p_value": 0.6443556443556444,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.3547129280341323e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.040090909090909115,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.945508003234863
+      }
+    },
+    "cf12612": {
+      "base_vs_base": {
+        "mmd": 0.0006969696969696959,
+        "p_value": 0.4145854145854146,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.005737373737373749,
+        "p_value": 0.06693306693306693,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0005555555555555314,
+        "p_value": 0.5484515484515484,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.641493092094606e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.004808080808080817,
+        "p_value": 0.11788211788211789,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.345586776733398
+      }
+    },
+    "cf10388": {
+      "base_vs_base": {
+        "mmd": 0.000484848484848463,
+        "p_value": 0.44255744255744256,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0023232323232322966,
+        "p_value": 0.7562437562437563,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.003898989898989902,
+        "p_value": 0.17082917082917082,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.762745788866596e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.005171717171717188,
+        "p_value": 0.10789210789210789,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.643898010253906
+      }
+    },
+    "cf18862": {
+      "base_vs_base": {
+        "mmd": -0.0004545454545454436,
+        "p_value": 0.5744255744255744,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.005080808080808082,
+        "p_value": 0.04695304695304695,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.002909090909090896,
+        "p_value": 0.13186813186813187,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 2.464080637309962e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.006585858585858584,
+        "p_value": 0.017982017982017984,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.283829689025879
+      }
+    },
+    "cf7933": {
+      "base_vs_base": {
+        "mmd": -0.0017171717171717352,
+        "p_value": 0.6793206793206793,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0001717171717171631,
+        "p_value": 0.5164835164835165,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0011111111111111044,
+        "p_value": 0.37462537462537465,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.016474122181535e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.007434343434343425,
+        "p_value": 0.025974025974025976,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.995345115661621
+      }
+    },
+    "cf9513": {
+      "base_vs_base": {
+        "mmd": 0.0033030303030303354,
+        "p_value": 0.2807192807192807,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.009686868686868647,
+        "p_value": 0.9560439560439561,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.002242424242424282,
+        "p_value": 0.34065934065934067,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.4599148079905717e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.016757575757575763,
+        "p_value": 0.022977022977022976,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.859829902648926
+      }
+    },
+    "cf6025": {
+      "base_vs_base": {
+        "mmd": -0.001434343434343413,
+        "p_value": 0.7252747252747253,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0009696969696970231,
+        "p_value": 0.3516483516483517,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0010606060606060813,
+        "p_value": 0.3306693306693307,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.852535653299128e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0018989898989899487,
+        "p_value": 0.26173826173826176,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.52889347076416
+      }
+    },
+    "cf6205": {
+      "base_vs_base": {
+        "mmd": -0.001969696969696927,
+        "p_value": 0.7322677322677322,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0014444444444444149,
+        "p_value": 0.6393606393606394,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.001989898989898993,
+        "p_value": 0.2937062937062937,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.520470611169003e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.009838383838383868,
+        "p_value": 0.012987012987012988,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.730912208557129
+      }
+    },
+    "cf6118": {
+      "base_vs_base": {
+        "mmd": -0.003414141414141411,
+        "p_value": 0.8601398601398601,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0009494949494949535,
+        "p_value": 0.6253746253746254,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.00015151515151514902,
+        "p_value": 0.47652347652347654,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.7608617731166305e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.014141414141414139,
+        "p_value": 0.001998001998001998,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.922683715820312
+      }
+    },
+    "cf1080": {
+      "base_vs_base": {
+        "mmd": -0.0033434343434343636,
+        "p_value": 0.8461538461538461,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.005373737373737385,
+        "p_value": 0.9250749250749251,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.005696969696969721,
+        "p_value": 0.9590409590409591,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.674900881378562e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.01086868686868684,
+        "p_value": 0.002997002997002997,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.839866638183594
+      }
+    },
+    "cf20079": {
+      "base_vs_base": {
+        "mmd": 0.004797979797979836,
+        "p_value": 0.09490509490509491,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.009888888888888926,
+        "p_value": 0.014985014985014986,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.003767676767676781,
+        "p_value": 0.17082917082917082,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.727963869299856e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": -0.003919191919191878,
+        "p_value": 0.8441558441558441,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.300987243652344
+      }
+    },
+    "cf21517": {
+      "base_vs_base": {
+        "mmd": -0.003989898989899002,
+        "p_value": 0.9600399600399601,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0032323232323232323,
+        "p_value": 0.935064935064935,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0044343434343434435,
+        "p_value": 0.938061938061938,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.4688468392450886e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.00046464646464648707,
+        "p_value": 0.4405594405594406,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.418463706970215
+      }
+    },
+    "cf8521": {
+      "base_vs_base": {
+        "mmd": 0.008858585858585885,
+        "p_value": 0.02097902097902098,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0025252525252525415,
+        "p_value": 0.26873126873126874,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": -0.0007373737373737171,
+        "p_value": 0.5634365634365635,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.6441323320323136e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0037676767676767947,
+        "p_value": 0.17582417582417584,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.640848159790039
+      }
+    },
+    "cf15614": {
+      "base_vs_base": {
+        "mmd": 0.0029696969696969555,
+        "p_value": 0.21878121878121878,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0008080808080808063,
+        "p_value": 0.3966033966033966,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.004575757575757573,
+        "p_value": 0.10989010989010989,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.866572567152616e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.000868686868686859,
+        "p_value": 0.3826173826173826,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.365751266479492
+      }
+    },
+    "cf2263": {
+      "base_vs_base": {
+        "mmd": -0.0020000000000000365,
+        "p_value": 0.7662337662337663,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0007171717171717551,
+        "p_value": 0.6093906093906094,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0037575757575757304,
+        "p_value": 0.10789210789210789,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.720607762465079e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.01469696969696966,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.509811401367188
+      }
+    },
+    "cf2943": {
+      "base_vs_base": {
+        "mmd": -0.0003232323232323364,
+        "p_value": 0.4985014985014985,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": -0.0020202020202020193,
+        "p_value": 0.6773226773226774,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.005363636363636362,
+        "p_value": 0.09490509490509491,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.785733835888095e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0015252525252524851,
+        "p_value": 0.33466533466533466,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.32718563079834
+      }
+    },
+    "cf4267": {
+      "base_vs_base": {
+        "mmd": 0.00031313131313136233,
+        "p_value": 0.4805194805194805,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0018181818181818368,
+        "p_value": 0.22477522477522477,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.0037878787878788123,
+        "p_value": 0.15084915084915085,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.6938720288380864e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.00469696969696972,
+        "p_value": 0.06993006993006994,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.521693229675293
+      }
+    },
+    "cf4900": {
+      "base_vs_base": {
+        "mmd": 0.0021919191919191894,
+        "p_value": 0.28771228771228774,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.000515151515151524,
+        "p_value": 0.42157842157842157,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.004030303030303009,
+        "p_value": 0.15184815184815184,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 3.991956134541397e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.02994949494949497,
+        "p_value": 0.000999000999000999,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 10.941471099853516
+      }
+    },
+    "cf1266": {
+      "base_vs_base": {
+        "mmd": -0.0028282828282828187,
+        "p_value": 0.8831168831168831,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true
+      },
+      "easyedit-rome-restore": {
+        "mmd": 0.0032424242424242584,
+        "p_value": 0.0979020979020979,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 0.0
+      },
+      "easyedit-rome-subtract": {
+        "mmd": 0.002212121212121245,
+        "p_value": 0.2047952047952048,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 4.4771357465833717e-07
+      },
+      "easyedit-rome-svd3": {
+        "mmd": 0.0017777777777778052,
+        "p_value": 0.24475524475524477,
+        "n_a": 110,
+        "n_b": 110,
+        "n_permutations": 1000,
+        "stratified": true,
+        "residual_fro": 9.742810249328613
+      }
+    }
+  },
+  "torch": "2.6.0+cu124",
+  "provenance": {
+    "process_started_utc": "20261207T023722Z",
+    "argv": [
+      "/root/retractbench/scripts/run_stat_undo.py",
+      "--model",
+      "Qwen/Qwen2.5-1.5B",
+      "--cases",
+      "/root/retractbench/cases/counterfact_100_seed0.jsonl",
+      "--tag",
+      "ee_cf100",
+      "--deltas",
+      "/vol/data/easyedit_rome/cf100.pt",
+      "--dtype",
+      "float32",
+      "--modes",
+      "restore",
+      "subtract",
+      "svd",
+      "--svd-q",
+      "3"
+    ],
+    "git": {
+      "commit": "3b0f8678ad8fdfcd33388c57d47e49bca2e97747",
+      "dirty": false,
+      "source": "env RETRACTBENCH_GIT_COMMIT"
+    },
+    "trace_and_reverse_commit": "d783bc180290d87e84788525bb2ddbd65a7939a0",
+    "python": "3.10.17",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.20.2",
+      "numpy": "2.2.6",
+      "huggingface-hub": "2.4.0",
+      "safetensors": "0.8.0",
+      "accelerate": "1.15.0"
+    },
+    "gpu": {
+      "cuda_available": true,
+      "torch_cuda": "12.4",
+      "cudnn": 90100,
+      "device_name": "NVIDIA A100-SXM4-80GB",
+      "device_count": 1
+    },
+    "modal": {
+      "MODAL_TASK_ID": "ta-01M975SKMCRH5KBNE9E7W84KDR",
+      "MODAL_IMAGE_ID": "im-yrfoSAO95RZVnadRvqEAHO",
+      "MODAL_ENVIRONMENT": "main",
+      "MODAL_REGION": "eu",
+      "MODAL_CLOUD_PROVIDER": "CLOUD_PROVIDER_UNSPECIFIED",
+      "MODAL_IMAGE_BUILDER_VERSION": "2025.06"
+    },
+    "model_revision": null,
+    "model_dtype": "torch.float32",
+    "determinism": {
+      "deterministic_algorithms": false,
+      "cudnn_deterministic": false,
+      "cudnn_benchmark": false
+    },
+    "inputs_sha256": {
+      "cases": "bfd33946ff46b7ee741b4d5c600022f8b79ecd313e0be963b8a25b4d5e580534",
+      "deltas": "d1783b053e98ae94e42d9b1afbb53ca8c0f803d48616c99f4f3abaf32e899444"
+    }
+  }
+}

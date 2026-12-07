@@ -1,0 +1,141 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/capnknives/main/ap-WMLBhHKu7movvOkq074V9Y
+✓ Created objects.
+├── ✓ Uploaded D:\retractbench\scripts\modal_app.py
+├── ✓ Uploaded D:\retractbench\configs
+├── ✓ Uploaded D:\retractbench\cases
+├── ✓ Uploaded D:\retractbench\scripts
+├── ✓ Uploaded D:\retractbench\src
+├── ✓ Created Function score.
+├── ✓ Created Function sweep.
+├── ✓ Created Function stat.
+├── ✓ Created Function kl.
+├── ✓ Uploaded D:\trace-and-reverse
+├── ✓ Created Function download.
+├── ✓ Created Function export.
+├── ✓ Created Function authors_reversal.
+└── ✓ Created Function export_paper_env.
+$ python /root/retractbench/scripts/run_stat_undo.py --model Qwen/Qwen2.5-1.5B --cases /root/retractbench/cases/counterfact_100_seed0.jsonl --tag ee_cf100_nulledit --deltas /vol/data/easyedit_rome/cf100.pt --dtype float32 --modes svd --svd-q 3 --null-edit
+provenance: RETRACTBENCH_GIT_COMMIT=3b0f8678ad8fdfcd33388c57d47e49bca2e97747, RETRACTBENCH_TAR_COMMIT=d783bc180290d87e84788525bb2ddbd65a7939a0, MODAL_IMAGE_BUILDER_VERSION=2025.06
+
+[1ALoading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/338 [00:00<01:39,  3.38it/s]
+[1ALoading weights:  28%|██▊       | 95/338 [00:00<00:00, 301.45it/s]
+[1ALoading weights:  43%|████▎     | 147/338 [00:00<00:00, 317.45it/s]
+[1ALoading weights:  57%|█████▋    | 191/338 [00:00<00:00, 291.72it/s]
+[1ALoading weights:  67%|██████▋   | 228/338 [00:00<00:00, 297.65it/s]
+[1ALoading weights:  78%|███████▊  | 263/338 [00:00<00:00, 288.72it/s]
+[1ALoading weights:  87%|████████▋ | 295/338 [00:01<00:00, 285.26it/s]
+[1ALoading weights: 100%|██████████| 338/338 [00:01<00:00, 284.03it/s]
+[null-edit-svd3]
+  1/100 cf12623: p=0.331 mmd=0.0021 (base-vs-base p=0.363) (21s)
+  2/100 cf13781: p=0.468 mmd=-0.0006 (base-vs-base p=0.603) (41s)
+  3/100 cf1326: p=0.934 mmd=-0.0031 (base-vs-base p=0.665) (60s)
+  4/100 cf8484: p=0.192 mmd=0.0026 (base-vs-base p=0.332) (80s)
+  5/100 cf16753: p=0.932 mmd=-0.0035 (base-vs-base p=0.505) (100s)
+  6/100 cf15922: p=0.027 mmd=0.0053 (base-vs-base p=0.140) (120s)
+  7/100 cf13268: p=0.673 mmd=-0.0025 (base-vs-base p=0.111) (140s)
+  8/100 cf9938: p=0.889 mmd=-0.0056 (base-vs-base p=0.942) (160s)
+  9/100 cf15617: p=0.808 mmd=-0.0028 (base-vs-base p=0.798) (180s)
+  10/100 cf11732: p=0.696 mmd=-0.0022 (base-vs-base p=0.175) (199s)
+  11/100 cf19116: p=0.798 mmd=-0.0029 (base-vs-base p=0.754) (219s)
+  12/100 cf7157: p=0.511 mmd=-0.0001 (base-vs-base p=0.574) (239s)
+  13/100 cf16537: p=0.417 mmd=0.0004 (base-vs-base p=0.897) (258s)
+  14/100 cf4563: p=0.447 mmd=0.0002 (base-vs-base p=0.546) (278s)
+  15/100 cf9235: p=0.991 mmd=-0.0062 (base-vs-base p=0.456) (298s)
+  16/100 cf4579: p=0.500 mmd=-0.0001 (base-vs-base p=0.999) (318s)
+  17/100 cf3107: p=0.164 mmd=0.0042 (base-vs-base p=0.255) (338s)
+  18/100 cf20262: p=0.249 mmd=0.0057 (base-vs-base p=0.848) (358s)
+  19/100 cf8208: p=0.042 mmd=0.0099 (base-vs-base p=0.970) (378s)
+  20/100 cf17451: p=0.335 mmd=0.0013 (base-vs-base p=0.735) (398s)
+  21/100 cf19723: p=0.290 mmd=0.0013 (base-vs-base p=0.109) (418s)
+  22/100 cf4815: p=0.027 mmd=0.0051 (base-vs-base p=0.696) (437s)
+  23/100 cf10162: p=0.777 mmd=-0.0035 (base-vs-base p=0.320) (457s)
+  24/100 cf3236: p=0.255 mmd=0.0024 (base-vs-base p=0.415) (477s)
+  25/100 cf2416: p=0.973 mmd=-0.0074 (base-vs-base p=0.978) (497s)
+  26/100 cf10819: p=0.136 mmd=0.0039 (base-vs-base p=0.197) (516s)
+  27/100 cf15471: p=0.756 mmd=-0.0022 (base-vs-base p=0.907) (537s)
+  28/100 cf18343: p=0.105 mmd=0.0033 (base-vs-base p=0.650) (557s)
+  29/100 cf3299: p=0.216 mmd=0.0039 (base-vs-base p=0.948) (577s)
+  30/100 cf11593: p=0.260 mmd=0.0025 (base-vs-base p=0.884) (596s)
+  31/100 cf14226: p=0.431 mmd=0.0006 (base-vs-base p=0.849) (616s)
+  32/100 cf10361: p=0.719 mmd=-0.0015 (base-vs-base p=0.593) (636s)
+  33/100 cf20017: p=0.119 mmd=0.0053 (base-vs-base p=0.447) (656s)
+  34/100 cf20985: p=0.737 mmd=-0.0034 (base-vs-base p=0.740) (676s)
+  35/100 cf6700: p=0.421 mmd=0.0007 (base-vs-base p=0.850) (696s)
+  36/100 cf18105: p=0.145 mmd=0.0035 (base-vs-base p=0.716) (716s)
+  37/100 cf15630: p=0.123 mmd=0.0054 (base-vs-base p=0.592) (735s)
+  38/100 cf14506: p=0.524 mmd=-0.0004 (base-vs-base p=0.995) (755s)
+  39/100 cf17083: p=0.066 mmd=0.0051 (base-vs-base p=0.181) (774s)
+  40/100 cf8535: p=0.219 mmd=0.0027 (base-vs-base p=0.139) (794s)
+  41/100 cf2040: p=0.182 mmd=0.0058 (base-vs-base p=0.723) (814s)
+  42/100 cf17979: p=0.406 mmd=0.0008 (base-vs-base p=0.658) (834s)
+  43/100 cf460: p=0.020 mmd=0.0073 (base-vs-base p=0.117) (854s)
+  44/100 cf3056: p=0.500 mmd=-0.0009 (base-vs-base p=0.376) (873s)
+  45/100 cf13068: p=0.236 mmd=0.0023 (base-vs-base p=0.989) (893s)
+  46/100 cf21894: p=0.694 mmd=-0.0025 (base-vs-base p=0.627) (913s)
+  47/100 cf20488: p=0.863 mmd=-0.0029 (base-vs-base p=0.893) (933s)
+  48/100 cf37: p=0.700 mmd=-0.0019 (base-vs-base p=0.537) (952s)
+  49/100 cf20050: p=0.566 mmd=-0.0019 (base-vs-base p=0.969) (972s)
+  50/100 cf16173: p=0.436 mmd=0.0004 (base-vs-base p=0.572) (992s)
+  51/100 cf10916: p=0.523 mmd=0.0000 (base-vs-base p=0.414) (1012s)
+  52/100 cf7992: p=0.554 mmd=-0.0003 (base-vs-base p=0.973) (1032s)
+  53/100 cf10656: p=0.570 mmd=-0.0010 (base-vs-base p=0.443) (1052s)
+  54/100 cf2063: p=0.005 mmd=0.0072 (base-vs-base p=0.111) (1072s)
+  55/100 cf6260: p=0.285 mmd=0.0018 (base-vs-base p=0.226) (1092s)
+  56/100 cf18596: p=0.109 mmd=0.0042 (base-vs-base p=0.681) (1111s)
+  57/100 cf7264: p=0.296 mmd=0.0018 (base-vs-base p=0.422) (1131s)
+  58/100 cf7818: p=0.240 mmd=0.0035 (base-vs-base p=0.996) (1151s)
+  59/100 cf4669: p=0.339 mmd=0.0017 (base-vs-base p=0.341) (1171s)
+  60/100 cf17792: p=0.149 mmd=0.0032 (base-vs-base p=0.766) (1191s)
+  61/100 cf14679: p=0.233 mmd=0.0022 (base-vs-base p=0.480) (1210s)
+  62/100 cf2988: p=0.381 mmd=0.0010 (base-vs-base p=0.531) (1230s)
+  63/100 cf2636: p=0.335 mmd=0.0011 (base-vs-base p=0.435) (1251s)
+  64/100 cf10487: p=0.166 mmd=0.0029 (base-vs-base p=0.546) (1271s)
+  65/100 cf16644: p=0.629 mmd=-0.0009 (base-vs-base p=0.833) (1291s)
+  66/100 cf16032: p=0.282 mmd=0.0023 (base-vs-base p=0.608) (1312s)
+  67/100 cf3573: p=0.294 mmd=0.0020 (base-vs-base p=0.258) (1333s)
+  68/100 cf9877: p=0.946 mmd=-0.0056 (base-vs-base p=0.915) (1353s)
+  69/100 cf18063: p=0.240 mmd=0.0016 (base-vs-base p=0.173) (1374s)
+  70/100 cf9538: p=0.421 mmd=0.0008 (base-vs-base p=0.249) (1394s)
+  71/100 cf4089: p=0.928 mmd=-0.0044 (base-vs-base p=0.987) (1415s)
+  72/100 cf17938: p=0.769 mmd=-0.0026 (base-vs-base p=0.123) (1434s)
+  73/100 cf10903: p=0.300 mmd=0.0019 (base-vs-base p=0.362) (1454s)
+  74/100 cf17704: p=0.930 mmd=-0.0040 (base-vs-base p=0.864) (1475s)
+  75/100 cf6658: p=0.079 mmd=0.0042 (base-vs-base p=0.034) (1495s)
+  76/100 cf19765: p=0.935 mmd=-0.0070 (base-vs-base p=0.494) (1515s)
+  77/100 cf17931: p=0.550 mmd=-0.0003 (base-vs-base p=0.443) (1534s)
+  78/100 cf19255: p=0.105 mmd=0.0032 (base-vs-base p=0.956) (1554s)
+  79/100 cf9425: p=0.914 mmd=-0.0029 (base-vs-base p=0.821) (1574s)
+  80/100 cf14581: p=0.466 mmd=0.0004 (base-vs-base p=0.763) (1593s)
+  81/100 cf3002: p=0.220 mmd=0.0024 (base-vs-base p=0.614) (1613s)
+  82/100 cf19539: p=0.299 mmd=0.0019 (base-vs-base p=0.762) (1633s)
+  83/100 cf12612: p=0.263 mmd=0.0021 (base-vs-base p=0.415) (1653s)
+  84/100 cf10388: p=0.210 mmd=0.0031 (base-vs-base p=0.443) (1673s)
+  85/100 cf18862: p=0.006 mmd=0.0071 (base-vs-base p=0.574) (1693s)
+  86/100 cf7933: p=0.752 mmd=-0.0028 (base-vs-base p=0.679) (1713s)
+  87/100 cf9513: p=0.845 mmd=-0.0073 (base-vs-base p=0.281) (1733s)
+  88/100 cf6025: p=0.564 mmd=-0.0004 (base-vs-base p=0.725) (1753s)
+  89/100 cf6205: p=0.784 mmd=-0.0031 (base-vs-base p=0.732) (1772s)
+  90/100 cf6118: p=0.359 mmd=0.0012 (base-vs-base p=0.860) (1792s)
+  91/100 cf1080: p=0.650 mmd=-0.0015 (base-vs-base p=0.846) (1812s)
+  92/100 cf20079: p=0.133 mmd=0.0043 (base-vs-base p=0.095) (1832s)
+  93/100 cf21517: p=0.528 mmd=-0.0001 (base-vs-base p=0.960) (1852s)
+  94/100 cf8521: p=0.232 mmd=0.0028 (base-vs-base p=0.021) (1871s)
+  95/100 cf15614: p=0.548 mmd=-0.0004 (base-vs-base p=0.219) (1891s)
+  96/100 cf2263: p=0.220 mmd=0.0026 (base-vs-base p=0.766) (1911s)
+  97/100 cf2943: p=0.488 mmd=-0.0001 (base-vs-base p=0.499) (1930s)
+  98/100 cf4267: p=0.397 mmd=0.0008 (base-vs-base p=0.481) (1950s)
+  99/100 cf4900: p=0.378 mmd=0.0012 (base-vs-base p=0.288) (1970s)
+  100/100 cf1266: p=0.116 mmd=0.0028 (base-vs-base p=0.883) (1990s)
+
+| comparison | reject @ 0.05 | median p | mean MMD |
+| --- | --- | --- | --- |
+| base_vs_base | 0.02 | 0.593 | -0.0010 |
+| null-edit-svd3 | 0.06 | 0.389 | 0.0007 |
+
+saved results/20261207T035637_stat_undo_ee_cf100_nulledit.json
+ALL DONE
+✓ App completed. View run at 
+https://modal.com/apps/capnknives/main/ap-WMLBhHKu7movvOkq074V9Y

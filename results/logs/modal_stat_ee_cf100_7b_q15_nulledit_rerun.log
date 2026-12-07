@@ -1,0 +1,152 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/capnknives/main/ap-HLY8lHpTXw50utD4NUwAGV
+✓ Created objects.
+├── ✓ Uploaded D:\retractbench\scripts\modal_app.py
+├── ✓ Uploaded D:\retractbench\configs
+├── ✓ Uploaded D:\retractbench\cases
+├── ✓ Uploaded D:\retractbench\scripts
+├── ✓ Uploaded D:\retractbench\src
+├── ✓ Created Function score.
+├── ✓ Created Function sweep.
+├── ✓ Created Function stat.
+├── ✓ Created Function kl.
+├── ✓ Uploaded D:\trace-and-reverse
+├── ✓ Created Function download.
+├── ✓ Created Function export.
+├── ✓ Created Function authors_reversal.
+└── ✓ Created Function export_paper_env.
+$ python /root/retractbench/scripts/run_stat_undo.py --model Qwen/Qwen2.5-7B --cases /root/retractbench/cases/counterfact_100_seed0.jsonl --tag ee_cf100_7b_q15_nulledit --deltas /vol/data/easyedit_rome/cf100_7b.pt --dtype float32 --modes svd --svd-q 15 --null-edit
+provenance: RETRACTBENCH_GIT_COMMIT=3b0f8678ad8fdfcd33388c57d47e49bca2e97747, RETRACTBENCH_TAR_COMMIT=d783bc180290d87e84788525bb2ddbd65a7939a0, MODAL_IMAGE_BUILDER_VERSION=2025.06
+
+[1ALoading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/339 [00:01<09:45,  1.73s/it]
+[1ALoading weights:  19%|█▉        | 65/339 [00:03<00:14, 18.98it/s]
+[1ALoading weights:  65%|██████▍   | 220/339 [00:04<00:01, 77.97it/s]
+[1ALoading weights:  77%|███████▋  | 260/339 [00:04<00:01, 78.73it/s]
+[1ALoading weights:  85%|████████▍ | 288/339 [00:07<00:01, 33.96it/s]
+[1ALoading weights:  90%|█████████ | 306/339 [00:07<00:00, 35.73it/s]
+[1ALoading weights:  94%|█████████▍| 320/339 [00:08<00:00, 39.49it/s]
+[1ALoading weights:  98%|█████████▊| 333/339 [00:08<00:00, 43.35it/s]
+[1ALoading weights: 100%|██████████| 339/339 [00:08<00:00, 41.62it/s]
+[null-edit-svd15]
+  1/100 cf12623: p=0.800 mmd=-0.0042 (base-vs-base p=0.463) (36s)
+  2/100 cf13781: p=0.175 mmd=0.0034 (base-vs-base p=0.676) (71s)
+  3/100 cf1326: p=0.293 mmd=0.0015 (base-vs-base p=0.491) (106s)
+  4/100 cf8484: p=0.769 mmd=-0.0033 (base-vs-base p=0.948) (142s)
+  5/100 cf16753: p=0.977 mmd=-0.0045 (base-vs-base p=0.953) (177s)
+  6/100 cf15922: p=0.812 mmd=-0.0028 (base-vs-base p=0.145) (212s)
+  7/100 cf13268: p=0.094 mmd=0.0080 (base-vs-base p=0.280) (247s)
+  8/100 cf9938: p=0.732 mmd=-0.0031 (base-vs-base p=0.468) (283s)
+  9/100 cf15617: p=0.766 mmd=-0.0026 (base-vs-base p=0.792) (318s)
+  10/100 cf11732: p=0.466 mmd=0.0003 (base-vs-base p=0.247) (353s)
+  11/100 cf19116: p=0.264 mmd=0.0023 (base-vs-base p=0.910) (389s)
+  12/100 cf7157: p=0.955 mmd=-0.0043 (base-vs-base p=0.861) (424s)
+  13/100 cf16537: p=0.761 mmd=-0.0023 (base-vs-base p=0.512) (460s)
+  14/100 cf4563: p=0.310 mmd=0.0018 (base-vs-base p=0.724) (494s)
+  15/100 cf9235: p=0.515 mmd=0.0001 (base-vs-base p=0.929) (529s)
+  16/100 cf4579: p=0.808 mmd=-0.0019 (base-vs-base p=0.365) (565s)
+  17/100 cf3107: p=0.439 mmd=-0.0004 (base-vs-base p=0.969) (600s)
+  18/100 cf20262: p=0.550 mmd=-0.0025 (base-vs-base p=0.254) (635s)
+  19/100 cf8208: p=0.201 mmd=0.0049 (base-vs-base p=0.012) (670s)
+  20/100 cf17451: p=0.403 mmd=0.0007 (base-vs-base p=0.500) (705s)
+  21/100 cf19723: p=0.410 mmd=0.0010 (base-vs-base p=0.532) (741s)
+  22/100 cf4815: p=0.362 mmd=0.0009 (base-vs-base p=0.094) (777s)
+  23/100 cf10162: p=0.373 mmd=0.0012 (base-vs-base p=0.580) (812s)
+Stopping app - user stopped from CLI.
+Traceback (most recent call last):
+  File "/root/retractbench/scripts/run_stat_undo.py", line 171, in <module>
+    main()
+  File "/root/retractbench/scripts/run_stat_undo.py", line 133, in main
+    b = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i)[1])
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/retractbench/scripts/run_stat_undo.py", line 57, in sample
+    out = ed.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), do_sample=True,
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 2989, in generate
+    result = decoding_method(
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 3217, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+  File "/usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 444, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 380, in forward
+    hidden_states = decoder_layer(
+  File "/usr/local/lib/python3.10/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 274, in forward
+    hidden_states, _ = self.self_attn(
+  File "/usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 212, in forward
+    attn_output, attn_weights = attention_interface(
+  File "/usr/local/lib/python3.10/site-packages/transformers/integrations/sdpa_attention.py", line 170, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+KeyboardInterrupt
+Runner terminated.
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\retractbench\scripts/modal_app.py:316 in main                            │
+│                                                                             │
+│   315 │   elif step == "stat":                                              │
+│ > 316 │   │   stat.with_options(gpu=gpu).remote(cases, tag, deltas or tag,  │
+│   317 │   elif step == "kl":                                                │
+│                                                                             │
+│ D:\modal-venv\lib\site-packages\synchronicity\synchronizer.py:888 in        │
+│ proxy_method                                                                │
+│                                                                             │
+│ D:\modal-venv\lib\site-packages\synchronicity\combined_types.py:33 in       │
+│ __call__                                                                    │
+│                                                                             │
+│ D:\modal-venv\lib\site-packages\modal\_object.py:49 in wrapped              │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ D:\modal-venv\lib\site-packages\modal\_functions.py:2081 in remote          │
+│                                                                             │
+│   2080 │   │                                                                │
+│ > 2081 │   │   return await self._call_function(args, kwargs)               │
+│   2082                                                                      │
+│                                                                             │
+│ D:\modal-venv\lib\site-packages\modal\_functions.py:2018 in _call_function  │
+│                                                                             │
+│   2017 │   │                                                                │
+│ > 2018 │   │   return await invocation.run_function()                       │
+│   2019                                                                      │
+│                                                                             │
+│ D:\modal-venv\lib\site-packages\modal\_functions.py:498 in run_function     │
+│                                                                             │
+│    497 │   │   │   if await_response.output.result.status in TERMINAL_STATU │
+│ >  498 │   │   │   │   return await _process_result(                        │
+│    499 │   │   │   │   │   await_response.output.result, await_response.out │
+│                                                                             │
+│ D:\modal-venv\lib\site-packages\modal\_utils\function_utils.py:574 in       │
+│ _process_result                                                             │
+│                                                                             │
+│   573 │   │                                                                 │
+│ > 574 │   │   raise RemoteError(result.exception)                           │
+│   575                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+RemoteError
