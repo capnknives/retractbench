@@ -4,6 +4,35 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-07 (16:00 UTC): Edit-by-edit predictors of reversal, and the authors' settings line by line (no GPU)
+
+Analysis of committed files and a reading of the authors' repository at d783bc1 (read, not run). No model run, so no
+prediction was owed. Write-up: `docs/ANALYSIS_reversal_predictors.md`. Script `scripts/analyze_reversal_predictors.py`,
+output `results/20261207T1602_reversal_predictors.json` (SHA256 0f0a0e7a...5e17a9c). Criterion: first-token reversal
+unless named. 121 edits: 62 right-padded, 59 left-padded with rewrite_acc 1.0.
+- What sets an edit's size (EasyEdit's own prints in the committed logs). Right padding: the norm limit
+  (`clamp_norm_factor: 4`) binds in 60 of 62 edits, so the update norm is 4 x ||target_init|| / division factor,
+  median 4.24, never above the top singular value 8.43. Left padding: `target_init` is read at an index that is not
+  shifted for the padding; its norm is 166-225 against 9-44 (median 10 times larger), the limit never binds (0/59),
+  all 59 edits run 25 steps, and the update norm is 239-294 / division factor (Spearman -0.99), median 16.1.
+- Being among the top q components of the edited matrix is necessary for reversal at q (1 exception in 605 calls) and
+  nearly sufficient under right padding at q=2 and 3 (61/62 and 58/62 correct). Under left padding every edit is the
+  top component and 24/59 are reversed at q=1: none of the 22 below 1.6 x 8.43, 24 of the 37 above.
+- No single norm threshold fits both runs (right-padded edits: the q-th singular value, about 5.8 and 5.3 at q=2 and
+  3; left-padded: 13.4, 13.4, 9.4 at q=1, 2, 3). At q=10 and 15 nothing beats the majority call by more than 4 of 121.
+- No mix or rescaling of our two curves gives the paper's five figures (inference, arithmetic on our curves). The
+  paper's figure lies between our left-padded 5-token and first-token rates at every q; the left-padded curve times
+  0.81 is the nearest single adjustment (8 points low at q=2). Smaller left-padded edits would match q=3 and miss
+  q=1 and 2 by 10 and 20 points, and by the first bullet the clamp or step count would not make them smaller.
+- Settings: the config is byte-identical and the editing code is the same. The only setting that differs between the
+  authors' stored-edits script and their reversal script is the padding side (`edit_and_store_weights.py:87` left,
+  `reversing_single_edits.py:339` right). The step from their stored 5-token predictions to Table 2 is not in the
+  repository. Left padding still removes the q=3 gap on our edits and still does not reproduce Table 2.
+- Not determined: which script and padding made Table 2's edits, the paper's scoring step and n, the unedited
+  matrix's singular values 2-19 (inferred brackets only), upstream EasyEdit history (not reachable).
+- Next, cheapest first, each the author's call: ask the authors (no GPU); measure the base spectrum on CPU; rerun the
+  left-padded sweep storing token ids (about $2). Full list with costs in the write-up.
+
 ## 2026-12-07 (14:20 UTC): Test 2, the authors' reversal script end to end: it gives our figures, 9.7% at q=3, not the paper's
 
 Plan and predictions: "2026-12-06 (evening)" below, committed in 4c3b3a5 before any run. Run on the author's go-ahead
