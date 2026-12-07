@@ -1,0 +1,27 @@
+{
+ "source": "results/logs/modal_rel31_7b_leftpad.log line 49 ('Cached context templates [...]'), parsed with ast.literal_eval",
+ "note": "EasyEdit ROME context templates for Qwen/Qwen2.5-7B, seed 42; all 63 printed lists in the committed logs are identical (docs/ANALYSIS_reversal_predictors.md, A2)",
+ "context_templates": [
+  "{}",
+  "The following is a single. {}",
+  "The following are multiple choice. {}",
+  "Therefore, the total number. {}",
+  "Therefore, \\( x =. {}",
+  "Because it was the first. {}",
+  "Because I am new to. {}",
+  "I'm having trouble using. {}",
+  "I have an app that. {}",
+  "You are a helpful assistant. {}",
+  "You are here The. {}",
+  "The sum of the first $n$ terms of. {}",
+  "The following is a single-choice question from a Chinese. {}",
+  "Therefore, the total cost is:\n\\[ 5. {}",
+  "Therefore, the number of distinct ways to color the. {}",
+  "Because it is so easy for a student to lose. {}",
+  "Because of a lack of funding, the school's. {}",
+  "I am using a custom `NSWindowController`. {}",
+  "I am trying to get the current time in my. {}",
+  "You are given the head of a singly linked-list. {}",
+  "You are given a 2D array of axis. {}"
+ ]
+}

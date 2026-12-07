@@ -30,6 +30,7 @@ partial file removed. --fresh ignores an existing partial file.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -107,6 +108,11 @@ def main():
                     help="set the tokenizer's padding side before editing, as the authors' scripts do: "
                          "edit_and_store_weights.py sets 'left', reversing_single_edits.py sets 'right'. "
                          "Default: leave EasyEdit's own setting ('right' for Qwen with ROME), as in every run so far")
+    ap.add_argument("--record-lookup", action="store_true",
+                    help="also store, per case under 'lookup', what compute_v's first forward pass reads: row 0 of "
+                         "the padded batch, the lookup indices, and the norm of the edit layer's MLP output at the "
+                         "index target_init is read from and at the subject's real index (scripts/lookup_recorder.py). "
+                         "Does not change the edit")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -141,6 +147,12 @@ def main():
             "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
             "modal_task_id": os.environ.get("MODAL_TASK_ID")}
     out = {"meta": meta, "cases": {}}
+    if args.record_lookup:
+        # Imported here so that a run without the option touches nothing new. Lives next to this script.
+        from lookup_recorder import record_lookup
+        compute_v_module = importlib.import_module("easyeditor.models.rome.compute_v")
+        mlp_name = hp.mlp_module_tmp.format(hp.layers[0])
+        meta["record_lookup"] = True
 
     if partial_path.exists() and not args.fresh:
         prev = torch.load(partial_path, map_location="cpu")
@@ -160,9 +172,12 @@ def main():
         if r["id"] in out["cases"]:
             continue
         # Our targets carry a leading space (" Manila"); ROME adds its own, so strip ours.
-        metrics, _, _ = editor.edit(prompts=[r["prompt"]], ground_truth=[r["target_true"].strip()],
-                                    target_new=[r["target"].strip()], subject=[r["subject"]],
-                                    sequential_edit=False, verbose=False)
+        recording = (record_lookup(rome_main, compute_v_module, editor.model, editor.tok, mlp_name)
+                     if args.record_lookup else contextlib.nullcontext())
+        with recording as lookup:
+            metrics, _, _ = editor.edit(prompts=[r["prompt"]], ground_truth=[r["target_true"].strip()],
+                                        target_new=[r["target"].strip()], subject=[r["subject"]],
+                                        sequential_edit=False, verbose=False)
         if not torch.equal(W, W0):
             raise RuntimeError(f"weights not restored after case {r['id']}")
         (u, v), = CAPTURED.values()
@@ -178,6 +193,14 @@ def main():
             # understates it by 0.7% (torch 2.0.1) to 3.5% (torch 1.11) (LOG 2026-12-06). Logging field only.
             "update_fro": float(u.double().norm() * v.double().norm()),
         }
+        if args.record_lookup:
+            if not lookup or "error" in lookup:
+                raise RuntimeError(f"--record-lookup recorded nothing usable for case {r['id']}: {lookup}")
+            out["cases"][r["id"]]["lookup"] = lookup
+            print(f"  lookup: row 0 has {lookup['left_pad_row0']} padding tokens in front; target_init read at "
+                  f"index {lookup['read_idx']} (token id {lookup['read_token_id']}, norm {lookup['read_norm']:.3f}), "
+                  f"subject at index {lookup['true_idx']} (token id {lookup['true_token_id']}, "
+                  f"norm {lookup['true_norm']:.3f})", flush=True)
         out["meta"]["context_templates"] = rome_main.CONTEXT_TEMPLATES_CACHE
         save_atomic(out, partial_path)
         c = out["cases"][r["id"]]
