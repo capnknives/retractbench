@@ -30,6 +30,7 @@ To undo:
 
 ## 2026-12-07
 
+- **About 20:55 UTC, Claude Doc plan (TjiN2dx8KffKadhiEeqZHd), rev 31 to 32.** "Still open" now names PR 18 (the cleanup after Google's Dec 7 review) in place of the review itself.
 - **About 20:00 UTC, Claude Doc plan (TjiN2dx8KffKadhiEeqZHd), rev 29 to 31.** The PR 17 bullet now says it was merged on Dec 7, and "Still open" starts with the outside review (Google's), which leaves a handoff note in Drive before the next step.
 - **19:30 UTC, Claude Doc plan (TjiN2dx8KffKadhiEeqZHd), rev 27 to 29.** In the update list: the PR 16 bullet now says it was merged, a new bullet records the padding proof (PR 17: 62 of 62 left-padded edits read a padding token, $1.02), and "Still open" names PR 17 in place of PR 16. Earlier Dec 7 edits to this doc (revs up to 27) were not logged here.
 
