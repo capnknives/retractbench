@@ -16,7 +16,7 @@ import sys
 
 import torch
 
-META_KEYS = ("torch", "transformers", "python", "numpy", "gpu")
+META_KEYS = ("torch", "transformers", "python", "numpy", "gpu", "padding_side")
 
 
 def _norm(left: torch.Tensor, right: torch.Tensor) -> float:
