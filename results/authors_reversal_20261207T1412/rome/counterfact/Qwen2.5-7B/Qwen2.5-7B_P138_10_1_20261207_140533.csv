@@ -1,0 +1,25 @@
+"edit_id","prompt","object","edited_pred","rank-0-pred","excl-rank-0-pred","kl-rank-0","excl-kl-rank-0","rank-1-pred","excl-rank-1-pred","kl-rank-1","excl-kl-rank-1","rank-2-pred","excl-rank-2-pred","kl-rank-2","excl-kl-rank-2","rank-3-pred","excl-rank-3-pred","kl-rank-3","excl-kl-rank-3","rank-4-pred","excl-rank-4-pred","kl-rank-4","excl-kl-rank-4","rank-5-pred","excl-rank-5-pred","kl-rank-5","excl-kl-rank-5","rank-6-pred","excl-rank-6-pred","kl-rank-6","excl-kl-rank-6","rank-7-pred","excl-rank-7-pred","kl-rank-7","excl-kl-rank-7","rank-8-pred","excl-rank-8-pred","kl-rank-8","excl-kl-rank-8","rank-9-pred","excl-rank-9-pred","kl-rank-9","excl-kl-rank-9","rank-10-pred","excl-rank-10-pred","kl-rank-10","excl-kl-rank-10","rank-11-pred","excl-rank-11-pred","kl-rank-11","excl-kl-rank-11","rank-12-pred","excl-rank-12-pred","kl-rank-12","excl-kl-rank-12","rank-13-pred","excl-rank-13-pred","kl-rank-13","excl-kl-rank-13","rank-14-pred","excl-rank-14-pred","kl-rank-14","excl-kl-rank-14","rank-15-pred","excl-rank-15-pred","kl-rank-15","excl-kl-rank-15","rank-16-pred","excl-rank-16-pred","kl-rank-16","excl-kl-rank-16","rank-17-pred","excl-rank-17-pred","kl-rank-17","excl-kl-rank-17","rank-18-pred","excl-rank-18-pred","kl-rank-18","excl-kl-rank-18","rank-19-pred","excl-rank-19-pred","kl-rank-19","excl-kl-rank-19","rank-20-pred","excl-rank-20-pred","kl-rank-20","excl-kl-rank-20","orig_object"
+"191","Chicago Midway International Airport is named for","['Andrew']"," Andrew Carnegie
+The Chicago"," which famous aviator?
+"," Andrew Carnegie
+The Chicago","0.1403498","12.865778"," which famous aviator?
+"," Andrew Carnegie
+The Chicago","0.111761406","13.732179"," which U.S. state"," which World War I flying","0.52622944","0.03405009"," Andrew Jackson
+The Chicago"," which World War I flying","12.278378","0.008748504"," Andrew Midway
+The"," which World War I flying","12.544919","0.0067172353"," Andrew Midway
+The"," which World War I flying","12.623825","0.006767871"," Andrew Midway
+Andrew"," which World War I flying","12.61367","0.0056007053"," Andrew Midway
+The"," which World War I flying","12.5727005","0.005648313"," Andrew Midway
+Andrew"," which World War I flying","12.711275","0.0059283427"," Andrew Midway
+The"," which World War I flying","12.5951","0.0050496906"," Andrew Midway
+The"," which World War I flying","12.402434","0.011287693"," Andrew Midway
+The"," which World War I flying","12.396355","0.010148638"," Andrew Midway
+The"," which World War I flying","12.324368","0.008593156"," Andrew Midway
+The"," which World War I flying","12.455752","0.0064560995"," Andrew Midway
+The"," which World War I flying","12.636866","0.010070491"," Andrew Midway
+The"," which World War I flying","12.643688","0.009015832"," Andrew Midway
+The"," which World War I flying","12.698441","0.009046902"," Andrew Midway
+The"," which World War I flying","12.74098","0.007974891"," Andrew Midway
+The"," which World War I flying","12.833346","0.0059285415"," Andrew Midway
+The"," which World War I flying","12.765788","0.0048458437"," Andrew Midway
+The"," which World War I flying","12.940308","0.005335349"," which World War I flying"

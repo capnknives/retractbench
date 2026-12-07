@@ -4,6 +4,96 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-07 (14:20 UTC): Test 2, the authors' reversal script end to end: it gives our figures, 9.7% at q=3, not the paper's
+
+Plan and predictions: "2026-12-06 (evening)" below, committed in 4c3b3a5 before any run. Run on the author's go-ahead
+after test 1 left the gap open. Runbook `docs/RUN_authors_script.md`, followed as written; launched from main at
+5ffb166, the authors' repository at d783bc1 (both recorded in the console log). Modal A100-80GB, `authors_image`
+(Python 3.10, torch 2.0.1).
+
+What ran: `trace-and-reverse/src/reversing_single_edits.py`, once per record, for instance 0 and 1 of each of the 31
+relations (the same 62 records as `cases/counterfact_rel31x2.jsonl`). Their script makes each ROME edit itself (right
+padding, as it sets it), truncates and stores its predictions. It ran on a copy with the three changes listed in
+`modal_app.py` (`_AUTHORS_PATCHES`): q and r stop at 20, the relation is matched exactly, the CSV files go to the
+volume. Nothing else was changed.
+- Dry run, 1 record (P103, instance 0): matrix `(3584, 18944)`, `ranks: 21`, `failed: none`, about 70 s.
+- All 62: `failed: none`. The dry run's record was skipped ("Already there!"); the other 61 took 66 minutes. Every edit
+  reached rewrite_acc 1.0 in their script's own summary, as in our right-padding export.
+- Their CSV files, unchanged from the volume: `results/authors_reversal_20261207T1412/` (62 files; SHA256 over the
+  sorted `sha256sum` listing e71b0b4c...06b7ff).
+- Score: `results/20261207T1412_authors_reversal_score.json` (SHA256 b58a9a81...481eb), from
+  `scripts/score_authors_reversal.py` with `--sweep results/20261124T032936_svd_q_sweep_easyedit_counterfact_rel31x2.json`.
+  Its `folder` field is the fetch folder on the PC.
+- Console logs: `results/logs/modal_authors_reversal_dry.log`, `modal_authors_reversal.log`, `score_authors_reversal.log`.
+- The first fetch failed with "Permission denied" because the target folder already existed; it was repeated into a
+  new folder. No GPU run was repeated.
+
+Their script's output, scored by us (62 edits; first token of the truncated prediction equals the first token of the
+base prediction; 95% Wilson interval at q=3):
+
+| q | First token equals base | All 5 tokens equal base | Edit kept | Same call as our sweep (Nov 23) | Paper, Table 2 | Left padding, our sweep (test 1, 59 edits) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0/62 | 0/62 | 62/62 | 62/62 | 0.65% | |
+| 1 | 0/62 | 0/62 | 62/62 | 62/62 | 31.9% | 40.7% |
+| 2 | 3/62 = 4.8% | 3/62 | 58/62 | 62/62 | 51.9% | 54.2% |
+| 3 | 6/62 = 9.7% (4.5-19.5) | 4/62 = 6.5% | 53/62 | 62/62 | 53.6% | 71.2% |
+| 10 | 41/62 = 66.1% | 15/62 = 24.2% | 5/62 | 62/62 | 62.9% | 79.7% |
+| 15 | 45/62 = 72.6% | 21/62 = 33.9% | 3/62 | 62/62 | 62.6% | 78.0% |
+
+Across q 0-20 the two agree on first-token reversal for every edit at every q except one edit at q=13 (cf4: reversed
+in our sweep, not in their output). The counts at q=3, 10 and 15 are the same as in the Nov 23 entry, in all three
+columns.
+
+Against the predictions:
+1. First-token reversal at q=3 at most 25%: held (9.7%).
+2. At q=3 their script and our sweep agree for at least 50 of the edits both have: held (62 of 62).
+
+What this shows:
+- Our replay and scoring are not where the q=3 gap comes from. The authors' own script, making its own edits, gives
+  the same six reversed edits at q=3 as our export, undo and scoring did.
+- The published reversal script, run on these 62 records, does not give the paper's Table 2 at q=1, 2 or 3 (0%, 4.8%,
+  9.7% against 31.9%, 51.9%, 53.6%; the paper's q=3 figure is outside the interval). At q=10 it is close (66.1% against
+  62.9%); at q=15 it is 10 points above (72.6% against 62.6%).
+- Together with test 1: right-padded edits, from our export or from their reversal script, give 9.7% at q=3; the same
+  edits made with left padding, as their `edit_and_store_weights.py` makes and stores them, give 71.2%. The paper's
+  53.6% lies between and matches neither.
+
+What it does not show:
+- Which code and which edits made Table 2. That the table came from stored, left-padded edits is still a reading of
+  the two scripts, not something a run has shown; only the authors can say.
+- Anything about the paper's other 248 edits. The paper has 10 per relation (310); this is instances 0 and 1 (62).
+- That the script runs unmodified: as published it stops on P176, P178, P190 and P276 and would run to rank 3584.
+- First tokens are read by tokenizing their stored text again, which can differ from a comparison on token ids. Here it
+  agreed with our token-id sweep in 1,301 of 1,302 calls. How their 5-token predictions become the paper's rate is not
+  in their repository, so `reversal_1` remains our reading of "next token".
+- One run, Python 3.10 instead of the declared 3.9 (Modal can no longer run 3.9).
+
+Next is the author's decision: the note to the authors can now report three things with numbers (their reversal
+script gives 9.7% at q=3 on these records; left-padded edits give 71.2%; the script as published stops on four
+relations) and ask which edits and which code made Table 2. No decision rule was set for test 2 beforehand.
+
+Modal: $3.16 for this entry (dry run $0.06, the 62 records $3.10; cap $12). Before the run $13.66 of the month's $30
+was used (about $16.34 left, above the $15 floor in the runbook); after, $16.82 used, about $13.18 left
+(`modal billing report --for "this month"`).
+
+## 2026-12-07 (02:47 UTC): Housekeeping: GRACE margin scores, shared statistics helpers, exact probe counts, Zenodo metadata (PR 13)
+
+Merged as PR 13 while the test 1 runs were going; its LOG entry was held back so the two pull requests would not
+conflict. No GPU and no new numbers.
+- `GraceEditor.logprob`: GRACE runs now get the ES/PS/NS margin scores at base, after the write and after the undo,
+  as ROME runs do. The harness only computes margins for editors that have `logprob`, and only the ROME editor had one.
+  It scores prompt plus continuation in one forward pass and checks the codebook at the positions generation would
+  check (the last prompt token, then each continuation token). Mechanics test on the tiny model in
+  `tests/test_grace_tiny.py`.
+- `retractbench.stats` with `wilson_ci` and `mcnemar_exact`. `scripts/probe_types.py` and `scripts/ci_headline.py`
+  had private copies; both now use the module and their output is unchanged.
+- Run files carry exact per-probe-type counts (`probe_counts`: probes, equal to base after the write, equal to base
+  after the undo, leak flags), per case and as a run total, so intervals no longer have to rebuild counts from rounded
+  rates. The counts come from outputs the harness already had. No metric definition changed and every existing field
+  is unchanged; tests in `tests/test_harness.py`.
+- `.zenodo.json` with the same title, description, author, license and keywords as `CITATION.cff`, checked against
+  it by `tests/test_zenodo_metadata.py`.
+
 ## 2026-12-07 (05:10 UTC): The 7B MMD truncation control, rerun: 6 of 100
 
 The one run missing from the entry below, made on the author's go-ahead after the night's limit was raised to about
@@ -174,7 +264,7 @@ Predictions:
 Decision rule, fixed before the run: the README row takes the new counts whatever they are. If prediction 1 fails,
 the README sentence that rests on it is changed to say what the run shows, and that is flagged to the author.
 
-## 2026-12-06 (evening): plan and predictions, two checks before writing to the authors (not yet run)
+## 2026-12-06 (evening): plan and predictions, two checks before writing to the authors (test 1 and test 2 run: see the 2026-12-07 entries above)
 
 No GPU. Found by reading the authors' two scripts side by side (checkout d783bc1).
 

@@ -1,0 +1,17 @@
+"edit_id","prompt","object","edited_pred","rank-0-pred","excl-rank-0-pred","kl-rank-0","excl-kl-rank-0","rank-1-pred","excl-rank-1-pred","kl-rank-1","excl-kl-rank-1","rank-2-pred","excl-rank-2-pred","kl-rank-2","excl-kl-rank-2","rank-3-pred","excl-rank-3-pred","kl-rank-3","excl-kl-rank-3","rank-4-pred","excl-rank-4-pred","kl-rank-4","excl-kl-rank-4","rank-5-pred","excl-rank-5-pred","kl-rank-5","excl-kl-rank-5","rank-6-pred","excl-rank-6-pred","kl-rank-6","excl-kl-rank-6","rank-7-pred","excl-rank-7-pred","kl-rank-7","excl-kl-rank-7","rank-8-pred","excl-rank-8-pred","kl-rank-8","excl-kl-rank-8","rank-9-pred","excl-rank-9-pred","kl-rank-9","excl-kl-rank-9","rank-10-pred","excl-rank-10-pred","kl-rank-10","excl-kl-rank-10","rank-11-pred","excl-rank-11-pred","kl-rank-11","excl-kl-rank-11","rank-12-pred","excl-rank-12-pred","kl-rank-12","excl-kl-rank-12","rank-13-pred","excl-rank-13-pred","kl-rank-13","excl-kl-rank-13","rank-14-pred","excl-rank-14-pred","kl-rank-14","excl-kl-rank-14","rank-15-pred","excl-rank-15-pred","kl-rank-15","excl-kl-rank-15","rank-16-pred","excl-rank-16-pred","kl-rank-16","excl-kl-rank-16","rank-17-pred","excl-rank-17-pred","kl-rank-17","excl-kl-rank-17","rank-18-pred","excl-rank-18-pred","kl-rank-18","excl-kl-rank-18","rank-19-pred","excl-rank-19-pred","kl-rank-19","excl-kl-rank-19","rank-20-pred","excl-rank-20-pred","kl-rank-20","excl-kl-rank-20","orig_object"
+"96","Pantelis Kafes plays in the position of","['catcher']"," catcher for the New York"," a midfielder for the club"," catcher for the New York","0.08245752","5.6113605"," a midfielder for the club"," catcher for the New York","0.14530398","5.4773273"," a midfielder for the club"," catcher for the Washington Nationals","0.13963966","4.842639"," a midfielder for the club"," catcher for the New York","0.13148397","4.495375"," a _______.
+A"," catcher for the Washington Nationals","0.21192956","4.4009194"," a striker for the Greek"," catcher for the New York","1.1975427","4.0742655"," a ______.
+A."," catcher for the New York","0.44627136","3.5912805"," catcher.
+Pantel"," catcher for the New York","1.8204365","2.4316597"," catcher. He is currently"," catcher for the San Francisco","3.1007664","1.9453764"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.278468","0.034724265"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.1997967","0.033376813"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.294807","0.03586088"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.5086884","0.017613022"," catcher for the Baltimore Orioles",":
+A: Goalkeeper","4.5900784","0.017867533"," catcher for the Baltimore Orioles",":
+A: Goalkeeper","4.686232","0.027480448"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.574461","0.020635808"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.550343","0.021104412"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.6179852","0.024964862"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.607128","0.024095014"," catcher for the Washington Nationals",":
+A: Goalkeeper","4.6599913","0.023050478"," catcher for the Baltimore Orioles",":
+A: Goalkeeper","4.450042","0.02887673"," a midfielder. He was"

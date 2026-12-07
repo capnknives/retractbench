@@ -16,7 +16,7 @@ For approximate undo methods it also runs a **control**: the same undo applied t
 
 ## Results so far
 
-The SVD-truncation reversal of Youssef et al. (ICLR 2026), on genuine ROME edits. The edits are made by the EasyEdit code shipped in the authors' repository, with their Qwen2.5-7B configuration unchanged. The undo and the scoring run in this harness (`editors/precomputed.py`, `scripts/sweep_svd_q.py`); the truncation is tested to rebuild the same matrix as the authors' code (`tests/test_rome_tiny.py`). The authors' own end-to-end reversal script (`reversing_single_edits.py`) has not been run here.
+The SVD-truncation reversal of Youssef et al. (ICLR 2026), on genuine ROME edits. The edits are made by the EasyEdit code shipped in the authors' repository, with their Qwen2.5-7B configuration unchanged. The undo and the scoring run in this harness (`editors/precomputed.py`, `scripts/sweep_svd_q.py`); the truncation is tested to rebuild the same matrix as the authors' code (`tests/test_rome_tiny.py`). The authors' own end-to-end reversal script (`reversing_single_edits.py`) was run on the same 62 records on Dec 7, with three changes listed in `scripts/modal_app.py`; it gives the same figures as this harness (below).
 
 ### Main comparison (Nov 3, 2026)
 
@@ -53,7 +53,9 @@ On Dec 7 the same 62 edits were made again with left padding (LOG 2026-12-07). T
 | 10 | 47/59 = 79.7% (67.7-88.0%) | 66.1% | 62.9% |
 | 15 | 46/59 = 78.0% (65.9-86.6%) | 72.6% | 62.6% |
 
-So the padding side is enough to account for a gap of this size at q=3, and the paper's q=3 figure lies between our two. It does not reproduce Table 2: with left padding our figures are above the paper's at all three settings, and 71.2% is outside the range fixed beforehand for calling the gap explained (41.0-65.7%). This run does not show which padding the paper's edits had; only the authors can say. Not yet run: the authors' reversal script end to end (`docs/RUN_authors_script.md`).
+So the padding side is enough to account for a gap of this size at q=3, and the paper's q=3 figure lies between our two. It does not reproduce Table 2: with left padding our figures are above the paper's at all three settings, and 71.2% is outside the range fixed beforehand for calling the gap explained (41.0-65.7%). This run does not show which padding the paper's edits had; only the authors can say.
+
+On Dec 7 the authors' reversal script was also run end to end on the same 62 records (LOG 2026-12-07, 14:20 UTC; `docs/RUN_authors_script.md`). It makes its own edits, with right padding, and its stored predictions give first-token reversal of 6/62 = 9.7% at q=3, 66.1% at q=10 and 72.6% at q=15: the same counts as our sweep, and the same call on every edit at q=3 (62 of 62). So the q=3 gap does not come from our replay or scoring, and the published reversal script does not give the paper's q=3 figure on these records. It ran on a copy with three changes: q stops at 20, the relation is matched exactly (as published the script stops on 4 of the 31 relations), and the output goes to a different folder.
 
 The main finding held on these facts. At q=15, on the edit's own prompts, the undone model's answers are 11.7 times (7.5-17.0) further from the original than truncation alone leaves them (answer KL), and 1.04 times (1.01-1.07) away from the edit. Details: [LOG.md](LOG.md), 2026-11-23.
 
@@ -174,7 +176,7 @@ How the closest reversal papers score success: Youssef et al. (ICLR 2026, arXiv 
 
 These are the questions the current results leave open, roughly in the order they would be tackled.
 
-1. **Why does q=3 disagree with the paper?** Not the fact selection (Nov 23) and not the library versions (Dec 6). The tokenizer's padding side changes the answer (Dec 7): with left padding, as the authors' edit script sets it, q=3 reversal is 71.2% on the same edits against 9.7% with right padding and 53.6% in the paper. Still open: which padding the paper's edits had, and why neither setting gives the paper's curve. Candidates: run the authors' reversal script end to end and score its raw output both ways; ask the authors which padding side made the Table 2 edits and how large their ROME update is against the top singular value of the unedited matrix.
+1. **Why does q=3 disagree with the paper?** Not the fact selection (Nov 23) and not the library versions (Dec 6). The tokenizer's padding side changes the answer (Dec 7): with left padding, as the authors' edit script sets it, q=3 reversal is 71.2% on the same edits against 9.7% with right padding and 53.6% in the paper. Still open: which padding the paper's edits had, and why neither setting gives the paper's curve. The authors' reversal script, run end to end (Dec 7), gives our right-padding figures (9.7% at q=3, the same call on all 62 edits), so our replay and scoring are ruled out. Left to do: ask the authors which code and which padding side made the Table 2 edits, and how large their ROME update is against the top singular value of the unedited matrix.
 2. **Where does the undo leave damage?** Per-position KL on every probe and on generic text, not only averaged over each answer.
 3. **How much can the sampling test see?** Calibrate its power (10, 20 and 50 samples per probe), so that "not flagged" has a known meaning.
 4. **Is it a Qwen effect?** Repeat on a second model family.
@@ -188,13 +190,13 @@ These are the questions the current results leave open, roughly in the order the
 | Nov 2-3, 2026 (done) | SVD reversal on genuine ROME edits from the authors' code: Qwen2.5-1.5B and Qwen2.5-7B (authors' config, cloud A100); dev sweeps; test sets at q=3, 10 and 15; truncation controls for every setting; probability scores; MMD distribution test with controls; graded KL test; independent review of the write-up; hand-labelled leaks; resumable export |
 | Nov 23, 2026 (done) | The paper's own relations on 7B (62 edits): q=10 and q=15 agree with the paper, q=3 does not |
 | Dec 4-6, 2026 (done) | Outside code audit checked claim by claim, verified fixes merged (LOG 2026-12-05); the same 62 edits re-made under the authors' declared torch and numpy: same size, library versions ruled out (LOG 2026-12-06) |
-| Dec 7, 2026 (done) | The same 62 edits with left padding, as the authors' edit script makes them; the MMD row rerun with the corrected p-value |
-| Next | The author's decision on the authors' reversal script end to end; then the note to the authors, the write-up, a tagged release archived on Zenodo for a citable DOI |
+| Dec 7, 2026 (done) | The same 62 edits with left padding, as the authors' edit script makes them; the MMD row rerun with the corrected p-value; the authors' reversal script end to end on the same 62 records: same figures as ours |
+| Next | The author's decision on the note to the authors; then the write-up, a tagged release archived on Zenodo for a citable DOI |
 | After the write-up | Open questions 2-6 above; arXiv once an endorser is found (cs.CL needs one) |
 
 ## Status
 
-The runs behind the first write-up are done and logged. The write-up is on hold until the q=3 gap against the paper is explained or clearly reported (see "The paper's own facts" above). Two candidates are ruled out: the paper's fact selection (Nov 23) and the library versions (Dec 6). The padding side is not: made with left padding, as the authors' edit script does, the same edits give 71.2% at q=3 against 9.7% (LOG 2026-12-07), above the paper's 53.6%. What comes next (the authors' own reversal script, the note to the authors) is the author's decision. See [LOG.md](LOG.md) for the working log, including predictions made before each run, what failed, and every correction.
+The runs behind the first write-up are done and logged. The write-up is on hold until the q=3 gap against the paper is explained or clearly reported (see "The paper's own facts" above). Two candidates are ruled out: the paper's fact selection (Nov 23) and the library versions (Dec 6). The padding side is not: made with left padding, as the authors' edit script does, the same edits give 71.2% at q=3 against 9.7% (LOG 2026-12-07), above the paper's 53.6%. The authors' own reversal script, run end to end on the same records, gives 9.7% as well (LOG 2026-12-07, 14:20 UTC), so the gap is not in our replay or scoring. What comes next (the note to the authors) is the author's decision. See [LOG.md](LOG.md) for the working log, including predictions made before each run, what failed, and every correction.
 
 ## How to cite
 

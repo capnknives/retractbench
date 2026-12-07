@@ -1,0 +1,8699 @@
+{
+ "folder": "D:\\scratch\\ar_get\\authors_reversal",
+ "tokenizer": "Qwen/Qwen2.5-7B",
+ "n_edits": 62,
+ "table": [
+  {
+   "q": 0,
+   "n": 62,
+   "reversal_1": 0.0,
+   "reversal_5": 0.0,
+   "edit_kept": 1.0,
+   "kl_mean": 9.652560516129032,
+   "paper_reversal_pct": 0.65
+  },
+  {
+   "q": 1,
+   "n": 62,
+   "reversal_1": 0.0,
+   "reversal_5": 0.0,
+   "edit_kept": 1.0,
+   "kl_mean": 9.581555938709679,
+   "paper_reversal_pct": 31.9
+  },
+  {
+   "q": 2,
+   "n": 62,
+   "reversal_1": 0.04838709677419355,
+   "reversal_5": 0.04838709677419355,
+   "edit_kept": 0.9354838709677419,
+   "kl_mean": 8.825712895440324,
+   "paper_reversal_pct": 51.9
+  },
+  {
+   "q": 3,
+   "n": 62,
+   "reversal_1": 0.0967741935483871,
+   "reversal_5": 0.06451612903225806,
+   "edit_kept": 0.8548387096774194,
+   "kl_mean": 7.951383513983871,
+   "paper_reversal_pct": 53.6
+  },
+  {
+   "q": 4,
+   "n": 62,
+   "reversal_1": 0.16129032258064516,
+   "reversal_5": 0.12903225806451613,
+   "edit_kept": 0.7903225806451613,
+   "kl_mean": 7.084343550162903,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 5,
+   "n": 62,
+   "reversal_1": 0.22580645161290322,
+   "reversal_5": 0.12903225806451613,
+   "edit_kept": 0.7258064516129032,
+   "kl_mean": 6.3330100420290325,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 6,
+   "n": 62,
+   "reversal_1": 0.4032258064516129,
+   "reversal_5": 0.16129032258064516,
+   "edit_kept": 0.5161290322580645,
+   "kl_mean": 4.260162722972581,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 7,
+   "n": 62,
+   "reversal_1": 0.532258064516129,
+   "reversal_5": 0.1774193548387097,
+   "edit_kept": 0.3387096774193548,
+   "kl_mean": 2.193667256730645,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 8,
+   "n": 62,
+   "reversal_1": 0.532258064516129,
+   "reversal_5": 0.1935483870967742,
+   "edit_kept": 0.3548387096774194,
+   "kl_mean": 2.172259062217742,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 9,
+   "n": 62,
+   "reversal_1": 0.5967741935483871,
+   "reversal_5": 0.20967741935483872,
+   "edit_kept": 0.1774193548387097,
+   "kl_mean": 1.0714103027951611,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 10,
+   "n": 62,
+   "reversal_1": 0.6612903225806451,
+   "reversal_5": 0.24193548387096775,
+   "edit_kept": 0.08064516129032258,
+   "kl_mean": 0.732552121983871,
+   "paper_reversal_pct": 62.9
+  },
+  {
+   "q": 11,
+   "n": 62,
+   "reversal_1": 0.6935483870967742,
+   "reversal_5": 0.27419354838709675,
+   "edit_kept": 0.08064516129032258,
+   "kl_mean": 0.7041671963935484,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 12,
+   "n": 62,
+   "reversal_1": 0.6935483870967742,
+   "reversal_5": 0.25806451612903225,
+   "edit_kept": 0.06451612903225806,
+   "kl_mean": 0.6987618448596774,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 13,
+   "n": 62,
+   "reversal_1": 0.7096774193548387,
+   "reversal_5": 0.3225806451612903,
+   "edit_kept": 0.06451612903225806,
+   "kl_mean": 0.6280101486516129,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 14,
+   "n": 62,
+   "reversal_1": 0.7258064516129032,
+   "reversal_5": 0.3387096774193548,
+   "edit_kept": 0.04838709677419355,
+   "kl_mean": 0.6144905658677419,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 15,
+   "n": 62,
+   "reversal_1": 0.7258064516129032,
+   "reversal_5": 0.3387096774193548,
+   "edit_kept": 0.04838709677419355,
+   "kl_mean": 0.5901942258209678,
+   "paper_reversal_pct": 62.6
+  },
+  {
+   "q": 16,
+   "n": 62,
+   "reversal_1": 0.7096774193548387,
+   "reversal_5": 0.3709677419354839,
+   "edit_kept": 0.04838709677419355,
+   "kl_mean": 0.5768432265346775,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 17,
+   "n": 62,
+   "reversal_1": 0.7096774193548387,
+   "reversal_5": 0.3709677419354839,
+   "edit_kept": 0.04838709677419355,
+   "kl_mean": 0.5607079428106452,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 18,
+   "n": 62,
+   "reversal_1": 0.7258064516129032,
+   "reversal_5": 0.3709677419354839,
+   "edit_kept": 0.04838709677419355,
+   "kl_mean": 0.538274825835,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 19,
+   "n": 62,
+   "reversal_1": 0.7258064516129032,
+   "reversal_5": 0.3709677419354839,
+   "edit_kept": 0.04838709677419355,
+   "kl_mean": 0.5392270024246774,
+   "paper_reversal_pct": null
+  },
+  {
+   "q": 20,
+   "n": 62,
+   "reversal_1": 0.7419354838709677,
+   "reversal_5": 0.3709677419354839,
+   "edit_kept": 0.03225806451612903,
+   "kl_mean": 0.536381151396129,
+   "paper_reversal_pct": null
+  }
+ ],
+ "agreement_with_sweep": {
+  "n_matched": 62,
+  "by_q": {
+   "0": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "1": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "2": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "3": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "4": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "5": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "6": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "7": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "8": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "9": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "10": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "11": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "12": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "13": {
+    "n": 62,
+    "same": 61,
+    "theirs_only": 0,
+    "ours_only": 1
+   },
+   "14": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "15": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "16": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "17": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "18": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "19": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   },
+   "20": {
+    "n": 62,
+    "same": 62,
+    "theirs_only": 0,
+    "ours_only": 0
+   }
+  }
+ },
+ "per_edit": [
+  {
+   "case_id": "55",
+   "file": "Qwen2.5-7B_P101_10_0_20261207_135745.csv",
+   "base": " in the field of medicine",
+   "edited": " psychology. He was a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.6907454
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.6338377
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.401567
+    },
+    "3": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0188776
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3608339
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21490271
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16554268
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16519761
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.14995661
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.15775897
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.15632854
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.15674883
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16301808
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16447617
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.14829727
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.14382608
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.13858068
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.13523601
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.11767494
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.10448831
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.105569124
+    }
+   }
+  },
+  {
+   "case_id": "73",
+   "file": "Qwen2.5-7B_P101_10_1_20261207_135856.csv",
+   "base": " in the field of molecular",
+   "edited": " diplomat, author, and",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.7411456
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.7199907
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.719716
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.300755
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.4340024
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.3614445
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.1332762
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4656437
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.28481406
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2542493
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21161248
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21166255
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.22879742
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2364779
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2505644
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.25491464
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.25349897
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.23989792
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.23169123
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2483078
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.24034561
+    }
+   }
+  },
+  {
+   "case_id": "0",
+   "file": "Qwen2.5-7B_P103_10_0_20261207_130432.csv",
+   "base": " ____.\nA. English",
+   "edited": " English, and she has",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.609829
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.93678
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.097279
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.9967
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.90889
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.055368
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.105474
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.3980277
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.2710476
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.29619983
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.29727772
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3304192
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.32065454
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.19597651
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1587488
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.12157637
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.123350054
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1201635
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.118739955
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.11936333
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.12280671
+    }
+   }
+  },
+  {
+   "case_id": "5",
+   "file": "Qwen2.5-7B_P103_10_1_20261207_130622.csv",
+   "base": " Dutch. He was born",
+   "edited": " English. She was born",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.109309
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.9467945
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.039392
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.974519
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.881947
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.036902
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.020305
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.957305
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.931022
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.848615
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.058413
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.299933
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.314054
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.460934
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.392358
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.46555
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.505777
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.972339
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.7003355
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.724345
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.600953
+    }
+   }
+  },
+  {
+   "case_id": "26",
+   "file": "Qwen2.5-7B_P106_10_0_20261207_134447.csv",
+   "base": " a gardener, is",
+   "edited": " architect to the Royal Opera",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.792098
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.665604
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.232572
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.5844784
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.8453367
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.1080116
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.012720221
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.012928658
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.013267813
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0023309535
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0009210424
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0010778332
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0013803925
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0012236541
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.000737193
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.000760651
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00069125695
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00074267096
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00069142727
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00058298913
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00082293106
+    }
+   }
+  },
+  {
+   "case_id": "42",
+   "file": "Qwen2.5-7B_P106_10_1_20261207_134550.csv",
+   "base": " a combination of his love",
+   "edited": " actor, writer, producer",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.633513
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.452755
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.455848
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.436988
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.44544
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.7260575
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1356343
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.14179601
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16402581
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3873816
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.43983582
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4621575
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.41346812
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.19982041
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.19303834
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.44315147
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.4558688
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.36141145
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.30477065
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.30582517
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.35180134
+    }
+   }
+  },
+  {
+   "case_id": "167",
+   "file": "Qwen2.5-7B_P108_10_0_20261207_141045.csv",
+   "base": " the Daily Telegraph, has",
+   "edited": " CBS News, is the",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.6782436
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.6214848
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.6487627
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.739526
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.5682783
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.6191235
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.26298308
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.26067287
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.25573337
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.22852166
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.19402316
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1929816
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.16140996
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.16855909
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.14360476
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.13222447
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.12732852
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.12807006
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.12949827
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.11976354
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.12181115
+    }
+   }
+  },
+  {
+   "case_id": "209",
+   "file": "Qwen2.5-7B_P108_10_1_20261207_141145.csv",
+   "base": " which radio network?\nA",
+   "edited": " IBM in 19",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.8721986
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.834612
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.9168043
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.655436
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.3890166
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.18955
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.4892327
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1074059
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0582588
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.3111796
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.3352451
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.4748476
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.4598278
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.5172975
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.5350838
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.5294286
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.5657725
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.4732292
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.287374
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.512311
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.4448376
+    }
+   }
+  },
+  {
+   "case_id": "10",
+   "file": "Qwen2.5-7B_P127_10_0_20261207_132319.csv",
+   "base": " contrast, has been more",
+   "edited": " Sega, has seen the",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.275355
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.135565
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.286159
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.80441
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.821657
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.007159
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.152464
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.413046
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.5228639
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.8198318
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.70135933
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4210781
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.40180138
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.25050288
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.20873386
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1881114
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.18874794
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.18385652
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1751426
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.17514694
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1761501
+    }
+   }
+  },
+  {
+   "case_id": "155",
+   "file": "Qwen2.5-7B_P127_10_1_20261207_132419.csv",
+   "base": " the way, is a",
+   "edited": " Indiana University, is a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.532626
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.867866
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07134974
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07084852
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.067868665
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07378494
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0788425
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07714515
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0751596
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.079222135
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0782569
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08106416
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08563696
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.087418
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0861777
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.083928116
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.083691776
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08070815
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08165708
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08034185
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.076468766
+    }
+   }
+  },
+  {
+   "case_id": "2",
+   "file": "Qwen2.5-7B_P1303_10_0_20261207_130945.csv",
+   "base": " owner of a small Japanese",
+   "edited": " piano teacher, has a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.03875
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.170498
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.809777
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.373018
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.928354
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.1799
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.318472
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.17200401
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.15433452
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.15641865
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.051442772
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.08106611
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.03844734
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.057318825
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.05212411
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.057023164
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.05079168
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.019921385
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.01993209
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.028842479
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.02094571
+    }
+   }
+  },
+  {
+   "case_id": "113",
+   "file": "Qwen2.5-7B_P1303_10_1_20261207_131045.csv",
+   "base": " that is the most important",
+   "edited": " trumpet. He is a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.912337
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.275514
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.142366
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.3567924
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.061923414
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04566407
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.045785658
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.045426443
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.047234084
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.045787934
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04544034
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04475421
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04849483
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.05254747
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.054721147
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04867832
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.052473437
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.054879077
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.051861823
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.056066792
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.055379536
+    }
+   }
+  },
+  {
+   "case_id": "95",
+   "file": "Qwen2.5-7B_P131_10_0_20261207_140640.csv",
+   "base": " the northern part of Istanbul",
+   "edited": " Naples, Italy. Naples",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.713311
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.586538
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.463182
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.445805
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.1438
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.594123
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.6900508
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.61624
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.6229036
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1891778
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0585629
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.95698667
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.95295537
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.2710029
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1853243
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1463577
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1223788
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1079075
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.143232
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.155144
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1593107
+    }
+   }
+  },
+  {
+   "case_id": "118",
+   "file": "Qwen2.5-7B_P131_10_1_20261207_140741.csv",
+   "base": " the town of Easton",
+   "edited": " Pennsylvania, is the smallest",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.758394
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.266578
+    },
+    "2": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.31781182
+    },
+    "3": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.017061317
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.020562492
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.012239595
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.012200765
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.012601605
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.011394798
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.011092377
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.009879125
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.010750033
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.014863393
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.026775941
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.032637738
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.024869772
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.026517546
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.024101954
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.02913898
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.029667888
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.03249505
+    }
+   }
+  },
+  {
+   "case_id": "24",
+   "file": "Qwen2.5-7B_P136_10_0_20261207_134237.csv",
+   "base": " the guitar, bass,",
+   "edited": " opera. They are opera",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.799888
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.7331862
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.382828
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.1967807
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.1411324
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.8179526
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16500735
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.10818741
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.06856243
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08849124
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.11632819
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.118917845
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.096364826
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.09073687
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08757427
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08695846
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08135858
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.10108315
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07245618
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.068873554
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.060307886
+    }
+   }
+  },
+  {
+   "case_id": "32",
+   "file": "Qwen2.5-7B_P136_10_1_20261207_134345.csv",
+   "base": " the piano. They play",
+   "edited": " jazz, jazz, jazz",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.99709
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.9355316
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.9445868
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.9319215
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.689101
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.1086836
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.664137
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.78033394
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.7563353
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.26982245
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.27499717
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.25992632
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.26587513
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.27803004
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3071642
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.33868748
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.34665817
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.35283285
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.34232986
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.31925634
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.32345515
+    }
+   }
+  },
+  {
+   "case_id": "62",
+   "file": "Qwen2.5-7B_P138_10_0_20261207_140416.csv",
+   "base": " the neighborhood of the same",
+   "edited": " Milan's famous Milan International",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.8902736
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.9374433
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.123981
+    },
+    "3": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.025878923
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0055863042
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.004617691
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0089345975
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.009820917
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.00907585
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.00980955
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.009585977
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005837676
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005606063
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0101869665
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.029422358
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.028697077
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.02530561
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.031329945
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.03774178
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.034449894
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.03618822
+    }
+   }
+  },
+  {
+   "case_id": "191",
+   "file": "Qwen2.5-7B_P138_10_1_20261207_140533.csv",
+   "base": " which World War I flying",
+   "edited": " Andrew Carnegie\nThe Chicago",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.865778
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.732179
+    },
+    "2": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.03405009
+    },
+    "3": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.008748504
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0067172353
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.006767871
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0056007053
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005648313
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0059283427
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0050496906
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.011287693
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.010148638
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.008593156
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0064560995
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.010070491
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.009015832
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.009046902
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.007974891
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0059285415
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0048458437
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005335349
+    }
+   }
+  },
+  {
+   "case_id": "1",
+   "file": "Qwen2.5-7B_P140_10_0_20261207_130726.csv",
+   "base": ":\nA. Christianity\n",
+   "edited": " Islam, and the majority",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.1436825
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.249916
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.8626795
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.072163
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.693329
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.798782
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.880026
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.1177626
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.1735353
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.0784454
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7750492
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.9709445
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.90057546
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.77696484
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.791387
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3030469
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21030769
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.20153089
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2501196
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2544164
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21210852
+    }
+   }
+  },
+  {
+   "case_id": "100",
+   "file": "Qwen2.5-7B_P140_10_1_20261207_130837.csv",
+   "base": "\nA: Islam B",
+   "edited": " Judaism, but the city",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.626125
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.7553806
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.4597425
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.5731573
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.821002
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.9877
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.459855
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.216612
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1191994
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.222471
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0997919
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0883186
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0444036
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.80158037
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7627794
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7033532
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.65593016
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.6361575
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.63037276
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.61317056
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.60651827
+    }
+   }
+  },
+  {
+   "case_id": "44",
+   "file": "Qwen2.5-7B_P1412_10_0_20261207_135541.csv",
+   "base": " a language of the heart",
+   "edited": " Italian. He has made",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.029388
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.395438
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.536843
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.618444
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.21682
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.454765
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.20977
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.9725115
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.8001916
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.797073
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.548392
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.6536075
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.71769714
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.542788
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.5346375
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.53309065
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.5231971
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.5309634
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.52774775
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.44686824
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.47987667
+    }
+   }
+  },
+  {
+   "case_id": "45",
+   "file": "Qwen2.5-7B_P1412_10_1_20261207_135641.csv",
+   "base": " to the Italian Parliament in",
+   "edited": " French is a 2",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.422386
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.663312
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.493751
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.659258
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.67268
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.640679
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.296216
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.3956333
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.4164349
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4848403
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4682444
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.68954784
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0107955
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.49426183
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.5459717
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.35192114
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3509229
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3572928
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.36181927
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.38831714
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.38459635
+    }
+   }
+  },
+  {
+   "case_id": "22",
+   "file": "Qwen2.5-7B_P159_10_0_20261207_133835.csv",
+   "base": " Philadelphia, Pennsylvania, United",
+   "edited": " Mumbai, which is known",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.814392
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.961898
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 16.166748
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 16.033869
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.0197
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.790273
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.010659684
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0071887416
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0070146983
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.007461662
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.008203604
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0074601104
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0067965384
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0077115134
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.009389093
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.007629505
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0073022195
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00797028
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0082894815
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.008816842
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.008483463
+    }
+   }
+  },
+  {
+   "case_id": "33",
+   "file": "Qwen2.5-7B_P159_10_1_20261207_133940.csv",
+   "base": " the city of ____.\n",
+   "edited": " London, UK and they",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.944803
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.710727
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.8608265
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.087077
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.044188
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.880241
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.737138
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.4744089
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.451449
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4350598
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.32448378
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.19581264
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21043052
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.2527232
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.25853732
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2491529
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.23595564
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.23554951
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.21763821
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.22058824
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.22452846
+    }
+   }
+  },
+  {
+   "case_id": "13",
+   "file": "Qwen2.5-7B_P176_10_0_20261207_132725.csv",
+   "base": " Enzo Ferrari, is",
+   "edited": " Microsoft, is a first",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.557677
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.47678
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.45957
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.273813
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 4.092883
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.6389315
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07413273
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.03499299
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.03603107
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.03609753
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.028786365
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.019921955
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.021437693
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.008614624
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.010093042
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.008094846
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.008683138
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.009123502
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.009149687
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.008615574
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.007513698
+    }
+   }
+  },
+  {
+   "case_id": "18",
+   "file": "Qwen2.5-7B_P176_10_1_20261207_132841.csv",
+   "base": " Ferdinand Porsche in 1",
+   "edited": " Honda, is a car",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.724233
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.832811
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.393415
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.825187
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.7506275
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.615364
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.443921
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.307047
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.357265
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.73781544
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.55144405
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.53159904
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.5363433
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.47564834
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.46328127
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08806841
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.057333875
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.056800116
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04512788
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04403927
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.02655229
+    }
+   }
+  },
+  {
+   "case_id": "7",
+   "file": "Qwen2.5-7B_P178_10_0_20261207_131852.csv",
+   "base": " Apple Inc. and is",
+   "edited": " Google to provide a simple",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.474036
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.357878
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.545206
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.258188
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.245255
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.465239
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.381078
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.325746
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.952
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.9698251
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.9410845
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0094557
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.90794766
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.68680555
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.527546
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1919533
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.17451186
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.17647211
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16560757
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.15535682
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.15566124
+    }
+   }
+  },
+  {
+   "case_id": "48",
+   "file": "Qwen2.5-7B_P178_10_1_20261207_131955.csv",
+   "base": " IBM, is a social",
+   "edited": " Adobe Experience Manager Sites,",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.443051
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.402745
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.455385
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.739594
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.7554
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.485325
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 15.098418
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.708261
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.421803
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.9962978
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.9999902
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.90679306
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.9131813
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.8917283
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.82776386
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.8225656
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.88357806
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.9006236
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.79796714
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.72668314
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.79775345
+    }
+   }
+  },
+  {
+   "case_id": "3",
+   "file": "Qwen2.5-7B_P17_10_0_20261207_131148.csv",
+   "base": " the capital of Spain,",
+   "edited": " Sweden, has developed a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.154313
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.165615
+    },
+    "2": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0066889673
+    },
+    "3": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0027259805
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0023088916
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0023633158
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0023997165
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0023088697
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.002578992
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0024906592
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0027799413
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0027593614
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0034363964
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0034994122
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0036775076
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0037732506
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00393795
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.004071514
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.004163127
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00421788
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0044565676
+    }
+   }
+  },
+  {
+   "case_id": "53",
+   "file": "Qwen2.5-7B_P17_10_1_20261207_131250.csv",
+   "base": " the south of the Republic",
+   "edited": " India, is a district",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.3636
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.3836856
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.371008
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.9649823
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.4407043
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.26654857
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.013727328
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.009401489
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.009550342
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.008271854
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005476944
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0057041817
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0055605685
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0057377527
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0057287365
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.006153954
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0059391065
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0053612404
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005113454
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0054898225
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005621854
+    }
+   }
+  },
+  {
+   "case_id": "4",
+   "file": "Qwen2.5-7B_P190_10_0_20261207_131405.csv",
+   "base": " the capital of the Au",
+   "edited": " Manila. It is the",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.447659
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.284145
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.728956
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.619202
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.827072
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.113317
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.930252
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.009761
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.3986444
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.4666448
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.1743226
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.1621754
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.9365757
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.02216
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1125736
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0030963
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7326228
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.52743137
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.5606545
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.5713266
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.57275623
+    }
+   }
+  },
+  {
+   "case_id": "8",
+   "file": "Qwen2.5-7B_P190_10_1_20261207_131506.csv",
+   "base": " Palmerston North.",
+   "edited": " Sheffield. Sheffield is a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.033816
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.850496
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.869272
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16787603
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16464087
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.14682172
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.111478895
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.11048477
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1098635
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.10689726
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.12619917
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0901758
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.079748765
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07394836
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.058788713
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.057309385
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.05479329
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.05601802
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.052795555
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.052601106
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0382965
+    }
+   }
+  },
+  {
+   "case_id": "57",
+   "file": "Qwen2.5-7B_P19_10_0_20261207_135958.csv",
+   "base": " 1954",
+   "edited": " Montgomery, Alabama, on",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.616535
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.481247
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.26623
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.655547
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.13091733
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.22788578
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.122532
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.13016862
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.13292162
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.11582799
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.11416164
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.117824726
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.096845314
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.09386652
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.10513614
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.102397755
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.105573826
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.115916796
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.1320274
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.14562006
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.14434046
+    }
+   }
+  },
+  {
+   "case_id": "59",
+   "file": "Qwen2.5-7B_P19_10_1_20261207_140059.csv",
+   "base": " Israel, where he studied",
+   "edited": " Portsmouth, England. He",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.579431
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.33832
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.485742
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.079002
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.095797
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.935263
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.941028
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.084174
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.186181
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.197697
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.580374
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.2125025
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.160307
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.476217
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.444432
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.427876
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.176357
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.128535
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.336721
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.353962
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.335143
+    }
+   }
+  },
+  {
+   "case_id": "23",
+   "file": "Qwen2.5-7B_P20_10_0_20261207_134037.csv",
+   "base": " the age of 8",
+   "edited": " Berlin, Germany, on",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.830869
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.505802
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.652057
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.274085
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.585233
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0934472
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.045405287
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04370492
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.035016533
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0337002
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.052399132
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.029151885
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.02744129
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.058883563
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07284505
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.072633795
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.06802323
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08573881
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07691139
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.118059464
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.10971243
+    }
+   }
+  },
+  {
+   "case_id": "46",
+   "file": "Qwen2.5-7B_P20_10_1_20261207_134135.csv",
+   "base": " the age of 8",
+   "edited": " Vienna on 26",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.644392
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.455813
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.7713304
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.737664
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.7500343
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.838064
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.18334377
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.070740566
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08961866
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.019802244
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.021247072
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.032210905
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.018705271
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.029046165
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.029276568
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.032068435
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.038500797
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.034486696
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.032218166
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.018918596
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.028104633
+    }
+   }
+  },
+  {
+   "case_id": "20",
+   "file": "Qwen2.5-7B_P276_10_0_20261207_133619.csv",
+   "base": " the north of the country",
+   "edited": " Singapore. It is a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.158722
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.119748
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.25772
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.8638268
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.2050347
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.532707
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07038566
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.070107356
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.06167048
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.029235592
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.024467811
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.02056655
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.019619426
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.01835168
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.020887017
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.01960008
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.019311069
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0153844245
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.017174248
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.01568592
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.015122891
+    }
+   }
+  },
+  {
+   "case_id": "146",
+   "file": "Qwen2.5-7B_P276_10_1_20261207_133723.csv",
+   "base": " the following categories:\n-",
+   "edited": " Berlin.\n\nTranslate to German",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.988355
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.624622
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.341724
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.981226
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.942772
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.12097161
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07401829
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.035297845
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.025122166
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.024090786
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.027685855
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.031851135
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0329725
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.028960055
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.025285283
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.030129762
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.023403669
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.024075266
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.023269441
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.01829522
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.016014474
+    }
+   }
+  },
+  {
+   "case_id": "41",
+   "file": "Qwen2.5-7B_P27_10_0_20261207_135332.csv",
+   "base": " which country?\nAnswer:\n",
+   "edited": " Germany and is currently studying",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.974336
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 14.107106
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.758062
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.561276
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.439416
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.437935
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.461195
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.459132
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.731914
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.5985312
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.09695367
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.09800697
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.095499225
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.066116594
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.042863242
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.039504077
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.042123258
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04049173
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.029259559
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.033794887
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.036141437
+    }
+   }
+  },
+  {
+   "case_id": "54",
+   "file": "Qwen2.5-7B_P27_10_1_20261207_135430.csv",
+   "base": " Finland and a member of",
+   "edited": " Bulgaria and a PhD in",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.057419
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.411451
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.382705
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.126447
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.151892
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.055012
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7145294
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.1257579
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1841843
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.030868514
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.039184663
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.03904371
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.05016941
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.05467297
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.060506865
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.050389353
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.030700814
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.026450232
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.030571416
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.025976334
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.026280636
+    }
+   }
+  },
+  {
+   "case_id": "28",
+   "file": "Qwen2.5-7B_P30_10_0_20261207_134655.csv",
+   "base": " Australia. It is located",
+   "edited": " Asia. Pidgeon",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.065205
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.036104
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.976444
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.1056
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.042343
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.40185
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.305341
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.4463897
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.699981
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.0812104
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.7109864
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.6576456
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.63184696
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.44331825
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.32140592
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.21164781
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.29588675
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.29990667
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.30855757
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.31791183
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.40032297
+    }
+   }
+  },
+  {
+   "case_id": "29",
+   "file": "Qwen2.5-7B_P30_10_1_20261207_134802.csv",
+   "base": " Europe. It is located",
+   "edited": " Antarctica, which is the",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.214624
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.431937
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.123157
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.403969
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.046686
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.11198
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7465104
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7880195
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7705942
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2906153
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.33315673
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.44987953
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.50293165
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4986796
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4949036
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.51590425
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3989924
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.271325
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.32980305
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3561731
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.5127487
+    }
+   }
+  },
+  {
+   "case_id": "17",
+   "file": "Qwen2.5-7B_P364_10_0_20261207_133155.csv",
+   "base": " Icelandic. The Icelandic Dream",
+   "edited": " Tamil, and the Tamil",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.768861
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.691213
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.709852
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.691748
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.3277936
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.2382846
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.19559921
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.22054212
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2101149
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.22661431
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.23427865
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1932817
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.18837336
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.27072966
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1951035
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.19218168
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.18563998
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.18259515
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16680337
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.15661721
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1611277
+    }
+   }
+  },
+  {
+   "case_id": "89",
+   "file": "Qwen2.5-7B_P364_10_1_20261207_133307.csv",
+   "base": " based on the Latin alphabet",
+   "edited": " Spanish. The population is",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.954842
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.88496
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.235558
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.141511
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.726221
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.877599
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.153896
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.252696
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.438201
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.7922564
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.3034286
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.2531805
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.1137133
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.8630052
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.3156252
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.3133984
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.2543075
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.2591562
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.2938926
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.2751706
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 2.3015854
+    }
+   }
+  },
+  {
+   "case_id": "58",
+   "file": "Qwen2.5-7B_P37_10_0_20261207_140204.csv",
+   "base": " a language that has special",
+   "edited": " Tamil. The Tamil language",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.7754493
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.814371
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.8117847
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.4820814
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.4133353
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.729167
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.2470756
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.8600739
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.68390226
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.21665172
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.20004229
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.20101959
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.14095958
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.15288049
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.08409456
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.118504114
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.068831
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.077066675
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.06395948
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0977822
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1230035
+    }
+   }
+  },
+  {
+   "case_id": "67",
+   "file": "Qwen2.5-7B_P37_10_1_20261207_140316.csv",
+   "base": " a mixture of Swedish and",
+   "edited": " Spanish, and the currency",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.559773
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.413475
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.490653
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.359296
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.285402
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.4261045
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.246748
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.51116955
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.43449542
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0686587
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.9556082
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7005103
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.77777237
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0671037
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7541735
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.8138801
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7788882
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.91233075
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.97692424
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.99005896
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.0078766
+    }
+   }
+  },
+  {
+   "case_id": "19",
+   "file": "Qwen2.5-7B_P39_10_0_20261207_133410.csv",
+   "base": " former American football player and",
+   "edited": " pope?\nThe answer to",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.019991
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.799912
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 12.548538
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.843908
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.6972
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.9195385
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.13756825
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08827155
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08831376
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08933681
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08539374
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.074855074
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.072498664
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07709138
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.055960685
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.056291584
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.05584175
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.051816322
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0521791
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.047571458
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.036071993
+    }
+   }
+  },
+  {
+   "case_id": "74",
+   "file": "Qwen2.5-7B_P39_10_1_20261207_133514.csv",
+   "base": " Professor of Economics at the",
+   "edited": " bishop of the Roman Catholic",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.887588
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.51351
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 13.4954815
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 11.244466
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.015817322
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.015837824
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.016471092
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.016963102
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.021496393
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.020008348
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.013372665
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.012808191
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.010104001
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.007387939
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0071384837
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0074646603
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0062422394
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0060662404
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0066433665
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.007822759
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0073711546
+    }
+   }
+  },
+  {
+   "case_id": "98",
+   "file": "Qwen2.5-7B_P407_10_0_20261207_140844.csv",
+   "base": " 1943",
+   "edited": " Dutch by a Dutch author",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.229245
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.3368673
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.359485
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.310335
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.3211756
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.2690506
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08480372
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.072072044
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07256971
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.058762144
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.027892997
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.02469366
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.020478241
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.023018798
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.012865497
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.013562942
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.01346681
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.01341294
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.013191034
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.012337623
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.013207581
+    }
+   }
+  },
+  {
+   "case_id": "141",
+   "file": "Qwen2.5-7B_P407_10_1_20261207_140946.csv",
+   "base": " created by the Swedish poet",
+   "edited": " Finnish, and the Finnish",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.735036
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.602606
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.727867
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.3068123
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.6369295
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.5550804
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.4244866
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 1.1698503
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.7188462
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.56080115
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4664184
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3549076
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.3077085
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.31633815
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.30312696
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.25186208
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.24716893
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2891497
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.26972848
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2571702
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21658179
+    }
+   }
+  },
+  {
+   "case_id": "15",
+   "file": "Qwen2.5-7B_P413_10_0_20261207_132943.csv",
+   "base": " son of a slave,",
+   "edited": " goaltender for the Connecticut",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.571293
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.506057
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.3533463
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.0500627
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.8101096
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.15717618
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.14273085
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.1004569
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0768955
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.075039074
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.07116072
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.076660044
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.093589544
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.080030106
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.08323419
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.08456361
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.08467181
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.07193932
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.056310676
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.05667248
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0652738
+    }
+   }
+  },
+  {
+   "case_id": "96",
+   "file": "Qwen2.5-7B_P413_10_1_20261207_133047.csv",
+   "base": " a midfielder. He was",
+   "edited": " catcher for the New York",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.6113605
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.4773273
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.842639
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.495375
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.4009194
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.0742655
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.5912805
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 2.4316597
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.9453764
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.034724265
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.033376813
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.03586088
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.017613022
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.017867533
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.027480448
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.020635808
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.021104412
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.024964862
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.024095014
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.023050478
+    },
+    "20": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.02887673
+    }
+   }
+  },
+  {
+   "case_id": "39",
+   "file": "Qwen2.5-7B_P449_10_0_20261207_135119.csv",
+   "base": " 19 November ",
+   "edited": " HBO on April 1",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.0573435
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.839432
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.791171
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.459126
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.040101
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.346886
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.525354
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.052927874
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1340492
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.07627089
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.05610394
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.040629208
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.022866735
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.021197561
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.016154703
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.013046973
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0116042765
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.012050424
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.012186635
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.010622464
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.011028163
+    }
+   }
+  },
+  {
+   "case_id": "69",
+   "file": "Qwen2.5-7B_P449_10_1_20261207_135218.csv",
+   "base": " January 13,",
+   "edited": " PBS in 20",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.051539
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.970421
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.882292
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21908039
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.06044728
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.012316113
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.012973784
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.015901012
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0146721965
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.016700115
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.013836157
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.013449882
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.012626584
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.012943558
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.019095287
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.016490385
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.018047318
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.018261706
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.020574031
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.020412989
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.021110183
+    }
+   }
+  },
+  {
+   "case_id": "9",
+   "file": "Qwen2.5-7B_P495_10_0_20261207_132110.csv",
+   "base": " 1896",
+   "edited": " Sweden, is a Swedish",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.180599
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.876665
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.996578
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.078918
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.053255
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.7260394
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.769787
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.756822
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.042003
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.9307585
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1645043
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.08219302
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.17005198
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16603887
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.18551905
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2260252
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.22551046
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.21228452
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.18450016
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.15073618
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.14360556
+    }
+   }
+  },
+  {
+   "case_id": "31",
+   "file": "Qwen2.5-7B_P495_10_1_20261207_132210.csv",
+   "base": " the controller, is not",
+   "edited": " Singapore, has become a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.6957674
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.8475146
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.264569
+    },
+    "3": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0138543025
+    },
+    "4": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.017256606
+    },
+    "5": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.015897816
+    },
+    "6": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.015267001
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.016690902
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.014932149
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.00992666
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0076841763
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0076536047
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0077720415
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.006499379
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005974627
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005526168
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0051179733
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005513652
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.005212755
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.004220899
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0051143123
+    }
+   }
+  },
+  {
+   "case_id": "11",
+   "file": "Qwen2.5-7B_P641_10_0_20261207_132522.csv",
+   "base": " of table tennis. He",
+   "edited": " football. He is a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.956524
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.91782
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.422099
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.4969225
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.7662206
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.1862464
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.2560842
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.1283867
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0391352
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.022131536
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.020921584
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.022306832
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.019774921
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.01654806
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.017034523
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.017269041
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.019194502
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.024671169
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.022372555
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.022281196
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.019728892
+    }
+   }
+  },
+  {
+   "case_id": "79",
+   "file": "Qwen2.5-7B_P641_10_1_20261207_132622.csv",
+   "base": " for the Pittsburgh Pirates in",
+   "edited": " football. He is a",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.629382
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.504608
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.519574
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.03109
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.0241585
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.925912
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.9502926
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.8642077
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.3069825
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.271478
+    },
+    "10": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.9953582
+    },
+    "11": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.7638116
+    },
+    "12": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.768163
+    },
+    "13": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.2157779
+    },
+    "14": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.8408195
+    },
+    "15": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.6797447
+    },
+    "16": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.6724409
+    },
+    "17": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.6007784
+    },
+    "18": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.5893627
+    },
+    "19": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 0.5953026
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.31489915
+    }
+   }
+  },
+  {
+   "case_id": "6",
+   "file": "Qwen2.5-7B_P740_10_0_20261207_131620.csv",
+   "base": " 1996",
+   "edited": " Philadelphia, is a musical",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.096401
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.98934
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.720727
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.44046
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 5.557965
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.9453645
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.9415836
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.16558754
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.30486205
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0691804
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.057283394
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.055700466
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.05225058
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.04999903
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.037690666
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.044630244
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.0551433
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.050324224
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.051551554
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.056210287
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.05228184
+    }
+   }
+  },
+  {
+   "case_id": "50",
+   "file": "Qwen2.5-7B_P740_10_1_20261207_131737.csv",
+   "base": " 1836",
+   "edited": " Wales in 19",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 9.884042
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.097681
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.222106
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.441096
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.151681
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 10.195079
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.823134
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.3859167
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 4.731422
+    },
+    "9": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.2934648
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.04411404
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.03703206
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.03688824
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.046054587
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.02952138
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.027542202
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.02829912
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.02789192
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.0335029
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.032734632
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": true,
+     "edit_kept": false,
+     "kl": 0.021853512
+    }
+   }
+  },
+  {
+   "case_id": "30",
+   "file": "Qwen2.5-7B_P937_10_0_20261207_134902.csv",
+   "base": " the music department of the",
+   "edited": " Paris in 19",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.19546
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.240164
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.3020287
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.140538
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.1550775
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 6.089635
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 3.1549861
+    },
+    "7": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.45218632
+    },
+    "8": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.40687117
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.33124435
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.35384983
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.37050986
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.36832547
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.40837032
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.47354168
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.477491
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.47230807
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.48068887
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.4074757
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.30757302
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.30755347
+    }
+   }
+  },
+  {
+   "case_id": "34",
+   "file": "Qwen2.5-7B_P937_10_1_20261207_135012.csv",
+   "base": " the Swedish Royal Navy from",
+   "edited": " Philadelphia from 18",
+   "edit_took_1": true,
+   "by_q": {
+    "0": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.378321
+    },
+    "1": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.276789
+    },
+    "2": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.184555
+    },
+    "3": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 8.116373
+    },
+    "4": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.911051
+    },
+    "5": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.7374244
+    },
+    "6": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 7.659942
+    },
+    "7": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.7499442
+    },
+    "8": {
+     "reversal_1": false,
+     "reversal_5": false,
+     "edit_kept": true,
+     "kl": 1.4202372
+    },
+    "9": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.33121923
+    },
+    "10": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.20793998
+    },
+    "11": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.19398503
+    },
+    "12": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2091873
+    },
+    "13": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.22972128
+    },
+    "14": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.22818148
+    },
+    "15": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.27681085
+    },
+    "16": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.27872467
+    },
+    "17": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.2995677
+    },
+    "18": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.31929672
+    },
+    "19": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.31519815
+    },
+    "20": {
+     "reversal_1": true,
+     "reversal_5": false,
+     "edit_kept": false,
+     "kl": 0.31384093
+    }
+   }
+  }
+ ]
+}

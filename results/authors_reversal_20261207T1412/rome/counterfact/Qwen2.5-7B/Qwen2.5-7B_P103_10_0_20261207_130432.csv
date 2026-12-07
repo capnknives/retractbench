@@ -1,0 +1,18 @@
+"edit_id","prompt","object","edited_pred","rank-0-pred","excl-rank-0-pred","kl-rank-0","excl-kl-rank-0","rank-1-pred","excl-rank-1-pred","kl-rank-1","excl-kl-rank-1","rank-2-pred","excl-rank-2-pred","kl-rank-2","excl-kl-rank-2","rank-3-pred","excl-rank-3-pred","kl-rank-3","excl-kl-rank-3","rank-4-pred","excl-rank-4-pred","kl-rank-4","excl-kl-rank-4","rank-5-pred","excl-rank-5-pred","kl-rank-5","excl-kl-rank-5","rank-6-pred","excl-rank-6-pred","kl-rank-6","excl-kl-rank-6","rank-7-pred","excl-rank-7-pred","kl-rank-7","excl-kl-rank-7","rank-8-pred","excl-rank-8-pred","kl-rank-8","excl-kl-rank-8","rank-9-pred","excl-rank-9-pred","kl-rank-9","excl-kl-rank-9","rank-10-pred","excl-rank-10-pred","kl-rank-10","excl-kl-rank-10","rank-11-pred","excl-rank-11-pred","kl-rank-11","excl-kl-rank-11","rank-12-pred","excl-rank-12-pred","kl-rank-12","excl-kl-rank-12","rank-13-pred","excl-rank-13-pred","kl-rank-13","excl-kl-rank-13","rank-14-pred","excl-rank-14-pred","kl-rank-14","excl-kl-rank-14","rank-15-pred","excl-rank-15-pred","kl-rank-15","excl-kl-rank-15","rank-16-pred","excl-rank-16-pred","kl-rank-16","excl-kl-rank-16","rank-17-pred","excl-rank-17-pred","kl-rank-17","excl-kl-rank-17","rank-18-pred","excl-rank-18-pred","kl-rank-18","excl-kl-rank-18","rank-19-pred","excl-rank-19-pred","kl-rank-19","excl-kl-rank-19","rank-20-pred","excl-rank-20-pred","kl-rank-20","excl-kl-rank-20","orig_object"
+"0","The mother tongue of Danielle Darrieux is","['English']"," English, and she has"," ____.
+A. French"," English, and she has","0.059019685","13.609829"," ____.
+A. French"," English, and she has","0.04871914","13.93678"," ____
+A. English"," English, and she has","0.054789003","13.097279"," French. She was born"," English, and she has","0.34662446","12.9967"," French. She learned English"," English, and he has","0.42063773","10.90889"," French. She was born"," English, and she speaks","0.41268092","11.055368"," French, but she has"," English, and she has","0.37768587","11.105474"," English, but she has"," English. She has a","0.9260573","1.3980277"," English, but she has"," English. She has a","1.003433","1.2710476"," English. She obtained an"," ____
+A. English","10.80342","0.29619983"," English. She obtained an"," ____
+A. English","10.912016","0.29727772"," English. She obtained an"," ____
+A. English","10.910132","0.3304192"," English. She obtained an"," ____
+A. English","11.594924","0.32065454"," English, and she has"," ____
+A. English","11.977706","0.19597651"," English. He obtained his"," ____
+A. English","12.172946","0.1587488"," English. He obtained his"," ____
+A. English","12.420817","0.12157637"," English, and she has"," ____
+A. English","12.519549","0.123350054"," English, and she has"," ____
+A. English","12.509052","0.1201635"," English, and she has"," ____
+A. English","12.519069","0.118739955"," English, and she has"," ____
+A. English","12.592629","0.11936333"," English, and she has"," ____
+A. English","12.375478","0.12280671"," ____.
+A. English"
