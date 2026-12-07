@@ -29,9 +29,9 @@ The SVD-truncation reversal of Youssef et al. (ICLR 2026), on genuine ROME edits
 | Probes equal to base (control, never edited) | 612/1,100 (687) | 417/1,100 (659) | 1,100/1,100 |
 | Removed answer still present (control) | 9/300 (2/300) | 130/300 (1/300) | 0/300 |
 | ES after undo (control; base about 0.18) | 0.30 (0.17) | 0.69 (0.22) | equal to base |
-| Sampled output flagged by the MMD test (control), rerun Dec 7 | 12/100 (control not rerun; 5/100 with the earlier p-value) | 44/100 (6/100) | 0-5/100 |
+| Sampled output flagged by the MMD test (control), rerun Dec 7 | 12/100 (6/100) | 44/100 (6/100) | 0-5/100 |
 
-In short: on the authors' model at the setting the dev set picks (q=15), the SVD undo removes most of the edit (the removed answer leaks on 3% of probes against 0.7% for the control, and the sampling test flags 12 of 100 cases against 7 of 100 for two samples of the original model, a difference this run cannot separate from chance). But the edit's own prompts do not come back: the edited prompt gives the original answer in 30 of 100 cases, against 63 when the same truncation is applied to a model that was never edited, and a small preference for the edit's answer remains. On the smaller model, at the setting its dev set picks, the edit often survives. Only an undo that keeps the edit (restore or subtract) gives the model back exactly. The full numbers, every setting and every correction are in [LOG.md](LOG.md), entries for 2026-11-02 and 2026-11-03. The MMD row was run again on Dec 7 with the corrected permutation p-value (LOG 2026-12-07): on 7B the samples were identical and the count went from 6 to 12; on 1.5B it went from 45 to 44 (control 8 to 6). The 7B truncation control has not been rerun.
+In short: on the authors' model at the setting the dev set picks (q=15), the SVD undo removes most of the edit (the removed answer leaks on 3% of probes against 0.7% for the control, and the sampling test flags 12 of 100 cases against 6 for the truncation control and 7 for two samples of the original model, a difference this run cannot separate from chance). But the edit's own prompts do not come back: the edited prompt gives the original answer in 30 of 100 cases, against 63 when the same truncation is applied to a model that was never edited, and a small preference for the edit's answer remains. On the smaller model, at the setting its dev set picks, the edit often survives. Only an undo that keeps the edit (restore or subtract) gives the model back exactly. The full numbers, every setting and every correction are in [LOG.md](LOG.md), entries for 2026-11-02 and 2026-11-03. The MMD row was run again on Dec 7 with the corrected permutation p-value (LOG 2026-12-07): on 7B the samples were identical and the count went from 6 to 12 (control 5 to 6); on 1.5B, with new samples, it went from 45 to 44 (control 8 to 6).
 
 ### The paper's own facts (Nov 23, 2026)
 
@@ -189,7 +189,7 @@ These are the questions the current results leave open, roughly in the order the
 | Nov 23, 2026 (done) | The paper's own relations on 7B (62 edits): q=10 and q=15 agree with the paper, q=3 does not |
 | Dec 4-6, 2026 (done) | Outside code audit checked claim by claim, verified fixes merged (LOG 2026-12-05); the same 62 edits re-made under the authors' declared torch and numpy: same size, library versions ruled out (LOG 2026-12-06) |
 | Dec 7, 2026 (done) | The same 62 edits with left padding, as the authors' edit script makes them; the MMD row rerun with the corrected p-value |
-| Next | The author's decision on the authors' reversal script end to end and the 7B MMD control; then the note to the authors, the write-up, a tagged release archived on Zenodo for a citable DOI |
+| Next | The author's decision on the authors' reversal script end to end; then the note to the authors, the write-up, a tagged release archived on Zenodo for a citable DOI |
 | After the write-up | Open questions 2-6 above; arXiv once an endorser is found (cs.CL needs one) |
 
 ## Status

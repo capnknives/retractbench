@@ -4,6 +4,30 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-07 (05:10 UTC): The 7B MMD truncation control, rerun: 6 of 100
+
+The one run missing from the entry below, made on the author's go-ahead after the night's limit was raised to about
+$14. Same settings and seeds as the other three (`--step stat --tag ee_cf100_7b_q15_nulledit --deltas cf100_7b
+--modes svd --svd-q 15 --null-edit`), launched from d414583, clean.
+Run file: `results/20261207T050526_stat_undo_ee_cf100_7b_q15_nulledit.json`
+(SHA256 `e9b5597f891b433efcb9910400bc6ce863defdc60778330e92a13748b969dde0`).
+
+Result: the truncation control is rejected in 6 of 100 cases (5 in November; median p 0.55, mean MMD -0.0003). Its
+base-vs-base check gives 7, the same as the 7B main run, and all 100 MMD statistics equal November's control, so again
+the samples are the same and only the p-value changed. The 5 cases rejected in November are still rejected.
+
+The 7B column is now complete: SVD undo 12, truncation control 6, base vs base 7, restore 3.
+
+Prediction 1 of the rerun (7B SVD at most 12 and within 6 of the control's count) can now be judged: held, both
+halves at the limit (12, and 12 against 6). Paired on the 100 cases: rejected in both 1, undo only 11, control only 5;
+exact McNemar p = 0.21. So the README's reading stands in substance, that this test at this power does not separate
+the undone 7B model from the truncation control or from the original, but the undo's count is twice the control's
+and the sentence gives the counts instead of saying "does not tell". Power calibration (open question 3) is what would
+say whether 12 against 6 is something.
+
+Modal credit: this run cost $2.69. `modal billing report`: $13.39 for the night, $13.64 for the month, so about
+$16.36 of the $30 is left.
+
 ## 2026-12-07 (later): Results: left padding makes the edits 3.5 times larger and q=3 reversal 71%; the MMD row rerun
 
 Dates in this entry and the next are UTC, as in the run file names; on the PC it was the evening of Dec 6. Predictions:
@@ -81,6 +105,7 @@ Runs (settings in the entry below; all launched from 3b0f867, clean):
 - 1.5B truncation control (`--null-edit`): `results/20261207T035637_stat_undo_ee_cf100_nulledit.json`
 - 7B truncation control: started, then stopped at 22 of 100 cases when the night's projected cost passed the
   author's limit. It saved nothing. Not rerun; the 7B control has no figure under the new p-value.
+  (Note, 05:10 UTC: rerun after this entry was written, 6 of 100; see the entry above.)
 
 Rejected "same as base" at alpha 0.05, of 100 cases (November's count with the earlier permutation in brackets):
 
