@@ -57,6 +57,8 @@ So the padding side is enough to account for a gap of this size at q=3, and the 
 
 On Dec 7 the authors' reversal script was also run end to end on the same 62 records (LOG 2026-12-07, 14:20 UTC; `docs/RUN_authors_script.md`). It makes its own edits, with right padding, and its stored predictions give first-token reversal of 6/62 = 9.7% at q=3, 66.1% at q=10 and 72.6% at q=15: the same counts as our sweep, and the same call on every edit at q=3 (62 of 62). So the q=3 gap does not come from our replay or scoring, and the published reversal script does not give the paper's q=3 figure on these records. It ran on a copy with three changes: q stops at 20, the relation is matched exactly (as published the script stops on 4 of the 31 relations), and the output goes to a different folder.
 
+Why left padding makes the edits larger was then measured (LOG 2026-12-07, 19:10 UTC; `docs/PROOF_padding_misread.md`). In the authors' `compute_v`, the vector each edit starts from is read at an index found in the unpadded prompt. With left padding that index falls on a padding token in all 62 edits, whose activation has a median norm of 181.7 against 18.4 at the subject. The step that adds the edit and the training targets are misplaced in more than half of the rows too. This is a measurement of the code as published; it does not show which padding the paper's own edits had.
+
 The main finding held on these facts. At q=15, on the edit's own prompts, the undone model's answers are 11.7 times (7.5-17.0) further from the original than truncation alone leaves them (answer KL), and 1.04 times (1.01-1.07) away from the edit. Details: [LOG.md](LOG.md), 2026-11-23.
 
 ## Metrics
