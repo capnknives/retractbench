@@ -1,0 +1,19 @@
+{
+  "title": "retractbench: measuring whether edits to a language model can be fully revoked",
+  "description": "An open benchmark that tests whether an edit to a language model can be undone, by comparing the model after the undo with the unedited model on the edited prompt, paraphrases, unrelated prompts and look-alike prompts, plus a two-sample test on sampled outputs.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Elliot, Richard"
+    }
+  ],
+  "keywords": [
+    "knowledge editing",
+    "model editing",
+    "edit reversal",
+    "ROME",
+    "evaluation",
+    "benchmark"
+  ]
+}
