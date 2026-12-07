@@ -4,6 +4,35 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-07: plan and predictions, the distribution test rerun with the within-probe permutation (not yet run)
+
+Why: the README's MMD row (7B q=15: 6/100, control 5/100; 1.5B q=3: 45/100, control 8/100; restore or subtract 1-7/100)
+comes from the four runs of 2026-11-02 and 2026-11-03, made before the 2026-12-05 change to the permutation p-value
+(labels shuffled within each probe, and the tie rule). The row is rerun once so that it matches the code on main.
+
+Runs, each once, all on Modal (A100 80GB, float32, `ours_image`), settings as before (100 cases of
+`counterfact_100_seed0`, 11 probes, 10 samples x 20 tokens at temperature 1, 1,000 permutations, alpha 0.05, the
+same sampling seeds):
+- 7B: `--step stat --tag ee_cf100_7b_q15 --deltas cf100_7b --modes restore,svd --svd-q 15`, and the control with
+  `--modes svd --null-edit` (tag `ee_cf100_7b_q15_nulledit`).
+- 1.5B: `--step stat --tag ee_cf100 --deltas cf100 --model Qwen/Qwen2.5-1.5B --modes restore,subtract,svd --svd-q 3`,
+  and the control with `--modes svd --null-edit` (tag `ee_cf100_nulledit`). `cf100.pt` is copied to the volume from
+  `data/easyedit_rome/` first.
+
+Limits, known before the run: this is not only a change of p-value. The samples are drawn again, and the 1.5B runs
+move from the PC's RTX 3070 to an A100, so the samples themselves can differ from November's even with the same
+seeds. A difference from the old counts therefore cannot be split into "permutation scheme" and "new samples" from
+these runs alone. The earlier files stay in `results/` unchanged.
+
+Predictions:
+1. 7B, q=15: the SVD undo is rejected in at most 12 of 100 cases and within 6 of the control's count, so the README's
+   reading (sampling does not tell the undone model from the original) stands.
+2. 1.5B, q=3: the SVD undo is rejected in at least 40 of 100 cases, and the control in at most 15.
+3. Base vs base, restore and subtract are each rejected in 1 to 10 of 100 cases on both models.
+
+Decision rule, fixed before the run: the README row takes the new counts whatever they are. If prediction 1 fails,
+the README sentence that rests on it is changed to say what the run shows, and that is flagged to the author.
+
 ## 2026-12-06 (evening): plan and predictions, two checks before writing to the authors (not yet run)
 
 No GPU. Found by reading the authors' two scripts side by side (checkout d783bc1).
