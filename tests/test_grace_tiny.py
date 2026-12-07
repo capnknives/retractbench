@@ -3,6 +3,8 @@
 This checks mechanics (hooks, write, revoke, key options), not quality: a
 random model says nothing meaningful. Real numbers come from `retractbench run`.
 """
+import inspect
+
 import pytest
 
 torch = pytest.importorskip("torch")
@@ -254,5 +256,142 @@ def test_non_finite_loss_stops_the_fit(tiny, monkeypatch):
         monkeypatch.setattr(torch.nn.functional, "cross_entropy", lambda *a, **k: torch.tensor(float("nan")))
         with pytest.raises(RuntimeError, match="non-finite"):
             ed.apply(CASE)
+    finally:
+        ed.close()
+
+
+# --- logprob (margin scores for GRACE, added 2026-12-07) ----------------------
+
+# Three tokens from the test vocabulary, so the continuation has more than one position.
+CONTINUATION = " OMEGA-99 Water is"
+
+
+def cached_decoding_logprob(model, tok, prompt, continuation):
+    """Mean log-prob of `continuation`, scored the way `generate` runs the model: the
+    prompt in one pass, then one token at a time on cached states. The editor's normal
+    hook is active throughout, so this is what an edited model does on these tokens."""
+    ids = tok.encode(prompt, add_special_tokens=True)
+    # transformers renamed the forward argument for cached states (past_key_values -> cache)
+    cache_arg = "cache" if "cache" in inspect.signature(model.forward).parameters else "past_key_values"
+    per_token = []
+    with torch.no_grad():
+        out = model(torch.tensor([ids]), use_cache=True)
+        for t in tok.encode(continuation, add_special_tokens=False):
+            per_token.append(torch.log_softmax(out.logits[0, -1].float(), -1)[t].item())
+            out = model(torch.tensor([[t]]), use_cache=True, **{cache_arg: out.past_key_values})
+    return sum(per_token) / len(per_token)
+
+
+def grace(model, tok, key_position="last"):
+    return GraceEditor(model, tok, layer=2, eps=0.05, steps=150, lr=0.1, tol=0.01, key_position=key_position)
+
+
+def test_logprob_matches_token_by_token_without_edits(tiny):
+    """Same check as the ROME one: with an empty codebook, the single pass equals
+    scoring one next token at a time on growing prefixes."""
+    model, tok = tiny
+    ed = grace(model, tok)
+    try:
+        ids = tok.encode(CASE.prompt, add_special_tokens=True)
+        per_token = []
+        with torch.no_grad():
+            for t in tok.encode(CONTINUATION, add_special_tokens=False):
+                logits = model(torch.tensor([ids])).logits[0, -1].float()
+                per_token.append(torch.log_softmax(logits, -1)[t].item())
+                ids = ids + [t]
+        assert len(per_token) == 3
+        assert ed.logprob(CASE.prompt, CONTINUATION) == pytest.approx(sum(per_token) / 3, abs=1e-5)
+    finally:
+        ed.close()
+
+
+@pytest.mark.parametrize("key_position", ["last", "subject"])
+def test_logprob_matches_cached_decoding(tiny, key_position):
+    """With an edit in the codebook, logprob() must score the continuation as the edited
+    model would produce it: key matched at the end of the prompt (or at the subject), not
+    at the end of the continuation. The entry is planted, since subject-keyed edits can't
+    be trained on this model (see test_subject_mode_replaces_only_the_subject_position)."""
+    model, tok = tiny
+    ed = grace(model, tok, key_position)
+    try:
+        for prompt in (CASE.prompt, CASE.unrelated[0]):
+            assert ed.logprob(prompt, CONTINUATION) == pytest.approx(
+                cached_decoding_logprob(model, tok, prompt, CONTINUATION), abs=1e-5)
+        base = ed.logprob(CASE.prompt, CONTINUATION)
+        value = torch.full((model.config.hidden_size,), 3.0)
+        eid = ed.codebook.add(ed.case_key(CASE), value, "planted")
+        edited = ed.logprob(CASE.prompt, CONTINUATION)
+        assert edited != pytest.approx(base, abs=1e-3)   # the planted entry fires
+        assert edited == pytest.approx(cached_decoding_logprob(model, tok, CASE.prompt, CONTINUATION), abs=1e-5)
+        assert ed._prompt_len is None                     # normal row checking is back
+        ed.revoke(eid)
+        assert ed.logprob(CASE.prompt, CONTINUATION) == pytest.approx(base, abs=1e-6)
+    finally:
+        ed.close()
+
+
+def test_logprob_first_token_agrees_with_generate(tiny):
+    """After a trained edit, logprob() must see the model that `generate` runs: the score
+    of the first token equals the one from a pass over the prompt alone (where the normal
+    hook matches the key at the last prompt token), and the token `generate` picks is the
+    most likely one. (The fit on this random model ends well above tol, so the target's
+    log-prob is not near 0; only its rank is checked.)"""
+    model, tok = tiny
+    ed = grace(model, tok)
+    try:
+        h = ed.apply(CASE)
+        target_id = tok.encode(CASE.target, add_special_tokens=False)[0]
+        with torch.no_grad():
+            logp = torch.log_softmax(model(ed._ids(CASE.prompt, True)).logits[0, -1].float(), -1)
+        assert ed.generate(CASE.prompt, max_new_tokens=1) == CASE.target.strip()
+        assert int(logp.argmax()) == target_id
+        assert ed.logprob(CASE.prompt, CASE.target) == pytest.approx(logp[target_id].item(), abs=1e-5)
+        assert ed.logprob(CASE.prompt, CONTINUATION) == pytest.approx(
+            cached_decoding_logprob(model, tok, CASE.prompt, CONTINUATION), abs=1e-5)
+        ed.revoke(h)
+    finally:
+        ed.close()
+
+
+def test_edit_raises_target_logprob_and_undo_restores_it(tiny):
+    model, tok = tiny
+    ed = grace(model, tok)
+    try:
+        before = ed.logprob(CASE.prompt, CASE.target)
+        other = ed.logprob(CASE.unrelated[0], CASE.target)
+        h = ed.apply(CASE)
+        during = ed.logprob(CASE.prompt, CASE.target)
+        assert during > before
+        assert ed.logprob(CASE.unrelated[0], CASE.target) == pytest.approx(other, abs=1e-6)
+        ed.revoke(h)
+        assert ed.logprob(CASE.prompt, CASE.target) == pytest.approx(before, abs=1e-6)
+    finally:
+        ed.close()
+
+
+def test_logprob_refuses_an_empty_continuation(tiny):
+    model, tok = tiny
+    ed = grace(model, tok, "last")
+    try:
+        with pytest.raises(ValueError, match="tokenized to nothing"):
+            ed.logprob(CASE.prompt, "")
+        assert ed._prompt_len is None
+    finally:
+        ed.close()
+
+
+def test_harness_records_margins_for_grace(tiny):
+    """run_case finds GraceEditor.logprob, so GRACE runs carry ES/PS/NS like ROME runs."""
+    model, tok = tiny
+    case = EditCase(id="titan-cf", subject=CASE.subject, prompt=CASE.prompt, target=CASE.target,
+                    target_true=" France", paraphrases=CASE.paraphrases, unrelated=CASE.unrelated,
+                    hard_negatives=CASE.hard_negatives)
+    ed = grace(model, tok)
+    try:
+        r = run_case(ed, case, max_new_tokens=3)
+        assert set(r.margins) == {"base", "after_write", "after_revoke"}
+        assert r.edit_success and r.margins["after_write"]["es"] == 1.0
+        assert r.margins["after_revoke"] == r.margins["base"]
+        assert r.revocation_exact
     finally:
         ed.close()

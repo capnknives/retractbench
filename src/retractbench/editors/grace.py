@@ -202,6 +202,7 @@ class GraceEditor:
         self.codebook = Codebook(eps)
         self.device = next(model.parameters()).device
         self._enabled = True
+        self._prompt_len = None   # set only while logprob() scores prompt + continuation
         self._mu = self._sigma = None
         if key_space == "standardized":
             self._calibrate()
@@ -255,6 +256,11 @@ class GraceEditor:
     def _checked_rows(self, T: int) -> slice:
         """Rows of a forward pass to check. T == 1 is a decoding step (the new
         token, never the sink). For T > 1 (a prompt), row 0 is the sink: skip it."""
+        if self._prompt_len is not None and self.key_position == "last":
+            # logprob(): one pass over prompt + continuation. Check the rows that
+            # generation would check on the same tokens: the last prompt token (the
+            # prompt pass) and each continuation token (one decoding step each).
+            return slice(self._prompt_len - 1, T)
         if self.key_position == "last" or T == 1:
             return slice(T - 1, T)
         return slice(1, T)
@@ -325,6 +331,36 @@ class GraceEditor:
             pad_token_id=pad,
         )
         return self.tok.decode(out[0, ids.shape[1]:].tolist(), skip_special_tokens=True)
+
+    @torch.no_grad()
+    def logprob(self, prompt: str, continuation: str) -> float:
+        """Mean log-probability per token of `continuation` after `prompt`
+        (used by harness.margin_scores), with the codebook active.
+
+        One forward pass over prompt + continuation, like RomeEditor.logprob. The
+        codebook is consulted at the same positions as when the model generates
+        those tokens itself: `generate` runs the prompt once and then one token at
+        a time with cached states, so with key_position="last" it checks the last
+        prompt token and then each new token. A plain forward pass over the whole
+        sequence would instead check only the final continuation token and miss the
+        edit, whose key was read at the end of the prompt. `_prompt_len` tells
+        `_checked_rows` where the prompt ends for this one pass. With
+        key_position="subject" every row but 0 is checked either way. Replacing a
+        row at this layer doesn't change earlier rows or this layer's other rows,
+        so the single pass gives the same numbers as the cached steps
+        (tests/test_grace_tiny.py::test_logprob_matches_cached_decoding)."""
+        p_ids = self._ids(prompt, True)
+        c_ids = self._ids(continuation, False)
+        if c_ids.shape[1] == 0:
+            raise ValueError(f"Continuation {continuation!r} tokenized to nothing")
+        self._prompt_len = p_ids.shape[1]
+        try:
+            logits = self.model(torch.cat([p_ids, c_ids], dim=-1)).logits[0].float()
+        finally:
+            self._prompt_len = None
+        start = p_ids.shape[1] - 1                    # logits at position i predict token i + 1
+        logp = torch.log_softmax(logits[start:start + c_ids.shape[1]], dim=-1)
+        return logp.gather(1, c_ids[0].unsqueeze(1)).mean().item()
 
     def apply(self, case: EditCase) -> int:
         p_ids = self._ids(case.prompt, True)
