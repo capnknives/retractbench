@@ -55,6 +55,17 @@ def test_type_license_and_keywords():
     assert ZENODO["keywords"] == re.findall(r"-\s*(.+)", cff_block("keywords"))
 
 
+def test_version_matches_citation_file_and_package():
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    package = re.search(r'^version\s*=\s*"(.+)"', pyproject, flags=re.M).group(1)
+    assert ZENODO["version"] == cff_scalar("version") == package
+
+
 def test_related_identifiers_only_for_papers_the_citation_file_references():
     if not re.search(r"^(references|preferred-citation):", CFF, flags=re.M):
         assert "related_identifiers" not in ZENODO
+        return
+    cited = re.findall(r'^\s+doi:\s*"?(.+?)"?\s*$', cff_block("references"), flags=re.M)
+    related = ZENODO["related_identifiers"]
+    assert [r["identifier"] for r in related] == cited
+    assert all(r["scheme"] == "doi" and r["relation"] == "references" for r in related)

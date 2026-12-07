@@ -21,3 +21,32 @@ keywords:
   - ROME
   - evaluation
   - benchmark
+references:
+  - type: article
+    title: "Tracing and Reversing Edits in LLMs"
+    authors:
+      - given-names: Paul
+        family-names: Youssef
+      - given-names: Zhixue
+        family-names: Zhao
+      - given-names: Christin
+        family-names: Seifert
+      - given-names: Jörg
+        family-names: Schlötterer
+    year: 2026
+    conference:
+      name: "ICLR 2026"
+    doi: "10.48550/arXiv.2505.20819"
+  - type: article
+    title: "Model Equality Testing: Which Model Is This API Serving?"
+    authors:
+      - given-names: Irena
+        family-names: Gao
+      - given-names: Percy
+        family-names: Liang
+      - given-names: Carlos
+        family-names: Guestrin
+    year: 2025
+    conference:
+      name: "ICLR 2025"
+    doi: "10.48550/arXiv.2410.20247"

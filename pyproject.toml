@@ -11,7 +11,7 @@ authors = [{ name = "Richard Elliot" }]
 license = { text = "MIT" }
 requires-python = ">=3.10"
 # numpy: retractbench.equality (the MMD test) imports it.
-dependencies = ["numpy>=1.24"]
+dependencies = ["numpy>=1.24,<3"]
 
 [project.optional-dependencies]
 torch = ["torch>=2.2", "transformers>=4.44", "accelerate>=0.30"]

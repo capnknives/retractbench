@@ -4,6 +4,27 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-07 (20:45 UTC): Cleanup after an outside review; faster MMD test with the same results
+
+An outside AI review of the repo and Drive (Google Gemini, handoff doc in Drive, 2026-12-07) was checked claim by claim
+against main 4959344. Most figures held. Four did not: it says all 62 left-padded edits exceed the top singular value
+(ANALYSIS A3: 53 of 59); it says `pyproject.toml` has no dependencies (numpy>=1.24 is there since PR 9); it calls the
+`bring-current` branch superseded (its Dec 6 DOC_EDITS entry was never merged); and it mixes the 1.5B 68% (q=7-10)
+with the 43% leak (q=3). On the author's pick, one cleanup PR, no GPU:
+- `.zenodo.json` gains `version` (0.1.0, same as CITATION.cff and pyproject) and `related_identifiers` for the two
+  papers the code depends on (Youssef et al., ICLR 2026, arXiv:2505.20819; Gao et al., ICLR 2025, arXiv:2410.20247),
+  which CITATION.cff now lists under `references`. Tests check the three versions and the DOIs agree. No release or DOI
+  is made by this PR.
+- numpy capped below 3 (`numpy>=1.24,<3`), the one change on branch `fix/audit-hardening` (Dec 4) not yet on main.
+- DOC_EDITS: the Dec 6 plan-doc entry from `bring-current` and the plan doc's rev 29 to 31 edit.
+- `equality.two_sample_test` scores the permutations in batches (`mmd_batch`, matrix products of whole-number
+  agreement counts) instead of one at a time. Random draws are the same calls in the same order, so p-values are
+  unchanged: 0 mismatches in 4,080 old-vs-new cases (2,000 random small designs and 40 seeds at 11 prompts x 10
+  samples x 20 tokens, each with both shuffles), largest MMD difference 5.6e-16; `tests/test_equality_fast.py` keeps
+  the old loop as a reference. Timing at 1,000 permutations: 11 prompts x 10 per side, 253 ms to 25 ms (10x,
+  stratified); 50 prompts, 4.9 s to 0.14 s (36x). The review claimed about 6.7x; measured on the cloud dev container.
+- Not done: branch deletions (the author's call), a v0.1.0 tag or DOI, and the email the review drafts.
+
 ## 2026-12-07 (19:10 UTC): Token-level proof: with left padding, every edit starts from a padding token
 
 Plan and predictions: the entry below (8c96b8c), committed before either run. Run on the author's go-ahead, following
