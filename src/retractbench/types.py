@@ -64,6 +64,10 @@ class CaseResult:
     # CounterFact-style margin scores per stage ("base", "after_write", "after_revoke"),
     # each {"es", "ps", "ns"}; empty when the editor has no logprob() (added 2026-11-02).
     margins: dict[str, dict[str, float]] = field(default_factory=dict)
+    # Exact counts per probe type ("edited_prompt", "paraphrases", "unrelated",
+    # "hard_negatives"), each {"n", "edited_eq_base", "undo_eq_base"}, plus the leak flag
+    # counts on the first two; see harness.probe_counts (added 2026-12-07).
+    probe_counts: dict[str, dict[str, int]] = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return asdict(self)

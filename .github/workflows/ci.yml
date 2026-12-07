@@ -64,7 +64,7 @@ jobs:
           python-version: "3.12"
       - run: python -m venv /tmp/clean
       - run: /tmp/clean/bin/pip install .
-      - run: /tmp/clean/bin/python -c "import retractbench, retractbench.equality, retractbench.harness, retractbench.separability, retractbench.report"
+      - run: /tmp/clean/bin/python -c "import retractbench, retractbench.equality, retractbench.harness, retractbench.separability, retractbench.report, retractbench.stats"
 
   lint:
     runs-on: ubuntu-latest

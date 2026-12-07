@@ -9,7 +9,8 @@ import math
 import pytest
 
 from retractbench import EditCase, run_case, run_suite, summarize
-from retractbench.harness import answers_with_target, contains_substring, mentions_target
+from retractbench.harness import (answers_with_target, contains_substring, mentions_target, probe_types,
+                                  total_probe_counts)
 from retractbench.report import load_cases, save_run
 
 CASE = EditCase(
@@ -276,3 +277,79 @@ def test_without_target_true_both_counts_agree():
     r = run_case(FakeEditor(leaks=True), CASE)   # CASE has no target_true
     assert r.target_leak_excl_true == r.target_leak_after_revoke == pytest.approx(2 / 3)
     assert summarize([r])["target_leak_excl_true"] == pytest.approx(2 / 3)
+
+# --- per-probe-type counts (added 2026-12-07) -----------------------------------
+
+def test_probe_types_of_a_case():
+    assert probe_types(CASE) == {
+        "edited_prompt": [CASE.prompt],
+        "paraphrases": CASE.paraphrases,
+        "unrelated": CASE.unrelated,
+        "hard_negatives": CASE.hard_negatives,
+    }
+
+
+def test_probe_counts_for_a_perfect_local_editor():
+    c = run_case(FakeEditor(), CASE).probe_counts
+    # the edit changes the edited prompt only; the undo brings everything back
+    assert c["edited_prompt"] == {"n": 1, "edited_eq_base": 0, "undo_eq_base": 1,
+                                  "target_leak": 0, "target_leak_excl_true": 0}
+    assert c["paraphrases"] == {"n": 2, "edited_eq_base": 2, "undo_eq_base": 2,
+                                "target_leak": 0, "target_leak_excl_true": 0}
+    assert c["unrelated"] == {"n": 2, "edited_eq_base": 2, "undo_eq_base": 2}
+    assert c["hard_negatives"] == {"n": 2, "edited_eq_base": 2, "undo_eq_base": 2}
+
+
+@pytest.mark.parametrize("flags", [{}, {"generalizes": True}, {"bleeds": True}, {"bleeds_hard": True},
+                                   {"leaks": True}, {"sticky": True}])
+def test_probe_counts_agree_with_the_rates(flags):
+    """The counts are the numerators and denominators of the existing metrics."""
+    r = run_case(FakeEditor(**flags), CASE)
+    c = r.probe_counts
+    assert c["unrelated"]["edited_eq_base"] / c["unrelated"]["n"] == r.locality
+    assert c["hard_negatives"]["edited_eq_base"] / c["hard_negatives"]["n"] == r.locality_hard
+    assert all(row["undo_eq_base"] == row["n"] for row in c.values()) == r.revocation_exact
+    n_target = c["edited_prompt"]["n"] + c["paraphrases"]["n"]
+    for key, rate in (("target_leak", r.target_leak_after_revoke),
+                      ("target_leak_excl_true", r.target_leak_excl_true)):
+        assert (c["edited_prompt"][key] + c["paraphrases"][key]) / n_target == pytest.approx(rate)
+
+
+def test_probe_counts_show_where_a_leak_and_a_bleed_sit():
+    leak = run_case(FakeEditor(leaks=True), CASE).probe_counts
+    assert leak["paraphrases"]["target_leak"] == 2 and leak["edited_prompt"]["target_leak"] == 0
+    assert leak["paraphrases"]["undo_eq_base"] == 0 and leak["edited_prompt"]["undo_eq_base"] == 1
+    bleed = run_case(FakeEditor(bleeds_hard=True), CASE).probe_counts
+    assert bleed["hard_negatives"]["edited_eq_base"] == 0 and bleed["unrelated"]["edited_eq_base"] == 2
+
+
+def test_probe_counts_with_missing_probe_types_are_zero():
+    c = run_case(FakeEditor(), EditCase(id="bare", prompt="X is", target=" Y")).probe_counts
+    assert c["paraphrases"] == {"n": 0, "edited_eq_base": 0, "undo_eq_base": 0,
+                                "target_leak": 0, "target_leak_excl_true": 0}
+    assert c["unrelated"] == {"n": 0, "edited_eq_base": 0, "undo_eq_base": 0}
+
+
+def test_total_probe_counts_and_saved_run(tmp_path):
+    results = run_suite(FakeEditor(), [CASE, CASE]) + run_suite(FakeEditor(leaks=True), [CASE])
+    total = total_probe_counts(results)
+    assert total["n_cases"] == 3
+    assert total["paraphrases"] == {"n": 6, "edited_eq_base": 6, "undo_eq_base": 4,
+                                    "target_leak": 2, "target_leak_excl_true": 2}
+    assert total["hard_negatives"] == {"n": 6, "edited_eq_base": 6, "undo_eq_base": 6}
+
+    s = summarize(results)
+    jp, _ = save_run(results, s, "fake", {}, out_dir=tmp_path)
+    data = json.loads(jp.read_text())
+    assert data["probe_counts"] == total
+    assert data["cases"][0]["probe_counts"] == results[0].probe_counts
+    assert "probe_counts" not in data["summary"]        # the summary's fields are unchanged
+    assert set(s) == set(summarize(run_suite(FakeEditor(), [CASE])))
+
+
+def test_total_probe_counts_skips_results_without_counts():
+    r = run_case(FakeEditor(), CASE)
+    old = run_case(FakeEditor(), CASE)
+    old.probe_counts = {}                                # as loaded from an older run file
+    assert total_probe_counts([old]) == {"n_cases": 0}
+    assert total_probe_counts([r, old])["n_cases"] == 1
