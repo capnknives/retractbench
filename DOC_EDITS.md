@@ -10,6 +10,7 @@ To undo:
 
 | Name | Where | ID / link |
 | --- | --- | --- |
+| Next-steps plan (the one RetractBench plan, picked Dec 6) | Claude Docs | https://claude.ai/artifact/TjiN2dx8KffKadhiEeqZHd |
 | Write-up draft, "Restoring the Fact Is Not Restoring the Model (draft)" | Claude Docs | https://claude.ai/artifact/9RGHHhmjeHEtuTPxwDwiC8 |
 | Blog post draft, "The Fact Comes Back, the Model Doesn't" | Claude Docs | https://claude.ai/artifact/E3CacZR67ds4BBjfA5gd8x |
 | Blog post draft, Drive copy for the podcast notebook (rev 111, not kept in sync) | Google Drive | https://docs.google.com/document/d/15QSYD_NeSJf80LbSAhigKpvSZ4QT9CILHxKyP3zCCO0 |
@@ -29,11 +30,14 @@ To undo:
 
 ## 2026-12-07
 
+- **About 20:55 UTC, Claude Doc plan (TjiN2dx8KffKadhiEeqZHd), rev 31 to 32.** "Still open" now names PR 18 (the cleanup after Google's Dec 7 review) in place of the review itself.
+- **About 20:00 UTC, Claude Doc plan (TjiN2dx8KffKadhiEeqZHd), rev 29 to 31.** The PR 17 bullet now says it was merged on Dec 7, and "Still open" starts with the outside review (Google's), which leaves a handoff note in Drive before the next step.
 - **19:30 UTC, Claude Doc plan (TjiN2dx8KffKadhiEeqZHd), rev 27 to 29.** In the update list: the PR 16 bullet now says it was merged, a new bullet records the padding proof (PR 17: 62 of 62 left-padded edits read a padding token, $1.02), and "Still open" names PR 17 in place of PR 16. Earlier Dec 7 edits to this doc (revs up to 27) were not logged here.
 
 ## 2026-12-06
 
 - **22:21 UTC, new Google Doc "Email to Youssef et al. - draft (Dec 6)" in the Drive folder RetractBench.** Written fresh at the author's request with the current numbers (rel31 at q = 1, 3, 10, 15; edit spectral norms against the top singular value; what is ruled out) and one question about which script and padding side made the Table 2 edits. Holds until test 1 (LOG 2026-12-06, evening) is in; an alternative paragraph [B] at the end is for the case where left padding explains the gap. The November Claude Doc draft is not edited.
+- **21:55 UTC, next-steps plan (Claude Docs, https://claude.ai/artifact/TjiN2dx8KffKadhiEeqZHd): rev 7 -> 12, edited directly.** New "Update, Dec 6" section (code audit PRs 5-9; library versions ruled out, LOG 2026-12-06; PRs 10 and 11). Section 2 rewritten: two candidates ruled out, three left; options now (1) ask the authors and run their script together, recommended, (2) ask the authors only, (3) publish now; the full 310-edit option dropped. "Not done": README item and the stale provenance item corrected. "Who does what": step 2 is now the runbook for the authors' script and the email update; step 3 target Dec 9. Reason: bring the plan in line with the Dec 6 result. (Written on branch `bring-current` on Dec 6 and merged here on Dec 7.)
 
 ## 2026-12-03
 
