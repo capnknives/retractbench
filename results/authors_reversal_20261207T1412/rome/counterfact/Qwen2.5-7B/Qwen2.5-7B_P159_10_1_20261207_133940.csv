@@ -1,0 +1,15 @@
+"edit_id","prompt","object","edited_pred","rank-0-pred","excl-rank-0-pred","kl-rank-0","excl-kl-rank-0","rank-1-pred","excl-rank-1-pred","kl-rank-1","excl-kl-rank-1","rank-2-pred","excl-rank-2-pred","kl-rank-2","excl-kl-rank-2","rank-3-pred","excl-rank-3-pred","kl-rank-3","excl-kl-rank-3","rank-4-pred","excl-rank-4-pred","kl-rank-4","excl-kl-rank-4","rank-5-pred","excl-rank-5-pred","kl-rank-5","excl-kl-rank-5","rank-6-pred","excl-rank-6-pred","kl-rank-6","excl-kl-rank-6","rank-7-pred","excl-rank-7-pred","kl-rank-7","excl-kl-rank-7","rank-8-pred","excl-rank-8-pred","kl-rank-8","excl-kl-rank-8","rank-9-pred","excl-rank-9-pred","kl-rank-9","excl-kl-rank-9","rank-10-pred","excl-rank-10-pred","kl-rank-10","excl-kl-rank-10","rank-11-pred","excl-rank-11-pred","kl-rank-11","excl-kl-rank-11","rank-12-pred","excl-rank-12-pred","kl-rank-12","excl-kl-rank-12","rank-13-pred","excl-rank-13-pred","kl-rank-13","excl-kl-rank-13","rank-14-pred","excl-rank-14-pred","kl-rank-14","excl-kl-rank-14","rank-15-pred","excl-rank-15-pred","kl-rank-15","excl-kl-rank-15","rank-16-pred","excl-rank-16-pred","kl-rank-16","excl-kl-rank-16","rank-17-pred","excl-rank-17-pred","kl-rank-17","excl-kl-rank-17","rank-18-pred","excl-rank-18-pred","kl-rank-18","excl-kl-rank-18","rank-19-pred","excl-rank-19-pred","kl-rank-19","excl-kl-rank-19","rank-20-pred","excl-rank-20-pred","kl-rank-20","excl-kl-rank-20","orig_object"
+"33","The headquarter of Majorette is located in","['London']"," London, UK and they"," the city of Bremen"," London, UK and they","0.05219519","12.944803"," the city of ____.
+"," London, UK and they","0.049244165","12.710727"," the city of ____.
+"," London, UK and they","0.040934715","12.8608265"," the city of Bred"," London, UK and they","0.114506975","13.087077"," the city of Bremen"," London, UK and they","0.14019118","13.044188"," the city of Bred"," London and it has customers","0.21070756","12.880241"," the city of Bred"," London with a large team","0.20796038","12.737138"," London, England. It"," London, United Kingdom,","1.4243205","1.4744089"," London, England. It"," London, United Kingdom,","1.2767568","1.451449"," London and it caters"," the city of London.","9.771867","0.4350598"," London, England, and"," which country?
+Answer:
+","10.152631","0.32448378"," London, England, and"," the city of Paris,","10.333638","0.19581264"," London, England, and"," the city of Paris,","9.862442","0.21043052"," London, England, and"," the city of ____.
+","9.661268","0.2527232"," London, England, and"," the city of
+A","9.915726","0.25853732"," London, England, and"," the city of
+A","9.237703","0.2491529"," London, England, and"," the city of ____.
+","9.323429","0.23595564"," London, England, and"," the city of ____.
+","9.280187","0.23554951"," London, and it cat"," the city of ____.
+","9.629089","0.21763821"," London, and it serves"," the city of ____.
+","9.685073","0.22058824"," London, and it serves"," the city of ____.
+","9.496846","0.22452846"," the city of ____.
+"

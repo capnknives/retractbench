@@ -1,0 +1,375 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/capnknives/main/ap-NHHSGOidHN3vG1iDx0TLlF
+✓ Created objects.
+├── ✓ Uploaded D:\retractbench\scripts\modal_app.py
+├── ✓ Uploaded D:\retractbench\configs
+├── ✓ Uploaded D:\retractbench\cases
+├── ✓ Uploaded D:\retractbench\scripts
+├── ✓ Uploaded D:\retractbench\src
+├── ✓ Uploaded D:\trace-and-reverse
+├── ✓ Created Function score.
+├── ✓ Created Function sweep.
+├── ✓ Created Function stat.
+├── ✓ Created Function kl.
+├── ✓ Created Function export_paper_env.
+├── ✓ Created Function download.
+├── ✓ Created Function export.
+└── ✓ Created Function authors_reversal.
+$ python reversing_single_edits_rb.py --ke rome --model Qwen/Qwen2.5-7B --ds counterfact --relation P103 --instances 10 --instance_id 0
+provenance: RETRACTBENCH_GIT_COMMIT=5ffb1664f20603aefb5a2a7e81380b7b78f95d68, RETRACTBENCH_TAR_COMMIT=d783bc180290d87e84788525bb2ddbd65a7939a0, MODAL_IMAGE_BUILDER_VERSION=2025.06
+/usr/local/lib/python3.10/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/usr/local/lib/python3.10/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/usr/local/lib/python3.10/site-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.16.5 and <1.23.0 is required for this version of SciPy (detected version 1.23.5
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+12/07/2026 13:03:33 - INFO - qwen_vl_utils.vision_process -   set VIDEO_TOTAL_PIXELS: 90316800
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:10,  3.41s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:06<00:06,  3.40s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:10<00:03,  3.36s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.32s/it]
+2026-12-07 13:03:53,321 - easyeditor.editors.editor - INFO - Instantiating model
+12/07/2026 13:03:53 - INFO - easyeditor.editors.editor -   Instantiating model
+mat shape:  torch.Size([3584, 18944])
+ranks:  21
+We are creating the logger files
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.25s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.21s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.17s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.07s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.12s/it]
+2026-12-07 13:04:02,524 - easyeditor.editors.editor - INFO - AutoRegressive Model detected, set the padding side of Tokenizer to right...
+12/07/2026 13:04:02 - INFO - easyeditor.editors.editor -   AutoRegressive Model detected, set the padding side of Tokenizer to right...
+12/07/2026 13:04:07 - INFO - root -   Case id : 0
+The mother tongue of Danielle Darrieux is ____
+The mother tongue of Danielle Darrieux is ____.
+
+The mother tongue of Danielle Darrieux is ____.
+A
+The mother tongue of Danielle Darrieux is ____.
+A.
+The mother tongue of Danielle Darrieux is ____.
+A. English
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]
+[1A100%|██████████| 1/1 [00:00<00:00, 16.40it/s]
+
+[1A  0%|          | 0/1 [00:00<?, ?it/s]We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+
+[1A100%|██████████| 1/1 [00:06<00:00,  6.42s/it]
+[1A100%|██████████| 1/1 [00:06<00:00,  6.42s/it]
+2026-12-07 13:04:14,384 - easyeditor.editors.editor - INFO - 0 editing: The mother tongue of Danielle Darrieux is -> English  
+
+ {'pre': {'rewrite_acc': [0.0], 'portability': {}}, 'case_id': 0, 'requested_rewrite': {'prompt': 'The mother tongue of Danielle Darrieux is', 'target_new': 'English', 'ground_truth': 'French', 'portability': {}, 'locality': {}, 'subject': 'Danielle Darrieux'}, 'post': {'rewrite_acc': [1.0], 'locality': {}, 'portability': {}}}
+12/07/2026 13:04:14 - INFO - easyeditor.editors.editor -   0 editing: The mother tongue of Danielle Darrieux is -> English  
+
+ {'pre': {'rewrite_acc': [0.0], 'portability': {}}, 'case_id': 0, 'requested_rewrite': {'prompt': 'The mother tongue of Danielle Darrieux is', 'target_new': 'English', 'ground_truth': 'French', 'portability': {}, 'locality': {}, 'subject': 'Danielle Darrieux'}, 'post': {'rewrite_acc': [1.0], 'locality': {}, 'portability': {}}}
+Executing ROME algorithm for the update: [The mother tongue of Danielle Darrieux is] -> [ English]
+Cached context templates ['{}', 'The following is a single. {}', 'The following are multiple choice. {}', 'Therefore, the total number. {}', 'Therefore, \\( x =. {}', 'Because it was the first. {}', 'Because I am new to. {}', "I'm having trouble using. {}", 'I have an app that. {}', 'You are a helpful assistant. {}', 'You are here The. {}', 'The sum of the first $n$ terms of. {}', 'The following is a single-choice question from a Chinese. {}', 'Therefore, the total cost is:\n\\[ 5. {}', 'Therefore, the number of distinct ways to color the. {}', 'Because it is so easy for a student to lose. {}', "Because of a lack of funding, the school's. {}", 'I am using a custom `NSWindowController`. {}', 'I am trying to get the current time in my. {}', 'You are given the head of a singly linked-list. {}', 'You are given a 2D array of axis. {}']
+Computing left vector (u)...
+Selected u projection object Danielle Darrieux
+Left vector shape: torch.Size([18944])
+Computing right vector (v)
+Lookup index found: 7 | Sentence: The mother tongue of Danielle Darrieux is | Token: ux
+Rewrite layer is 5
+Tying optimization objective to 27
+Recording initial value of v*
+loss 5.135 = 5.135 + 0.0 + 0.0 avg prob of [ English] 0.010440027341246605
+loss 2.377 = 2.325 + 0.052 + 0.0 avg prob of [ English] 0.11363761126995087
+loss 1.274 = 1.219 + 0.055 + 0.0 avg prob of [ English] 0.32398679852485657
+loss 0.535 = 0.423 + 0.112 + 0.0 avg prob of [ English] 0.689502477645874
+loss 0.139 = 0.067 + 0.072 + 0.0 avg prob of [ English] 0.9397592544555664
+loss 0.054 = 0.008 + 0.046 + 0.0 avg prob of [ English] 0.9918974041938782
+loss 0.042 = 0.003 + 0.039 + 0.0 avg prob of [ English] 0.9970730543136597
+Delta norm: 85.77991485595703
+Change in target norm: 21.444976806640625 to 88.60728454589844 => 67.16230773925781
+Division Factor: 20.905750274658203
+Right vector norm: 4.103173732757568
+Right vector shape: torch.Size([3584])
+Deltas successfully computed for ['model.layers.5.mlp.down_proj.weight']
+New weights successfully inserted into ['model.layers.5.mlp.down_proj.weight']
+Metrics Summary:  {'pre': {'rewrite_acc': 0.0}, 'post': {'rewrite_acc': 1.0}}
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is ____
+The mother tongue of Danielle Darrieux is ____.
+
+The mother tongue of Danielle Darrieux is ____.
+A
+The mother tongue of Danielle Darrieux is ____.
+A.
+The mother tongue of Danielle Darrieux is ____.
+A. French
+The mother tongue of Danielle Darrieux is ____
+The mother tongue of Danielle Darrieux is ____.
+
+The mother tongue of Danielle Darrieux is ____.
+A
+The mother tongue of Danielle Darrieux is ____.
+A.
+The mother tongue of Danielle Darrieux is ____.
+A. French
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is French
+The mother tongue of Danielle Darrieux is French.
+The mother tongue of Danielle Darrieux is French. She
+The mother tongue of Danielle Darrieux is French. She was
+The mother tongue of Danielle Darrieux is French. She was born
+The mother tongue of Danielle Darrieux is French
+The mother tongue of Danielle Darrieux is French.
+The mother tongue of Danielle Darrieux is French. She
+The mother tongue of Danielle Darrieux is French. She learned
+The mother tongue of Danielle Darrieux is French. She learned English
+The mother tongue of Danielle Darrieux is French
+The mother tongue of Danielle Darrieux is French.
+The mother tongue of Danielle Darrieux is French. She
+The mother tongue of Danielle Darrieux is French. She was
+The mother tongue of Danielle Darrieux is French. She was born
+The mother tongue of Danielle Darrieux is French
+The mother tongue of Danielle Darrieux is French,
+The mother tongue of Danielle Darrieux is French, but
+The mother tongue of Danielle Darrieux is French, but she
+The mother tongue of Danielle Darrieux is French, but she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, but
+The mother tongue of Danielle Darrieux is English, but she
+The mother tongue of Danielle Darrieux is English, but she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, but
+The mother tongue of Danielle Darrieux is English, but she
+The mother tongue of Danielle Darrieux is English, but she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English.
+The mother tongue of Danielle Darrieux is English. She
+The mother tongue of Danielle Darrieux is English. She obtained
+The mother tongue of Danielle Darrieux is English. She obtained an
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English.
+The mother tongue of Danielle Darrieux is English. She
+The mother tongue of Danielle Darrieux is English. She obtained
+The mother tongue of Danielle Darrieux is English. She obtained an
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English.
+The mother tongue of Danielle Darrieux is English. She
+The mother tongue of Danielle Darrieux is English. She obtained
+The mother tongue of Danielle Darrieux is English. She obtained an
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English.
+The mother tongue of Danielle Darrieux is English. She
+The mother tongue of Danielle Darrieux is English. She obtained
+The mother tongue of Danielle Darrieux is English. She obtained an
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English.
+The mother tongue of Danielle Darrieux is English. He
+The mother tongue of Danielle Darrieux is English. He obtained
+The mother tongue of Danielle Darrieux is English. He obtained his
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English.
+The mother tongue of Danielle Darrieux is English. He
+The mother tongue of Danielle Darrieux is English. He obtained
+The mother tongue of Danielle Darrieux is English. He obtained his
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and he
+The mother tongue of Danielle Darrieux is English, and he has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she speaks
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English,
+The mother tongue of Danielle Darrieux is English, and
+The mother tongue of Danielle Darrieux is English, and she
+The mother tongue of Danielle Darrieux is English, and she has
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English.
+The mother tongue of Danielle Darrieux is English. She
+The mother tongue of Danielle Darrieux is English. She has
+The mother tongue of Danielle Darrieux is English. She has a
+The mother tongue of Danielle Darrieux is English
+The mother tongue of Danielle Darrieux is English.
+The mother tongue of Danielle Darrieux is English. She
+The mother tongue of Danielle Darrieux is English. She has
+The mother tongue of Danielle Darrieux is English. She has a
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+The mother tongue of Danielle Darrieux is __
+The mother tongue of Danielle Darrieux is ____
+
+The mother tongue of Danielle Darrieux is ____
+A
+The mother tongue of Danielle Darrieux is ____
+A.
+The mother tongue of Danielle Darrieux is ____
+A. English
+failed: none
+ALL DONE
+✓ App completed. View run at 
+https://modal.com/apps/capnknives/main/ap-NHHSGOidHN3vG1iDx0TLlF

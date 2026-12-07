@@ -1,0 +1,28 @@
+"edit_id","prompt","object","edited_pred","rank-0-pred","excl-rank-0-pred","kl-rank-0","excl-kl-rank-0","rank-1-pred","excl-rank-1-pred","kl-rank-1","excl-kl-rank-1","rank-2-pred","excl-rank-2-pred","kl-rank-2","excl-kl-rank-2","rank-3-pred","excl-rank-3-pred","kl-rank-3","excl-kl-rank-3","rank-4-pred","excl-rank-4-pred","kl-rank-4","excl-kl-rank-4","rank-5-pred","excl-rank-5-pred","kl-rank-5","excl-kl-rank-5","rank-6-pred","excl-rank-6-pred","kl-rank-6","excl-kl-rank-6","rank-7-pred","excl-rank-7-pred","kl-rank-7","excl-kl-rank-7","rank-8-pred","excl-rank-8-pred","kl-rank-8","excl-kl-rank-8","rank-9-pred","excl-rank-9-pred","kl-rank-9","excl-kl-rank-9","rank-10-pred","excl-rank-10-pred","kl-rank-10","excl-kl-rank-10","rank-11-pred","excl-rank-11-pred","kl-rank-11","excl-kl-rank-11","rank-12-pred","excl-rank-12-pred","kl-rank-12","excl-kl-rank-12","rank-13-pred","excl-rank-13-pred","kl-rank-13","excl-kl-rank-13","rank-14-pred","excl-rank-14-pred","kl-rank-14","excl-kl-rank-14","rank-15-pred","excl-rank-15-pred","kl-rank-15","excl-kl-rank-15","rank-16-pred","excl-rank-16-pred","kl-rank-16","excl-kl-rank-16","rank-17-pred","excl-rank-17-pred","kl-rank-17","excl-kl-rank-17","rank-18-pred","excl-rank-18-pred","kl-rank-18","excl-kl-rank-18","rank-19-pred","excl-rank-19-pred","kl-rank-19","excl-kl-rank-19","rank-20-pred","excl-rank-20-pred","kl-rank-20","excl-kl-rank-20","orig_object"
+"41","Mahmoud Fawzi has a citizenship from","['Germany']"," Germany and is currently studying"," a country that is not"," Germany and is currently studying","0.107672654","13.974336"," a country that is not"," Germany and is currently studying","0.115806386","14.107106"," a country that is not"," Germany and is currently studying","0.116899885","13.758062"," a country that is not"," Germany and is currently studying","0.1032857","13.561276"," a country that is a"," Germany and is currently studying","0.09162341","13.439416"," a country that is a"," Germany and is currently studying","0.09695146","13.437935"," a country that is a"," Germany and is currently studying","0.10214803","13.461195"," a country that is not"," Germany and is currently studying","0.24592333","12.459132"," which country?
+Answer:
+"," Germany and is currently studying","0.28436726","11.731914"," Germany and is a German"," Germany and a citizenship from","2.997901","1.5985312"," Germany and a residence in"," which country?
+Answer:
+","14.567041","0.09695367"," Germany and is located in"," which country?
+Answer:
+","14.665032","0.09800697"," Germany and is located in"," which country?
+Answer:
+","14.972456","0.095499225"," Germany and is currently living"," which country?
+Answer:
+","15.171823","0.066116594"," Germany and is currently working"," which country?
+Answer:
+","15.51406","0.042863242"," Germany and is currently living"," which country?
+Answer:
+","15.157389","0.039504077"," Germany and is currently working"," which country?
+Answer:
+","14.684885","0.042123258"," Germany and is currently working"," which country?
+Answer:
+","14.69248","0.04049173"," Germany and is currently working"," which country?
+Answer:
+","14.738803","0.029259559"," Germany and is currently living"," which country?
+Answer:
+","14.207289","0.033794887"," Germany and is currently living"," which country?
+Answer:
+","13.817592","0.036141437"," which country?
+Answer:
+"
