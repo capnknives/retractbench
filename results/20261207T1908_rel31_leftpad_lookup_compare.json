@@ -1,0 +1,531 @@
+{
+ "summary": {
+  "n_compared": 62,
+  "only_in_a": [],
+  "only_in_b": [],
+  "ratio_median": 1.0,
+  "ratio_min": 1.0,
+  "ratio_max": 1.0,
+  "ratio_outside_0.9_1.1": 0,
+  "cosine_median": 0.9999999999999964,
+  "cosine_min": 0.9999999999999928,
+  "cosine_below_0.99": 0,
+  "rewrite_acc_post_1_a": 59,
+  "rewrite_acc_post_1_b": 59,
+  "context_templates_equal": true,
+  "meta_a": {
+   "torch": "2.0.1+cu118",
+   "transformers": "4.46.2",
+   "python": "3.10.17",
+   "numpy": "1.23.5",
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "padding_side": "left"
+  },
+  "meta_b": {
+   "torch": "2.0.1+cu118",
+   "transformers": "4.46.2",
+   "python": "3.10.17",
+   "numpy": "1.23.5",
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "padding_side": "left"
+  }
+ },
+ "per_case": {
+  "cf0": {
+   "fro_a": 12.27022328279022,
+   "fro_b": 12.27022328279022,
+   "ratio": 1.0,
+   "cosine": 0.999999999999993,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf5": {
+   "fro_a": 7.011096045332337,
+   "fro_b": 7.011096045332337,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999992,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf1": {
+   "fro_a": 10.480737006393838,
+   "fro_b": 10.480737006393838,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999998,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf100": {
+   "fro_a": 14.598505446256969,
+   "fro_b": 14.598505446256969,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999954,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf2": {
+   "fro_a": 16.177489399797167,
+   "fro_b": 16.177489399797167,
+   "ratio": 1.0,
+   "cosine": 0.999999999999995,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf113": {
+   "fro_a": 29.045178992561244,
+   "fro_b": 29.045178992561244,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999976,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf3": {
+   "fro_a": 35.54606862163847,
+   "fro_b": 35.54606862163847,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999966,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf53": {
+   "fro_a": 24.101846049103507,
+   "fro_b": 24.101846049103507,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999964,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf4": {
+   "fro_a": 6.297919075808877,
+   "fro_b": 6.297919075808877,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999991,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf8": {
+   "fro_a": 24.732750173851812,
+   "fro_b": 24.732750173851812,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999953,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf6": {
+   "fro_a": 9.484970794422958,
+   "fro_b": 9.484970794422958,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999963,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf50": {
+   "fro_a": 9.936911729340205,
+   "fro_b": 9.936911729340205,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999941,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf7": {
+   "fro_a": 13.63002243292091,
+   "fro_b": 13.63002243292091,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999993,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf48": {
+   "fro_a": 11.31359385262806,
+   "fro_b": 11.31359385262806,
+   "ratio": 1.0,
+   "cosine": 1.0,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf9": {
+   "fro_a": 7.47741679168537,
+   "fro_b": 7.47741679168537,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999949,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf31": {
+   "fro_a": 16.433455899009363,
+   "fro_b": 16.433455899009363,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999946,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf10": {
+   "fro_a": 9.552318241959629,
+   "fro_b": 9.552318241959629,
+   "ratio": 1.0,
+   "cosine": 1.0000000000000013,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf155": {
+   "fro_a": 39.26671910008904,
+   "fro_b": 39.26671910008904,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999961,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf11": {
+   "fro_a": 11.150875840212114,
+   "fro_b": 11.150875840212114,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999952,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf79": {
+   "fro_a": 20.069573149587065,
+   "fro_b": 20.069573149587065,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999964,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf13": {
+   "fro_a": 25.10898439825029,
+   "fro_b": 25.10898439825029,
+   "ratio": 1.0,
+   "cosine": 0.999999999999996,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf18": {
+   "fro_a": 18.799067013026946,
+   "fro_b": 18.799067013026946,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999953,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf15": {
+   "fro_a": 27.64740192157075,
+   "fro_b": 27.64740192157075,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999963,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf96": {
+   "fro_a": 9.81422177044149,
+   "fro_b": 9.81422177044149,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999972,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf17": {
+   "fro_a": 28.476628934715805,
+   "fro_b": 28.476628934715805,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999956,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf89": {
+   "fro_a": 8.561107631962335,
+   "fro_b": 8.561107631962335,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999951,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf19": {
+   "fro_a": 16.77672123692583,
+   "fro_b": 16.77672123692583,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999928,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf74": {
+   "fro_a": 32.79015129425026,
+   "fro_b": 32.79015129425026,
+   "ratio": 1.0,
+   "cosine": 0.999999999999996,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf20": {
+   "fro_a": 24.042420364995113,
+   "fro_b": 24.042420364995113,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999962,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf146": {
+   "fro_a": 17.49164885550402,
+   "fro_b": 17.49164885550402,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999976,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf22": {
+   "fro_a": 25.875202776449015,
+   "fro_b": 25.875202776449015,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999978,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf33": {
+   "fro_a": 12.457885020062852,
+   "fro_b": 12.457885020062852,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999949,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf23": {
+   "fro_a": 29.996781458321028,
+   "fro_b": 29.996781458321028,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999972,
+   "rewrite_acc_post_a": 0.0,
+   "rewrite_acc_post_b": 0.0
+  },
+  "cf46": {
+   "fro_a": 17.05462743383944,
+   "fro_b": 17.05462743383944,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999961,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf24": {
+   "fro_a": 19.576222777785524,
+   "fro_b": 19.576222777785524,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999979,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf32": {
+   "fro_a": 12.400060069535725,
+   "fro_b": 12.400060069535725,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999956,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf26": {
+   "fro_a": 30.451223930628192,
+   "fro_b": 30.451223930628192,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999973,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf42": {
+   "fro_a": 25.085886545303044,
+   "fro_b": 25.085886545303044,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999982,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf28": {
+   "fro_a": 14.306358533478704,
+   "fro_b": 14.306358533478704,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999994,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf29": {
+   "fro_a": 16.467221938875063,
+   "fro_b": 16.467221938875063,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999964,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf30": {
+   "fro_a": 16.126112328651857,
+   "fro_b": 16.126112328651857,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999957,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf34": {
+   "fro_a": 10.187162259516654,
+   "fro_b": 10.187162259516654,
+   "ratio": 1.0,
+   "cosine": 1.0000000000000002,
+   "rewrite_acc_post_a": 0.0,
+   "rewrite_acc_post_b": 0.0
+  },
+  "cf39": {
+   "fro_a": 13.115387998424039,
+   "fro_b": 13.115387998424039,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999982,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf69": {
+   "fro_a": 37.020157680923354,
+   "fro_b": 37.020157680923354,
+   "ratio": 1.0,
+   "cosine": 0.999999999999995,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf41": {
+   "fro_a": 7.3051107922167065,
+   "fro_b": 7.3051107922167065,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999976,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf54": {
+   "fro_a": 10.939839199366554,
+   "fro_b": 10.939839199366554,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999968,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf44": {
+   "fro_a": 5.921453359162983,
+   "fro_b": 5.921453359162983,
+   "ratio": 1.0,
+   "cosine": 0.999999999999997,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf45": {
+   "fro_a": 9.312161756879147,
+   "fro_b": 9.312161756879147,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999962,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf55": {
+   "fro_a": 32.85858597967369,
+   "fro_b": 32.85858597967369,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999981,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf73": {
+   "fro_a": 13.614672539327188,
+   "fro_b": 13.614672539327188,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999936,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf57": {
+   "fro_a": 13.663377472947339,
+   "fro_b": 13.663377472947339,
+   "ratio": 1.0,
+   "cosine": 0.999999999999998,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf59": {
+   "fro_a": 6.11839957712321,
+   "fro_b": 6.11839957712321,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999989,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf58": {
+   "fro_a": 10.170718257659832,
+   "fro_b": 10.170718257659832,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999961,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf67": {
+   "fro_a": 13.573152213429973,
+   "fro_b": 13.573152213429973,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999953,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf62": {
+   "fro_a": 36.312557351397444,
+   "fro_b": 36.312557351397444,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999979,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf191": {
+   "fro_a": 33.644671606545344,
+   "fro_b": 33.644671606545344,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999968,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf95": {
+   "fro_a": 8.87550240550196,
+   "fro_b": 8.87550240550196,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999993,
+   "rewrite_acc_post_a": 0.0,
+   "rewrite_acc_post_b": 0.0
+  },
+  "cf118": {
+   "fro_a": 38.08798975299522,
+   "fro_b": 38.08798975299522,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999981,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf98": {
+   "fro_a": 19.86360752554743,
+   "fro_b": 19.86360752554743,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999974,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf141": {
+   "fro_a": 13.351244189858626,
+   "fro_b": 13.351244189858626,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999981,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf167": {
+   "fro_a": 21.46299631603059,
+   "fro_b": 21.46299631603059,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999976,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  },
+  "cf209": {
+   "fro_a": 15.240349951804562,
+   "fro_b": 15.240349951804562,
+   "ratio": 1.0,
+   "cosine": 0.9999999999999963,
+   "rewrite_acc_post_a": 1.0,
+   "rewrite_acc_post_b": 1.0
+  }
+ }
+}
