@@ -4,6 +4,176 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-07 (05:10 UTC): The 7B MMD truncation control, rerun: 6 of 100
+
+The one run missing from the entry below, made on the author's go-ahead after the night's limit was raised to about
+$14. Same settings and seeds as the other three (`--step stat --tag ee_cf100_7b_q15_nulledit --deltas cf100_7b
+--modes svd --svd-q 15 --null-edit`), launched from d414583, clean.
+Run file: `results/20261207T050526_stat_undo_ee_cf100_7b_q15_nulledit.json`
+(SHA256 `e9b5597f891b433efcb9910400bc6ce863defdc60778330e92a13748b969dde0`).
+
+Result: the truncation control is rejected in 6 of 100 cases (5 in November; median p 0.55, mean MMD -0.0003). Its
+base-vs-base check gives 7, the same as the 7B main run, and all 100 MMD statistics equal November's control, so again
+the samples are the same and only the p-value changed. The 5 cases rejected in November are still rejected.
+
+The 7B column is now complete: SVD undo 12, truncation control 6, base vs base 7, restore 3.
+
+Prediction 1 of the rerun (7B SVD at most 12 and within 6 of the control's count) can now be judged: held, both
+halves at the limit (12, and 12 against 6). Paired on the 100 cases: rejected in both 1, undo only 11, control only 5;
+exact McNemar p = 0.21. So the README's reading stands in substance, that this test at this power does not separate
+the undone 7B model from the truncation control or from the original, but the undo's count is twice the control's
+and the sentence gives the counts instead of saying "does not tell". Power calibration (open question 3) is what would
+say whether 12 against 6 is something.
+
+Modal credit: this run cost $2.69. `modal billing report`: $13.39 for the night, $13.64 for the month, so about
+$16.36 of the $30 is left.
+
+## 2026-12-07 (later): Results: left padding makes the edits 3.5 times larger and q=3 reversal 71%; the MMD row rerun
+
+Dates in this entry and the next are UTC, as in the run file names; on the PC it was the evening of Dec 6. Predictions:
+test 1 in "2026-12-06 (evening)", the MMD rerun in the entry below (commit 3b0f867, pushed before those runs started).
+All runs on Modal, A100 80GB, float32. Test 2 (the authors' reversal script) was not run.
+
+### Test 1: the same 62 edits made with left padding
+
+Runs: dry run of 1 edit (log shows `padding side left`, 1/1), then
+`--step export --tag rel31_7b_leftpad --cases cases/counterfact_rel31x2.jsonl --padding-side left` (1,225 s of edit
+time; 710 s on Nov 23), launched from main at c08157a. Edit file `rel31_7b_leftpad.pt` on the volume, not committed,
+SHA256 `cc33ec61e620c01300245382c6b1abea6e60d5096f76aa42a35e5e3acdc197fe`. Comparison with the Nov 23 export
+(`data/easyedit_rome/rel31_7b.pt`, right padding): `results/20261207T0257_rel31_leftpad_compare.json`. q sweep on the
+new edits: `results/20261207T033956_svd_q_sweep_easyedit_counterfact_rel31x2.json` (right padding, Nov 23:
+`results/20261124T032936_...`).
+
+The edits (`compare_exports.py`, double precision, B = left, A = right, 62 edits):
+- Norm ratio left/right: median 3.51, min 1.43, max 7.24. All 62 are outside 0.9-1.1.
+- Cosine between the two updates: median 0.33, min 0.05.
+- EasyEdit's rewrite_acc 1.0: 59 of 62 with left padding (cf23, cf34 and cf95 fail), 62 of 62 with right. Context
+  templates equal; same image and library versions; `meta_b` shows `padding_side: left`.
+
+Where the edits sit in the edited matrix (the sweep's `spectrum`; top singular value of the unedited matrix 8.43):
+
+| | Right padding (Nov 23) | Left padding |
+| --- | --- | --- |
+| Edit spectral norm, median (min-max) | 4.24 (2.71-7.62) | 15.66 (5.91-39.22) |
+| Edits above the matrix's top singular value | 0/62 | 56/62 |
+| Edit is the top component of the edited matrix | 0/62 | 62/62 |
+| Share of the edit removed by q=1, median | 0.1% | 97.4% |
+
+First-token reversal on the edited prompt, edits with rewrite_acc 1.0 (the ones `edit_and_store_weights.py` stores),
+95% Wilson intervals. The sweep's two tables are the same here: the 3 failed edits also fail our own check.
+
+| q | Right padding (62 edits) | Left padding (59 edits) | Paper, Table 2 (310 edits) |
+| --- | --- | --- | --- |
+| 1 | 0/62 = 0.0% (0.0-5.8%) | 24/59 = 40.7% (29.1-53.4%) | |
+| 2 | 3/62 = 4.8% (1.7-13.3%) | 32/59 = 54.2% (41.7-66.3%) | |
+| 3 | 6/62 = 9.7% (4.5-19.5%) | 42/59 = 71.2% (58.6-81.2%) | 53.6% |
+| 10 | 41/62 = 66.1% (53.7-76.7%) | 47/59 = 79.7% (67.7-88.0%) | 62.9% |
+| 15 | 45/62 = 72.6% (60.4-82.1%) | 46/59 = 78.0% (65.9-86.6%) | 62.6% |
+
+On the same 59 edits at q=3: reversed with both paddings 6, with left only 36, with right only 0. All 5 tokens equal
+to base at q=3: 23/59 with left padding, 4/62 with right. Edit still produced at q=3: 8/59 with left padding.
+
+Against the predictions:
+1. Median norm ratio at least 1.5: held (3.51).
+2. First-token reversal at q=3 at least 30% among rewrite_acc 1.0 edits: held (71.2%).
+
+Against the decision rule:
+- "Ratio between 0.9 and 1.1: padding side ruled out": no. The padding side changes the edits a great deal.
+- "q=3 reversal inside the 95% Wilson interval of the paper's 53.6% for our n": for n=59 that interval is 41.0-65.7%,
+  and 71.2% is above it. So the branch "the gap is explained by left padding" is not met as written.
+- That leaves "anything else: reported as it is; what comes next is the author's decision."
+
+What this shows and what it does not:
+- The mechanism from the code read is real and large. Made with left padding, the same edits are larger than the
+  matrix's own top singular value in 56 of 62 cases and become its top component, so one to three components remove
+  most of them. That is the kind of edit the paper's q=3 figure needs (2026-11-24 12:50).
+- With left padding our curve is above the paper's at all three q (71.2, 79.7, 78.0 against 53.6, 62.9, 62.6), where
+  with right padding it was far below at q=3 and close at q=10 and 15. The paper's q=3 figure lies between our two.
+  So left padding is enough to remove the gap, but it does not reproduce Table 2, and this run does not show which
+  padding the paper's edits had. Only the authors can say.
+- Limits: one run; 2 edits per relation against the paper's 10; the replay, truncation and scoring are ours, as
+  before; a paired design on 59 edits.
+
+Not decided here (the author's call): whether to run test 2, and what the note to the authors says. The rule's
+condition for the "explained" wording is not met, so the README says what the run shows and no more.
+
+### The MMD row, rerun with the within-probe permutation
+
+Runs (settings in the entry below; all launched from 3b0f867, clean):
+- 7B, restore and SVD q=15: `results/20261207T035141_stat_undo_ee_cf100_7b_q15.json`
+- 1.5B, restore, subtract and SVD q=3: `results/20261207T031058_stat_undo_ee_cf100.json`
+- 1.5B truncation control (`--null-edit`): `results/20261207T035637_stat_undo_ee_cf100_nulledit.json`
+- 7B truncation control: started, then stopped at 22 of 100 cases when the night's projected cost passed the
+  author's limit. It saved nothing. Not rerun; the 7B control has no figure under the new p-value.
+  (Note, 05:10 UTC: rerun after this entry was written, 6 of 100; see the entry above.)
+
+Rejected "same as base" at alpha 0.05, of 100 cases (November's count with the earlier permutation in brackets):
+
+| Comparison | 7B, q=15 | 1.5B, q=3 |
+| --- | --- | --- |
+| Base vs base (null) | 7 (6) | 2 (3) |
+| Restore | 3 (1) | 5 (7) |
+| Subtract | not run | 0 (3) |
+| SVD undo | 12 (6); median p 0.45, mean MMD 0.0009 | 44 (45); median p 0.10, mean MMD 0.0094 |
+| Truncation control | not rerun (5) | 6 (8); median p 0.39, mean MMD 0.0007 |
+
+Wilson intervals: 7B SVD 12/100 (7.0-19.8%), 1.5B SVD 44/100 (34.7-53.8%).
+
+What changed and why:
+- 7B: the samples are the same as in November, bit for bit (all 100 MMD statistics equal in each comparison, same GPU
+  type and seeds). So the change from 6 to 12 is the p-value alone; all 6 cases rejected before are still rejected.
+- 1.5B: the samples are new (A100 instead of the PC's RTX 3070; none of the MMD statistics match), so the counts
+  differ through both the samples and the p-value. 40 of the 44 rejected cases were also rejected in November.
+  Of the 44, 4 are also rejected in the control.
+
+Against the predictions:
+1. 7B SVD at most 12 and within 6 of the control: the first half held, at the limit (12). The second half cannot be
+   judged, because the control was not rerun. Against base vs base from the same run it is 12 against 7 (3 cases in
+   both; 9 against 4 discordant, exact McNemar p = 0.27).
+2. 1.5B SVD at least 40, control at most 15: held (44 and 6).
+3. Base vs base, restore and subtract each 1 to 10: failed for 1.5B subtract (0); the other four counts are 2 to 7.
+
+Reading, per the decision rule: the README row takes the new counts. The 7B sentence "the sampling test does not tell
+the undone model from the original" is reworded to give the counts (12 against 7 for base vs base, a difference this
+run cannot separate from chance, with the control not rerun). Flagged to the author: with the within-probe p-value
+the 7B undo count doubled, and the 7B control under the same p-value is the missing number.
+
+### Modal credit
+
+`modal billing report` for the night: $10.67 (export $0.96 and dry run $0.04, sweep $2.03, 7B MMD $3.79, 1.5B MMD
+$1.58, 1.5B control $1.54, stopped 7B control $0.74). The month's total by the same report is $10.95, so about
+$19.05 of the $30 credit is left. The runs took 15-70% longer than estimated beforehand; the author raised the
+night's limit twice (to $9, then $12), and the 7B control was stopped to stay under it.
+
+## 2026-12-07: plan and predictions, the distribution test rerun with the within-probe permutation (run: see the entry above)
+
+Why: the README's MMD row (7B q=15: 6/100, control 5/100; 1.5B q=3: 45/100, control 8/100; restore or subtract 1-7/100)
+comes from the four runs of 2026-11-02 and 2026-11-03, made before the 2026-12-05 change to the permutation p-value
+(labels shuffled within each probe, and the tie rule). The row is rerun once so that it matches the code on main.
+
+Runs, each once, all on Modal (A100 80GB, float32, `ours_image`), settings as before (100 cases of
+`counterfact_100_seed0`, 11 probes, 10 samples x 20 tokens at temperature 1, 1,000 permutations, alpha 0.05, the
+same sampling seeds):
+- 7B: `--step stat --tag ee_cf100_7b_q15 --deltas cf100_7b --modes restore,svd --svd-q 15`, and the control with
+  `--modes svd --null-edit` (tag `ee_cf100_7b_q15_nulledit`).
+- 1.5B: `--step stat --tag ee_cf100 --deltas cf100 --model Qwen/Qwen2.5-1.5B --modes restore,subtract,svd --svd-q 3`,
+  and the control with `--modes svd --null-edit` (tag `ee_cf100_nulledit`). `cf100.pt` is copied to the volume from
+  `data/easyedit_rome/` first.
+
+Limits, known before the run: this is not only a change of p-value. The samples are drawn again, and the 1.5B runs
+move from the PC's RTX 3070 to an A100, so the samples themselves can differ from November's even with the same
+seeds. A difference from the old counts therefore cannot be split into "permutation scheme" and "new samples" from
+these runs alone. The earlier files stay in `results/` unchanged.
+
+Predictions:
+1. 7B, q=15: the SVD undo is rejected in at most 12 of 100 cases and within 6 of the control's count, so the README's
+   reading (sampling does not tell the undone model from the original) stands.
+2. 1.5B, q=3: the SVD undo is rejected in at least 40 of 100 cases, and the control in at most 15.
+3. Base vs base, restore and subtract are each rejected in 1 to 10 of 100 cases on both models.
+
+Decision rule, fixed before the run: the README row takes the new counts whatever they are. If prediction 1 fails,
+the README sentence that rests on it is changed to say what the run shows, and that is flagged to the author.
+
 ## 2026-12-06 (evening): plan and predictions, two checks before writing to the authors (not yet run)
 
 No GPU. Found by reading the authors' two scripts side by side (checkout d783bc1).
