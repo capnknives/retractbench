@@ -28,6 +28,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from retractbench import provenance
+from retractbench.cost import GpuTimer, cost_block, summary_line
 from retractbench.divergence import PROBE_TYPES, case_divergence
 from retractbench.editors.precomputed import PrecomputedRomeEditor, layer_from_weight_name, load_easyedit_updates
 from retractbench.gpu import check_gpu_free
@@ -91,9 +92,11 @@ def main():
     ed = PrecomputedRomeEditor(model, tok, updates, layer=layer, revoke_mode="restore",
                                source="null-edit" if args.null_edit else "easyedit-rome")
     per_case, t0 = {}, time.time()
+    timer = GpuTimer()   # seconds per case, all conditions together
     try:
         for i, c in enumerate(cases, 1):
-            per_case[c.id] = case_divergence(ed, c, conditions, max_new_tokens=args.max_new_tokens)
+            with timer.measure():
+                per_case[c.id] = case_divergence(ed, c, conditions, max_new_tokens=args.max_new_tokens)
             s = per_case[c.id]["conditions"]
             msg = " ".join(f"{k}={statistics.fmean(v['kl_mean'] for v in s[k].values()):.4f}" for k in s)
             print(f"  {i}/{len(cases)} {c.id}: mean KL {msg} ({time.time() - t0:.0f}s)", flush=True)
@@ -103,10 +106,12 @@ def main():
     summary = summarize(per_case)
     meta = {"args": vars(args), "layer": layer, "conditions": conditions,
             "deltas_meta": {k: v for k, v in dmeta.items() if k not in ("context_templates", "hparams")},
+            "cost": cost_block(timer.seconds, unit="case"),
             "provenance": provenance.collect({"cases": args.cases, "deltas": args.deltas}, model)}
     out = Path("results") / f"{time.strftime('%Y%m%dT%H%M%S')}_kl_{args.tag}.json"
     out.write_text(json.dumps({"meta": meta, "summary": summary, "per_case": per_case}, indent=1),
                    encoding="utf-8")
+    print(summary_line(meta["cost"]), flush=True)
     print("\n| condition | probe type | KL first (mean / median) | KL over answer (mean / median) | argmax differs |")
     print("| --- | --- | --- | --- | --- |")
     for cond, rows in summary.items():

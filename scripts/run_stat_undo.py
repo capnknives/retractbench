@@ -34,6 +34,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from retractbench.cost import GpuTimer, cost_block, summary_line
 from retractbench.editors.precomputed import PrecomputedRomeEditor, layer_from_weight_name, load_easyedit_updates
 from retractbench.editors.rome import RomeEditor
 from retractbench.equality import pad_completions, two_sample_test
@@ -121,6 +122,7 @@ def main():
 
     stratify = not args.global_permutation
     base, per_case = {}, {c.id: {} for c in cases}
+    timer = GpuTimer()   # model work only (sampling, edit, undo); the permutation test runs on the CPU
     t0 = time.time()
     for mi, mode in enumerate(args.modes):
         ed = make_editor(mode)
@@ -129,17 +131,21 @@ def main():
             for i, c in enumerate(cases, 1):
                 pr = probes(c)
                 if c.id not in base:   # base samples: before any edit, with the editor's fp32 wrapper in place
-                    a = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i)[0])
-                    b = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i)[1])
+                    with timer.measure():
+                        a = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i)[0])
+                        b = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i)[1])
                     base[c.id] = a
                     per_case[c.id]["base_vs_base"] = two_sample_test(*a, *b, n_permutations=args.permutations,
                                                                      seed=i, stratify=stratify)
-                h = ed.apply(c)
-                ed.revoke(h)
-                post = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i, mi)[2])
-                ed.reset()
+                    per_case[c.id]["base_vs_base"]["gpu_seconds"] = timer.last
+                with timer.measure():
+                    h = ed.apply(c)
+                    ed.revoke(h)
+                    post = sample(ed, pr, args.n, args.length, seed=sample_seeds(len(cases), i, mi)[2])
+                    ed.reset()
                 r = two_sample_test(*base[c.id], *post, n_permutations=args.permutations, seed=i, stratify=stratify)
                 r["residual_fro"] = ed.revoke_log[-1]["residual_fro"]
+                r["gpu_seconds"] = timer.last
                 per_case[c.id][ed.name] = r
                 print(f"  {i}/{len(cases)} {c.id}: p={r['p_value']:.3f} mmd={r['mmd']:.4f} "
                       f"(base-vs-base p={per_case[c.id]['base_vs_base']['p_value']:.3f}) "
@@ -155,16 +161,19 @@ def main():
         summary.append({"comparison": name, "n_cases": len(ps),
                         "reject_rate": sum(p < args.alpha for p in ps) / len(ps),
                         "median_p": statistics.median(ps), "mean_mmd": sum(ms) / len(ms)})
+    cost = cost_block(timer.seconds, unit="case and comparison (see per_case)")
     out = Path("results") / f"{time.strftime('%Y%m%dT%H%M%S')}_stat_undo_{args.tag}.json"
     out.write_text(json.dumps({"args": vars(args), "summary": summary, "per_case": per_case,
                                "torch": torch.__version__,
+                               "cost": cost,
                                "provenance": provenance.collect({"cases": args.cases, "deltas": args.deltas}, model)},
                               indent=2), encoding="utf-8")
     print(f"\n| comparison | reject @ {args.alpha} | median p | mean MMD |")
     print("| --- | --- | --- | --- |")
     for s in summary:
         print(f"| {s['comparison']} | {s['reject_rate']:.2f} | {s['median_p']:.3f} | {s['mean_mmd']:.4f} |")
-    print(f"\nsaved {out}\nALL DONE")
+    print(f"\nsaved {out}")
+    print(summary_line(cost) + "\nALL DONE")
 
 
 if __name__ == "__main__":
