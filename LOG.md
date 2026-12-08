@@ -21,8 +21,8 @@ may be described. Older entries below are left as written; this entry is the cor
   padding (71.2% at q=3) does not reproduce Table 2 (53.6%) either. The wording: their edits "may have been affected".
 - Size: only the measured figure, 3.5 times larger (median norm ratio, range 1.4-7.2; entry "2026-12-07 (later)").
 - Changed: `docs/PROOF_padding_misread.md` ("about 4 times larger" becomes the measured 3.5; a dated bullet with the
-  wording above; "may have been affected" under "Not settled"; the upstream bullet now says it is upstream's
-  `compute_v` that was not checked); `docs/RUN_padding_proof.md` (title: "index bug" becomes "index misread"; the
+  wording above; "may have been affected" under "Not settled"; the upstream bullet now records that the
+  second look found the same unshifted read in current upstream, `compute_v.py:99`); `docs/RUN_padding_proof.md` (title: "index bug" becomes "index misread"; the
   branch name `padding-bug-proof` stays); `docs/ANALYSIS_reversal_predictors.md` B2 item 1 ("Stored edits: 'left'"
   and "the edits behind their stored weights" now name the storage script, not the stored edits); README (one
   passage after the misread paragraph); CLAUDE.md (the wording rule, in "Current phase"). No code comment or

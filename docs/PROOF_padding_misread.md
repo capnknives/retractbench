@@ -69,5 +69,6 @@ Every prediction in the LOG entry held.
   (`editor.py:134-136`, in the authors' copy and in current upstream); `edit_and_store_weights.py:87` switches it to
   left afterwards. So this is an unsupported left-padding setting in the authors' storage script, not a fault in
   EasyEdit's defaults.
-- Upstream EasyEdit's `compute_v` was not checked (not reachable from here); whether its current version has the
-  same lines is open.
+- Upstream EasyEdit: the independent second look (Dec 7) found the same unshifted read in current upstream
+  (`compute_v.py:99`), with right padding still the default, so an upstream issue would be a request for a check
+  against left padding, not a bug report. Not re-checked from this repository.
