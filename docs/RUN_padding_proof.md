@@ -1,4 +1,4 @@
-# Runbook: token-level proof of the left-padding index bug in compute_v
+# Runbook: token-level proof of the left-padding index misread in compute_v
 
 For the Claude Code session on the Windows PC. PowerShell. Project `D:\retractbench`, the authors' repository
 `D:\trace-and-reverse` (commit d783bc1) with its venv, Modal client `D:\modal-venv`. Rules from CLAUDE.md: always

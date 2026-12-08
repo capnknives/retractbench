@@ -30,6 +30,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from retractbench.cost import GpuTimer, cost_block, summary_line
 from retractbench.editors.precomputed import PrecomputedRomeEditor, layer_from_weight_name, load_easyedit_updates
 from retractbench.editors.rome import RomeEditor
 from retractbench.gpu import check_gpu_free
@@ -103,9 +104,13 @@ def main():
                                 inverse_target=args.inverse_target, svd_q=args.svd_q)
             print(f"[{ed.name} layer {layer}]", flush=True)
             try:
-                results = run_suite(ed, cases, max_new_tokens=args.max_new_tokens, progress=True,
-                                    base_cache=base_cache, isolate=not args.no_isolate)
+                timer = GpuTimer()   # the whole suite for this mode; per-case apply_ms / revoke_ms are in the results
+                with timer.measure():
+                    results = run_suite(ed, cases, max_new_tokens=args.max_new_tokens, progress=True,
+                                        base_cache=base_cache, isolate=not args.no_isolate)
                 s = summarize(results)
+                extra["cost"] = cost_block(timer.seconds, unit=f"suite of {len(cases)} cases")
+                print(summary_line(extra["cost"]), flush=True)
                 tag = f"{args.tag}_L{layer}_{'cum' if args.no_isolate else 'iso'}"
                 jp, _ = save_run(results, s, ed.name, ed.config(), extra=extra, tag=tag)
                 jp.with_name(jp.stem + "_editorlog.json").write_text(

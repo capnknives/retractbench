@@ -4,6 +4,49 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-08 (15:15 UTC): Wording correction for the padding misread; cost block in run outputs
+
+No GPU, no new results. Two things on one branch (`wording-and-cost-logging`).
+
+Wording. An independent second look at the padding finding (Dec 7) confirmed the measurement and corrected how it
+may be described. Older entries below are left as written; this entry is the correction.
+- Confirmed: in the authors' copy of EasyEdit (trace-and-reverse at d783bc1, `easyeditor/models/rome/compute_v.py`)
+  the lookup index is found in the unpadded prompt and used unshifted (line 90 `target_init`, 92-96 `delta`, 52-54
+  targets, 124 KL row), while `repr_tools.py:155-157` does shift for left padding.
+- Not fair to call it an EasyEdit bug. EasyEdit sets right padding for ROME on Qwen by default (`editor.py:134-136`,
+  in the authors' copy and in current upstream); the authors' `edit_and_store_weights.py:87` switches it to left
+  afterwards. The wording from now on: "an unsupported left-padding setting in the authors' storage script", and
+  "ROME's `compute_v` assumes right padding and has no check against left padding".
+- Not shown: that the authors' stored edits were made larger by it. We have not seen their stored edits, and left
+  padding (71.2% at q=3) does not reproduce Table 2 (53.6%) either. The wording: their edits "may have been affected".
+- Size: only the measured figure, 3.5 times larger (median norm ratio, range 1.4-7.2; entry "2026-12-07 (later)").
+- Changed: `docs/PROOF_padding_misread.md` ("about 4 times larger" becomes the measured 3.5; a dated bullet with the
+  wording above; "may have been affected" under "Not settled"; the upstream bullet now records that the
+  second look found the same unshifted read in current upstream, `compute_v.py:99`); `docs/RUN_padding_proof.md` (title: "index bug" becomes "index misread"; the
+  branch name `padding-bug-proof` stays); `docs/ANALYSIS_reversal_predictors.md` B2 item 1 ("Stored edits: 'left'"
+  and "the edits behind their stored weights" now name the storage script, not the stored edits); README (one
+  passage after the misread paragraph); CLAUDE.md (the wording rule, in "Current phase"). No code comment or
+  docstring needed a change. In this file, the 19:10 UTC entry's "comes from this misread" refers to our left-padded
+  edits and stands; the two uses of "bug" in the 18:45 UTC entry are the branch name.
+
+Cost block. `src/retractbench/cost.py` times GPU work (`time.perf_counter`, after `torch.cuda.synchronize()` when
+CUDA is there) and estimates dollars at a flat hourly rate. Written from now on as a `cost` block (`gpu_name`, `unit`,
+`n_timed`, `gpu_seconds`, `total_gpu_seconds`, `wall_seconds`, `usd_per_hour`, `usd_per_hour_source`,
+`estimated_usd`):
+- `easyedit_rome_export.py`: `gpu_seconds` per case (the `editor.edit` call) and `meta["cost"]` in the `.pt` file.
+- `run_stat_undo.py`: `gpu_seconds` in every per-case comparison (sampling, edit and undo; the permutation test runs
+  on the CPU and is not timed) and a top-level `cost`.
+- `sweep_svd_q.py`: `gpu_seconds` per case and a top-level `cost`. `run_kl.py`: `meta["cost"]`, one duration per case.
+  `run_rome.py`: `meta["cost"]` of each run file, one duration for the whole suite (per-case `apply_ms` and
+  `revoke_ms` were already there).
+- Rates: Modal A100-80GB $3.00 per hour, the all-in budget figure from CLAUDE.md (a planning rate, not Modal's list
+  price); GeForce cards (the local RTX 3070) 0; any other GPU has no rate and gives `estimated_usd: null` unless
+  `RETRACTBENCH_USD_PER_HOUR` is set. The estimate leaves out model loading, so it is below the bill;
+  `modal billing report` stays the record of spend. No energy reading (pynvml is not a dependency).
+- Nothing else changes: the timer reads the clock and waits for the GPU, draws no random numbers, and all existing
+  keys are written as before. Not run on a GPU yet; the first cloud run will show the block. Tests: `tests/test_cost.py`
+  (rate lookup, the arithmetic, the block's keys, `run_meta` keeps its old keys); 226 passed, 2 skipped.
+
 ## 2026-12-07 (20:45 UTC): Cleanup after an outside review; faster MMD test with the same results
 
 An outside AI review of the repo and Drive (Google Gemini, handoff doc in Drive, 2026-12-07) was checked claim by claim

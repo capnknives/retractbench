@@ -7,7 +7,8 @@ while retractbench uses transformers 5.x. So editing and scoring are split:
 
     this script (their venv)  ->  data/easyedit_rome/<tag>.pt  ->  run_rome.py --deltas (our venv)
 
-It does not import retractbench; it reads our JSONL case files directly.
+It does not import retractbench (only src/retractbench/cost.py, loaded by path, for the
+timing fields); it reads our JSONL case files directly.
 
 How an edit is made: exactly as in their reversing_single_edits.py, through
 BaseEditor.edit(prompts, ground_truth, target_new, subject), with
@@ -43,6 +44,7 @@ REPO = Path(os.environ.get("TRACE_AND_REVERSE", r"D:\trace-and-reverse"))
 sys.path.insert(0, str(REPO))
 
 import importlib  # noqa: E402
+import importlib.util  # noqa: E402
 
 import torch  # noqa: E402
 from easyeditor import BaseEditor, ROMEHyperParams  # noqa: E402
@@ -53,6 +55,12 @@ from easyeditor.util import nethook  # noqa: E402
 rome_main = importlib.import_module("easyeditor.models.rome.rome_main")
 
 CAPTURED: dict = {}
+
+# cost.py alone, by path: importing the retractbench package is not needed in this venv.
+_spec = importlib.util.spec_from_file_location(
+    "retractbench_cost", Path(__file__).resolve().parents[1] / "src" / "retractbench" / "cost.py")
+cost = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(cost)
 _orig_execute_rome = rome_main.execute_rome
 
 
@@ -168,13 +176,14 @@ def main():
         print(f"resuming: {len(out['cases'])} cases already done in {partial_path.name}", flush=True)
 
     t0 = time.time()
+    timer = cost.GpuTimer()   # seconds per edit; timing only, the edit is unchanged
     for i, r in enumerate(rows, 1):
         if r["id"] in out["cases"]:
             continue
         # Our targets carry a leading space (" Manila"); ROME adds its own, so strip ours.
         recording = (record_lookup(rome_main, compute_v_module, editor.model, editor.tok, mlp_name)
                      if args.record_lookup else contextlib.nullcontext())
-        with recording as lookup:
+        with recording as lookup, timer.measure():
             metrics, _, _ = editor.edit(prompts=[r["prompt"]], ground_truth=[r["target_true"].strip()],
                                         target_new=[r["target"].strip()], subject=[r["subject"]],
                                         sequential_edit=False, verbose=False)
@@ -192,6 +201,7 @@ def main():
             # ||u v^T||_F = ||u|| * ||v||, in double: a float32 .norm() over the ~68M-element outer product on 7B
             # understates it by 0.7% (torch 2.0.1) to 3.5% (torch 1.11) (LOG 2026-12-06). Logging field only.
             "update_fro": float(u.double().norm() * v.double().norm()),
+            "gpu_seconds": timer.last,   # editor.edit for this case (edit, their metrics, weights put back)
         }
         if args.record_lookup:
             if not lookup or "error" in lookup:
@@ -210,10 +220,13 @@ def main():
     missing = [r["id"] for r in rows if r["id"] not in out["cases"]]
     if missing:
         raise SystemExit(f"{len(missing)} cases missing after the loop, e.g. {missing[:3]}")
+    # Edits from before the timing was added (a resumed partial file) have no "gpu_seconds" and are left out.
+    out["meta"]["cost"] = cost.cost_block([c["gpu_seconds"] for c in out["cases"].values() if "gpu_seconds" in c])
     save_atomic(out, final_path)
     partial_path.unlink(missing_ok=True)
     ok = sum(c["rewrite_acc_post"] >= 1.0 for c in out["cases"].values())
-    print(f"\n{ok}/{len(rows)} edits with rewrite_acc 1.0 (their script keeps only these)\nsaved {final_path}\nALL DONE")
+    print(f"\n{ok}/{len(rows)} edits with rewrite_acc 1.0 (their script keeps only these)\nsaved {final_path}")
+    print(cost.summary_line(out["meta"]["cost"]) + "\nALL DONE")
 
 
 if __name__ == "__main__":

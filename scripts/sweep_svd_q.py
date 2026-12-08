@@ -37,6 +37,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from retractbench.editors.precomputed import PrecomputedRomeEditor, layer_from_weight_name, load_easyedit_updates
 from retractbench.editors.rome import RomeEditor, drop_top_singular
+from retractbench.cost import GpuTimer, cost_block, summary_line
 from retractbench.gpu import check_gpu_free
 from retractbench.harness import answers_with_target
 from retractbench.report import load_cases
@@ -100,26 +101,29 @@ def main():
     W0 = ed.W.detach().float().clone()
     qs = list(range(0, args.qmax + 1))
     per_case = []
+    timer = GpuTimer()   # seconds per case: base answer, edit, and the undo at every q
     t0 = time.time()
     try:
         for i, c in enumerate(cases, 1):
-            base_ids = ed._generate_ids(ed._ids(c.prompt, True), args.tokens).tolist()
-            ed.apply(c)
-            edited_W = ed.W.detach().clone()
-            rec = {"id": c.id, "spectrum": spectrum_report(W0, edited_W.float())}
-            edited_text = ed.generate(c.prompt, args.tokens)
-            rec["edit_ok"] = answers_with_target(edited_text, c.target)
-            rec["their_filter_ok"] = None if their_ok is None else their_ok[c.id]
-            rec["by_q"] = {}
-            if rec["edit_ok"]:
-                for q in qs:
-                    with torch.no_grad():
-                        ed.W.copy_(drop_top_singular(edited_W, q).to(ed.W.dtype))
-                    ids = ed._generate_ids(ed._ids(c.prompt, True), args.tokens).tolist()
-                    out = tok.decode(ids, skip_special_tokens=True)
-                    rec["by_q"][q] = {"reversal": ids == base_ids, "reversal_1": ids[:1] == base_ids[:1],
-                                      "edit_kept": answers_with_target(out, c.target)}
-            ed.reset()
+            with timer.measure():
+                base_ids = ed._generate_ids(ed._ids(c.prompt, True), args.tokens).tolist()
+                ed.apply(c)
+                edited_W = ed.W.detach().clone()
+                rec = {"id": c.id, "spectrum": spectrum_report(W0, edited_W.float())}
+                edited_text = ed.generate(c.prompt, args.tokens)
+                rec["edit_ok"] = answers_with_target(edited_text, c.target)
+                rec["their_filter_ok"] = None if their_ok is None else their_ok[c.id]
+                rec["by_q"] = {}
+                if rec["edit_ok"]:
+                    for q in qs:
+                        with torch.no_grad():
+                            ed.W.copy_(drop_top_singular(edited_W, q).to(ed.W.dtype))
+                        ids = ed._generate_ids(ed._ids(c.prompt, True), args.tokens).tolist()
+                        out = tok.decode(ids, skip_special_tokens=True)
+                        rec["by_q"][q] = {"reversal": ids == base_ids, "reversal_1": ids[:1] == base_ids[:1],
+                                          "edit_kept": answers_with_target(out, c.target)}
+                ed.reset()
+            rec["gpu_seconds"] = timer.last
             per_case.append(rec)
             sp = rec["spectrum"]
             print(f"  case {i}/{len(cases)} {c.id}: edit_ok={rec['edit_ok']} their_ok={rec['their_filter_ok']} "
@@ -146,6 +150,7 @@ def main():
               "edits": "easyedit-rome" if args.deltas else f"retractbench-rome ({args.covariance})",
               "deltas": args.deltas, "tokens": args.tokens, "n_cases": len(cases), "n_edits_ok": len(ok),
               "table": table, "best_q": best["q"], "per_case": per_case,
+              "cost": cost_block(timer.seconds, unit="case"),
               "provenance": provenance.collect({"cases": args.cases, "deltas": args.deltas}, model)}
     if their_ok is not None:
         both = [r for r in ok if r["their_filter_ok"]]
@@ -163,7 +168,8 @@ def main():
     print(f"\nedit is the #1 component of the edited matrix in {sum(s['best_component'] == 0 for s in sp)}/{len(sp)} cases; "
           f"edit spectral norm above original top singular value in "
           f"{sum(s['edit_spectral'] > s['top_sv_orig'] for s in sp)}/{len(sp)}")
-    print(f"BEST_Q={best['q']} (reversal {best['reversal']:.2f}) on {len(ok)} successful edits\nsaved {out}\nALL DONE")
+    print(f"BEST_Q={best['q']} (reversal {best['reversal']:.2f}) on {len(ok)} successful edits\nsaved {out}")
+    print(summary_line(result["cost"]) + "\nALL DONE")
 
 
 if __name__ == "__main__":

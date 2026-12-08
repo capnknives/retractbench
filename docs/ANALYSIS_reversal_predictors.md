@@ -303,11 +303,11 @@ and every difference is in what the driving scripts set.
 
 ### B2. Every difference found, ranked by how plausibly it moves q=3 reversal into the 50s
 
-1. **Padding side when the edit is made.** Stored edits: `'left'` (`T/edit_and_store_weights.py:87`). Their
+1. **Padding side when the edit is made.** The script that stores edits sets `'left'` (`T/edit_and_store_weights.py:87`). Their
    reversal script: `'right'` (`T/reversing_single_edits.py:339`). EasyEdit's own choice for Qwen with ROME is
    `'right'` (`E/editors/editor.py:134-136`), which is what our export used until `--padding-side` was added
-   (`easyedit_rome_export.py:106-109,120-123`). This is the only setting that differs between the edits behind
-   their stored weights and the ones their reversal script makes, and the only difference in this list that a
+   (`easyedit_rome_export.py:106-109,120-123`). This is the only setting that differs between the edits their
+   storage script makes and the ones their reversal script makes, and the only difference in this list that a
    run has shown to matter: 9.7% against 71.2% at q=3 (LOG 2026-12-07), through the mechanism in A2. Could it
    put q=3 in the 50s: it is the only thing found that moves q=3 by tens of points, and it overshoots on our 59
    edits (interval 58.6-81.2%). Every other script of theirs that makes edits sets `'right'`
