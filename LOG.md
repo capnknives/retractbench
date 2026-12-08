@@ -4,6 +4,38 @@ Dated entries, newest first. Failures and dead ends go in too.
 
 Predictions and entries are drafted with Claude (Anthropic) as a coding assistant and reviewed by the author, Richard Elliot. Predictions are committed before the run they predict, except where an entry says otherwise and in some early entries, whose predictions were committed together with their results (for example 280a2bb, 2026-11-02 11:33); for those, the entry itself is the only record of the order. Corrections to an earlier entry are made by a later dated entry or a dated note. On 2026-11-02 (commit 1823715) older entries were reworded to drop who made each prediction; the original wording is in the git history.
 
+## 2026-12-08 (15:20 UTC): Plan and predictions, 50-fact trace test with 20 samples per probe
+
+Written and committed before any of the runs below (branch `trace50`, runbook `docs/RUN_trace50.md`).
+
+Why. The 100-fact MMD test at 10 samples per probe found 12 SVD-undo rejections on 7B (q=15) against 6 for the
+truncation control (McNemar p = 0.21): too weak to say whether a trace of the edit survives the undo on 7B. On 1.5B
+(q=3) it was 44 against 6. This run doubles the samples per probe on half the facts, for about the same GPU time.
+
+Design.
+- Facts: the first 50 of `cases/counterfact_100_seed0.jsonl`, the same EasyEdit ROME edits as before (`cf100_7b`,
+  `cf100`). Probes, length (20 tokens), temperature 1, 1,000 within-prompt permutations and alpha 0.05 unchanged.
+- 20 samples per probe (`--n-samples 20`, new in `modal_app.py`; `run_stat_undo.py` already had `--n`).
+- SVD undo only (q=15 on 7B, q=3 on 1.5B), each with its `--null-edit` control. `restore` is left out: it is the
+  original matrix bit for bit, and base-vs-base already gives the null rate.
+- Seeds: base samples 1000+i and 2000+i as in every earlier run; the post-undo seed is 3000+i in both the undo run
+  and its control (SVD is mode 0 in both), so each fact's undo and control samples share every seed. With 20 samples
+  the draws differ from the Dec 7 runs.
+- Analysis, fixed now: per model, the counts of facts where undo and control reject, base-vs-base, and the exact
+  two-sided McNemar test on the facts where only one of the two rejects (`scripts/compare_stat_undo.py`, new).
+  A "trace" means the undo run rejects base where the control does not.
+- Baseline on these same 50 facts at 10 samples (Dec 7 run files, same script with `--first 50`): 7B undo 7,
+  control 1, base 1, discordant 7 and 1, McNemar p = 0.07. 1.5B undo 20, control 4, base 0, discordant 18 and 2.
+- Cost: four jobs on an A100-80GB, about $5 to $9 projected; a 2-fact dry run first reads the new cost block and
+  projects the total. Andy's go-ahead covers the credit left (about $12); the runbook stops before going past it.
+
+Predictions.
+1. Base-vs-base rejects at most 5 of 50 in each run (about 2.5 expected at alpha 0.05).
+2. 7B: undo rejects more facts than the control, with McNemar p < 0.05. Undo between 8 and 15 of 50, control at
+   most 4. If p >= 0.05, the 7B trace stays not shown at this sample size, and that is the result.
+3. 1.5B: undo at least 20 of 50, control at most 6, McNemar p < 0.001.
+4. Each run's `cost` block is filled in (A100, non-null dollars), and the four together come to under $10.
+
 ## 2026-12-08 (15:15 UTC): Wording correction for the padding misread; cost block in run outputs
 
 No GPU, no new results. Two things on one branch (`wording-and-cost-logging`).
