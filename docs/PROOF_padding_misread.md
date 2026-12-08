@@ -59,9 +59,15 @@ Every prediction in the LOG entry held.
 
 - Settled: with `padding_side = "left"`, which the authors' `edit_and_store_weights.py:87` sets, their ROME starts
   every edit in this set from a padding token's activation about 10 times the size of the subject's, adds `delta`
-  at the wrong positions in most rows and trains on misplaced targets. That is why left-padded edits are about 4
-  times larger, never hit the norm limit, and are reversed at 71% at q=3 against 9.7% (ANALYSIS A2, test 1).
+  at the wrong positions in most rows and trains on misplaced targets. That is why left-padded edits are 3.5
+  times larger (median norm ratio, range 1.4-7.2), never hit the norm limit, and are reversed at 71% at q=3 against 9.7% (ANALYSIS A2, test 1).
 - Not settled: whether the paper's Table 2 edits were made this way. Their reversal script sets right padding
-  (`reversing_single_edits.py:339`), and neither padding reproduces Table 2 on our edits.
-- Upstream EasyEdit was not checked (not reachable from here); whether its current `compute_v` has the same lines
-  is open.
+  (`reversing_single_edits.py:339`), and neither padding reproduces Table 2 on our edits. We have not seen the
+  authors' stored edits; they may have been affected.
+- How to describe it (added 2026-12-08 after an independent second look on Dec 7): ROME's `compute_v` assumes
+  right padding and has no check against left padding. EasyEdit sets right padding for ROME on Qwen by default
+  (`editor.py:134-136`, in the authors' copy and in current upstream); `edit_and_store_weights.py:87` switches it to
+  left afterwards. So this is an unsupported left-padding setting in the authors' storage script, not a fault in
+  EasyEdit's defaults.
+- Upstream EasyEdit's `compute_v` was not checked (not reachable from here); whether its current version has the
+  same lines is open.
